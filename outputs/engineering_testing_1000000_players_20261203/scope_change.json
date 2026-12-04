@@ -1,0 +1,8 @@
+{
+  "request": "1,000,000 player simulations",
+  "target_games": 200000,
+  "target_player_outcomes": 1000000,
+  "retained_games": 50000,
+  "retained_from": "outputs/engineering_testing_500000_20261203",
+  "reason": "User changed the target during the 500,000-game run. Retained the first 6,250 games of block 40261203 from each of the first eight batches; excluded all other partial-run records. No settings or policies changed."
+}

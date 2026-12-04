@@ -1,0 +1,23 @@
+The expanded December 3 study completed 200,000 five-player games, producing 1,000,000 player outcomes and 36,391,412 accepted commands. Eight configurations were evaluated across two lineups and two seed blocks of 6,250 games: 8 × 2 × 2 × 6,250 = 200,000. Each configuration received 25,000 games. Turn-order positions rotated, and the same 12,500 distinct random seeds were reused across comparisons. These seeds had no overlap with the earlier 300-seed study. An independent audit checked all 200,000 saved game records, all 1,000,000 player outcomes, the route averages, confidence intervals and matched comparisons, with zero discrepancies. Eight reference reruns also reproduced their recorded outcomes and full metrics exactly. The study used fixed-depth automated strategies and fixed boards; it did not add human playtesting or evaluate deliberate equipment purchasing.
+
+RESULTS
+One shallow player: Zone 1: 26.69 gold, Zone 2: 15.15 gold, Zone 3: 8.90 gold.
+Rotating route counts: Zone 1: 18.69 gold, Zone 2: 14.98 gold, Zone 3: 9.28 gold.
+
+Matched score effects (gold, candidate minus reference; equally weighted lineups):
+start_2: Zone 1: -1.75 [-1.81, -1.69], Zone 2: -1.39 [-1.45, -1.33], Zone 3: -0.92 [-0.97, -0.86].
+refill_3: Zone 1: +6.62 [+6.45, +6.80], Zone 2: +6.17 [+6.05, +6.29], Zone 3: +1.50 [+1.41, +1.59].
+no_tonic: Zone 1: -0.03 [-0.06, -0.00], Zone 2: -0.31 [-0.36, -0.26], Zone 3: -1.33 [-1.40, -1.25].
+cache_6: Zone 1: -0.05 [-0.08, -0.02], Zone 2: -0.67 [-0.72, -0.62], Zone 3: -2.32 [-2.39, -2.24].
+farm_cost_3: Zone 1: -6.31 [-6.40, -6.22], Zone 2: -1.40 [-1.48, -1.31], Zone 3: -0.38 [-0.45, -0.31].
+sequential_combat: Zone 1: -5.25 [-5.38, -5.12], Zone 2: -4.75 [-4.87, -4.64], Zone 3: -5.23 [-5.32, -5.13].
+original_sites: Zone 1: -4.21 [-4.29, -4.12], Zone 2: -0.51 [-0.60, -0.43], Zone 3: +1.24 [+1.18, +1.30].
+
+Across all configurations: 982,897/1,000,000 player outcomes qualified on Surface (98.29%); zero boss attempts, zero boss kills and zero deck-exhaustion events. Baseline only: 122,967/125,000 Surface qualifiers (98.37%). These outcomes apply to the specified policies.
+
+Software verification: 157/157 simulator tests, 13/13 earlier model tests, and 2/2 packaging tests passed. The final Godot run passed 22/22 checks with zero script errors, followed by 2/2 packaging tests. Record-audit evidence is retained in this study directory. Initial restricted checks and successful full-access reruns are both preserved.
+
+CODE REFERENCES
+Appendix Y, expanded study runner: lines 9511–9760.
+Appendix Y, independent record audit: lines 9766–9885.
+These refer to Appendix_Y_Python_Simulator_Code.txt in this study directory. Older appendix line references remain unchanged.

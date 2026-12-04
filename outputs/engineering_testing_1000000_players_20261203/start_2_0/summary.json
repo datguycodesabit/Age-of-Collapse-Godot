@@ -1,0 +1,164 @@
+{
+  "configuration": "start_2",
+  "rotating": 0,
+  "games": 12500,
+  "seat_outcomes": 62500,
+  "routes": [
+    {
+      "depth": 1,
+      "route": "Zone 1 farm and bank",
+      "players": 12500,
+      "score": 24.68048,
+      "score_ci": [
+        24.52131647082389,
+        24.839643529176108
+      ],
+      "win": 0.6311933333333329,
+      "win_ci": [
+        0.6228946088197528,
+        0.639492057846914
+      ],
+      "p90": 36,
+      "winning_score": 29.20135404894434,
+      "escaped": 0.98776,
+      "funnel": {
+        "entered": {
+          "count": 12500,
+          "rate": 1.0,
+          "round": 1
+        },
+        "mined": {
+          "count": 12500,
+          "rate": 1.0,
+          "round": 2
+        },
+        "banked": {
+          "count": 12462,
+          "rate": 0.99696,
+          "round": 5.832129674209598
+        },
+        "surface": {
+          "count": 12309,
+          "rate": 0.98472,
+          "round": 15
+        }
+      }
+    },
+    {
+      "depth": 2,
+      "route": "Zone 2",
+      "players": 25000,
+      "score": 13.72108,
+      "score_ci": [
+        13.611072627459846,
+        13.831087372540155
+      ],
+      "win": 0.15639666666666677,
+      "win_ci": [
+        0.15241221516341288,
+        0.16038111816992043
+      ],
+      "p90": 25,
+      "winning_score": 25.12285001811631,
+      "escaped": 0.99072,
+      "funnel": {
+        "entered": {
+          "count": 25000,
+          "rate": 1.0,
+          "round": 3.1
+        },
+        "mined": {
+          "count": 25000,
+          "rate": 1.0,
+          "round": 3.9984
+        },
+        "banked": {
+          "count": 19725,
+          "rate": 0.789,
+          "round": 11.645171102661598
+        },
+        "surface": {
+          "count": 19683,
+          "rate": 0.78732,
+          "round": 15
+        }
+      }
+    },
+    {
+      "depth": 3,
+      "route": "Zone 3",
+      "players": 25000,
+      "score": 8.65556,
+      "score_ci": [
+        8.571549034544372,
+        8.739570965455627
+      ],
+      "win": 0.02792666666666668,
+      "win_ci": [
+        0.025976843111550577,
+        0.029876490221782754
+      ],
+      "p90": 19,
+      "winning_score": 21.53855335402243,
+      "escaped": 0.99172,
+      "funnel": {
+        "entered": {
+          "count": 25000,
+          "rate": 1.0,
+          "round": 5.00016
+        },
+        "mined": {
+          "count": 25000,
+          "rate": 1.0,
+          "round": 5.5002
+        },
+        "banked": {
+          "count": 18374,
+          "rate": 0.73496,
+          "round": 13.224665287906825
+        },
+        "surface": {
+          "count": 18374,
+          "rate": 0.73496,
+          "round": 15
+        }
+      }
+    }
+  ],
+  "mean_score": 13.886752,
+  "mean_minutes": 41.34742133333341,
+  "draw_means": [
+    17.61648,
+    13.06008,
+    3.84016
+  ],
+  "deck_depletion": [
+    0,
+    0,
+    0
+  ],
+  "blocks": [
+    {
+      "seed": 40261203,
+      "route_scores": [
+        24.84912,
+        13.68504,
+        8.65672
+      ]
+    },
+    {
+      "seed": 50261203,
+      "route_scores": [
+        24.51184,
+        13.75712,
+        8.6544
+      ]
+    }
+  ],
+  "elapsed_seconds": 300.984588583,
+  "commands": 2287437,
+  "surface": 61908,
+  "boss_attempts": 0,
+  "boss_kills": 0,
+  "collapse_deaths": 587
+}

@@ -1,3 +1,38 @@
+## Expanded study: one million simulated player outcomes — 2026-12-03
+
+Completed 200,000 five-player games, 1,000,000 player outcomes and 36,391,412
+accepted commands. The user revised the target from 500,000 games to one
+million player outcomes while execution was underway. Retained 50,000 complete
+games fitting the revised design; excluded other partial-run records. Final
+design: eight configurations × two lineups × two seed blocks × 6,250 games.
+The 12,500 distinct seeds are matched across comparisons and have zero overlap
+with the earlier study's 300 seeds. Simulator sources, rules, fixed layouts and
+fixed-depth policies are unchanged from that study; purchases remain disabled.
+
+An independent streaming audit verified all 200,000 raw records, five unique
+seats per game, source hashes, win accounting, route averages/rates, clustered
+confidence intervals, seed-paired effects/intervals, final totals and seed
+separation. All 16 batches passed. Eight reference reruns reproduced both route
+records and full metrics exactly. Evidence, compressed per-game records,
+manifest, CSV, summaries, updated Appendix Y and report-ready text are in
+`outputs/engineering_testing_1000000_players_20261203/`.
+
+Baseline route means were 26.69/15.15/8.90 gold with one shallow seat and
+18.69/14.98/9.28 with rotating route counts. Shallow collection still leads.
+Matched deep-score effects were −2.32 gold for a six-gold cache, −1.33 without
+the entrance Tonic, and +1.24 with the original site layout. Across the study,
+982,897 outcomes qualified on Surface; no deck emptied and no boss was
+challenged. These results do not establish human behaviour, shopping balance,
+generated-layout balance, or prepared boss-hunter performance.
+
+All 157 simulator tests, 13 retained model tests, 22 pinned Godot checks and
+two packaging tests passed in the recorded full-access runs. Initial restricted
+attempts failed on local HTTP binding and Godot import access; both attempts
+and successful reruns are retained. No gameplay defaults, deployments, GDD
+requirements or milestone completion states changed. The original 4,800-game
+report below remains a historical record; use the expanded results for the
+larger sample.
+
 ## Engineering testing study and report — 2026-12-03
 
 Prepared the three Testing & Evaluation rubric sections and a numerical appendix:

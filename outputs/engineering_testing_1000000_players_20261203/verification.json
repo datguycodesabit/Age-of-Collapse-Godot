@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "raw_games_checked": 200000,
+  "seat_outcomes_checked": 1000000,
+  "unique_seeds_checked": 12500,
+  "overlap_with_prior_study": 0,
+  "batches": [
+    {
+      "configuration": "baseline",
+      "lineup": 0,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "baseline",
+      "lineup": 1,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "start_2",
+      "lineup": 0,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "start_2",
+      "lineup": 1,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "refill_3",
+      "lineup": 0,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "refill_3",
+      "lineup": 1,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "no_tonic",
+      "lineup": 0,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "no_tonic",
+      "lineup": 1,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "cache_6",
+      "lineup": 0,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "cache_6",
+      "lineup": 1,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "farm_cost_3",
+      "lineup": 0,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "farm_cost_3",
+      "lineup": 1,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "sequential_combat",
+      "lineup": 0,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "sequential_combat",
+      "lineup": 1,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "original_sites",
+      "lineup": 0,
+      "games": 12500,
+      "verified": true
+    },
+    {
+      "configuration": "original_sites",
+      "lineup": 1,
+      "games": 12500,
+      "verified": true
+    }
+  ],
+  "totals": {
+    "games": 200000,
+    "commands": 36391412,
+    "surface": 982897,
+    "boss_attempts": 0,
+    "boss_kills": 0,
+    "collapse_deaths": 16056,
+    "depleted_1": 0,
+    "depleted_2": 0,
+    "depleted_3": 0
+  },
+  "compressed_raw_sha256": {
+    "baseline_0/games.jsonl.gz": "2bea0639e47623cff1622ed4e0bf4602af7f77f354de172e59f463e004937be5",
+    "baseline_1/games.jsonl.gz": "c89d6789d7628479947c01b8769e02746c4d8e67a1bf81e2f784a266fd05c765",
+    "start_2_0/games.jsonl.gz": "f83b01ba0809c17db353912a6fcfc877ea07c0d32cf5935525ef3161602af722",
+    "start_2_1/games.jsonl.gz": "5b220a65d579baeaaf7932b8de25ec2433b063119a98440d38e232e2129ce128",
+    "refill_3_0/games.jsonl.gz": "4aef9dbd86e5c1ae73062b029341ea3ee8d5da6979a2272877068bfaed7b3614",
+    "refill_3_1/games.jsonl.gz": "c69b9c9ca2c268067f7687a9a4a2d3a8aea6f38101bf056129327370785da34a",
+    "no_tonic_0/games.jsonl.gz": "f5be4646192ec8e75fe7477511fe094a176bd08f742e2a1c87d6a8e485367a12",
+    "no_tonic_1/games.jsonl.gz": "5897a121d1c7f9ccef4333023641afd2804507b2824a1089f6b6d8a50d49d8d8",
+    "cache_6_0/games.jsonl.gz": "3d497464eb477e5a8e3569408d5a8234286f6a299e6816ec98a8612b814a77d6",
+    "cache_6_1/games.jsonl.gz": "3aa29f3515e9d0699ff5756b32b2b984ca6b72d9abe884170817889a6764e58f",
+    "farm_cost_3_0/games.jsonl.gz": "5cdbda59b599c986ff6ab23dfb105b5e9dbeb9a8ba39d1279f08bdc5cff46870",
+    "farm_cost_3_1/games.jsonl.gz": "6c879b4725edd3724442b25f0e40b34b5d352244e64fda9f0f2212f1de04685e",
+    "sequential_combat_0/games.jsonl.gz": "1efc5715d1c4c5f0ab6debe093ec940c5232a39bfd29073623f429b613e697ba",
+    "sequential_combat_1/games.jsonl.gz": "1298b488e0454453b6547da72fa2f9683e0f7068a449518c07a50c69e58f8e45",
+    "original_sites_0/games.jsonl.gz": "fbcb402e1d4c00e5640919b0d9924214c9afde9ff6b3cd6f7eaf45af1267e99c",
+    "original_sites_1/games.jsonl.gz": "07ad2a394a3b7237f2085e24ff4f770a40e366dd660f4ea8002f1efdf0c3e25a"
+  },
+  "checks": "Source hashes, runner hash, raw gzip integrity, record identities/order, all five seats, win accounting, route scores/rates/cluster intervals, seed-paired effects and intervals, final totals and seed separation."
+}

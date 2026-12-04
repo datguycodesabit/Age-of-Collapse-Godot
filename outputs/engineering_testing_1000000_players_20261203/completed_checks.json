@@ -1,0 +1,10 @@
+{
+  "simulator_tests": 157,
+  "legacy_tests": 13,
+  "godot_checks": 22,
+  "packaging_tests": 2,
+  "reference_reproductions": 8,
+  "raw_games_verified": 200000,
+  "player_outcomes_verified": 1000000,
+  "final_godot_script_errors": 0
+}
