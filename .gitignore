@@ -1,0 +1,15 @@
+.godot/
+.DS_Store
+builds/
+*.log
+*.blend1
+*.blend2
+outputs/local_web_simulator/.large_studies/
+
+.secrets/
+
+# Local agent settings and Python runtime files
+.codex/
+__pycache__/
+*.py[cod]
+*.lock

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/presentation/map_sandbox.gd" id="1"]
+[ext_resource type="Script" path="res://game/presentation/hex_board.gd" id="2"]
+[ext_resource type="Script" path="res://game/presentation/strategy_camera.gd" id="3"]
+[ext_resource type="PackedScene" path="res://game/presentation/map_hud.tscn" id="4"]
+
+[ext_resource type="Script" path="res://game/presentation/civilization_view.gd" id="5"]
+
+[ext_resource type="Script" path="res://game/presentation/cave_view.gd" id="6"]
+
+[sub_resource type="Environment" id="Environment_board"]
+background_mode = 1
+background_color = Color(0.107, 0.141, 0.138, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.82, 0.88, 1, 1)
+ambient_light_energy = 0.57
+
+[node name="MapSandbox" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_board")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -35, 0)
+light_color = Color(1, 0.86, 0.67, 1)
+light_energy = 1.08
+shadow_enabled = true
+directional_shadow_max_distance = 55.0
+
+[node name="Board" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Cave" type="Node3D" parent="."]
+script = ExtResource("6")
+
+[node name="Civilization" type="Node3D" parent="."]
+script = ExtResource("5")
+
+[node name="StrategyCamera" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="Pitch" type="Node3D" parent="StrategyCamera"]
+
+[node name="Camera3D" type="Camera3D" parent="StrategyCamera/Pitch"]
+current = true
+fov = 48.0
+near = 0.2
+far = 80.0
+
+[node name="MapHud" parent="." instance=ExtResource("4")]

@@ -1,0 +1,1800 @@
+Board game interview Q16: I choose population, research and civilization milestones. Additional thoughts: . Continue the design interview with only the remaining questions necessary to form a complete game concept, then help synthesize the design. Preserve every 4/5-rated requirement, the era-gated three-branch research system, independent research purchases, faster late-game research as a possibility, fixed neutral faction progression, 15 proposed rounds, 1–2 long seasons, two actions plus automatic production, dice combat, and multiple win paths.
+Interview: Question 17 — How should the neutral civilization operate?
+We've established the requirements for advancing technological eras:
+
+Population + Research + Civilization Milestones
+
+Players must grow their population, develop technology, and accomplish meaningful objectives before entering the next era. Those milestones might involve constructing infrastructure, capturing an outpost, or surviving a major disaster.
+
+This gives us a clear foundation for civilization development.
+
+Where the game stands
+Your game is now a competitive civilization-building survival game with three interconnected systems:
+
+Civilization development: Players establish settlements, control resource-producing tiles, increase population, and independently develop Economy, Military, and Science technologies.
+
+A living world: Neutral factions develop technology and strengthen their outposts on a fixed schedule, creating competition even when players avoid direct conflict.
+
+Environmental pressure: One or two long seasons define each game's conditions, periodically threatening resources and changing which strategies are viable.
+
+The working structure is 15 rounds, two actions per player turn, automatic resource production, and an unpredictable endgame. The exact rules still need balancing against the 60-minute playtime limit.
+
+We have three major questions left before developing a complete first-pass concept: neutral faction behavior, the final catastrophe and victory resolution, and player faction differences.
+
+Question 17: Who controls the neutral faction, and how does it develop?
+We know the neutral faction should grow stronger with each era, exploit disasters, occupy valuable outposts, and occasionally raid players.
+
+What we haven't established is how it decides what to do without requiring a fifth player.
+
+
+A. Automatic progression
+
+Every few rounds, the neutral faction gains technology, establishes additional outposts, and strengthens its defenses according to a fixed schedule.
+
+Predictable but strategically demanding.
+
+
+B. Dice-driven behavior
+
+At the end of each round, roll a die to determine whether the neutral faction expands, raids, fortifies, or develops technology.
+
+Unpredictable and relatively simple.
+
+
+C. Neutral faction event deck
+
+At the end of each round, draw a card describing the neutral faction's action. Cards could include raids, territorial expansion, technological breakthroughs, or occupation of abandoned resources.
+
+More thematic variety and special events.
+
+
+D. Reactive neutral faction
+
+The neutral faction reacts to players. It might raid the richest civilization, expand toward unoccupied resources, or strengthen outposts near advancing players.
+
+Makes the neutral faction respond to how the game develops.
+
+
+E. Scheduled advancement plus event cards
+
+The neutral faction automatically advances through technological eras at fixed rounds. An event card periodically determines its expansion, raids, or other actions.
+
+Combines predictable progression with unexpected threats.
+
+Additional thoughts (optional)
+For example, neutral outposts could spawn new units at the start of an era, or neutral raids could target nearby settlements...
+
+I favor E, since it separates technological advancement from neutral faction behavior. Players would know when the neutral faction becomes stronger, but not necessarily whether it will expand, fortify, or raid in a particular round.
+
+We should also make its actions quick enough to resolve without slowing down the game.
+
+Board game interview Q17: I choose scheduled era advancement plus neutral faction event cards. Additional thoughts: . Continue to Question 18 about the final catastrophe and victory resolution. Preserve all 4/5-rated ideas and established mechanics, then ask only the remaining essential questions before synthesizing a full game concept.
+Interview: Question 18 — What happens when the world finally collapses?
+We've now established the neutral faction's behavior:
+
+Fixed era advancement: The neutral faction becomes technologically stronger at predetermined rounds.
+
+Event cards: It can expand, fortify outposts, raid settlements, or exploit environmental changes.
+
+Independent development: Players can outpace or fall behind the neutral faction technologically.
+
+This creates two competing pressures: the environment threatens everyone's survival, while the neutral faction grows increasingly dangerous.
+
+Now we need to define the climax of the game.
+
+The final round should matter enormously
+You rated an unpredictable, potentially game-changing final turn 4/5. You also wanted multiple victory paths and high-risk, high-reward decisions.
+
+Our current victory system allows players to win early through difficult objectives. Otherwise, the strongest surviving civilization wins at the end.
+
+Question 18: How should the final catastrophe determine who survives?
+
+
+A. Survival requirements
+
+At the end of Round 15, each civilization must meet certain survival requirements, such as food, population, and shelter.
+
+Civilizations that survive compete for victory based on their overall development. Players can disrupt opponents' preparations in the final rounds.
+
+
+B. Final territorial collapse
+
+The last catastrophe destroys or disables large portions of the map. Civilizations must compete for the remaining safe territory.
+
+The final rounds emphasize military strategy, movement, and control of key locations.
+
+
+C. Final survival project
+
+Each civilization must complete a major survival project, such as a protected settlement, evacuation system, or self-sustaining colony.
+
+Different research branches provide different ways to prepare, and players can interfere with one another's projects.
+
+
+D. Final catastrophe card
+
+A catastrophic event is revealed several rounds before the end. Players must adapt their strategies to survive that specific disaster.
+
+Examples include a devastating winter, resource collapse, or invasion by the neutral faction.
+
+
+E. Final catastrophe plus survival requirements
+
+A catastrophe is revealed in advance. Each civilization must meet survival requirements influenced by that catastrophe. The strongest surviving civilization wins unless someone has already completed an early victory objective.
+
+Players can attack, sabotage, trade, and rapidly develop their civilizations during the final rounds.
+
+Additional thoughts (optional)
+For example, I want the final catastrophe to have several possible outcomes, or players should be able to sabotage one another's survival plans...
+
+I lean toward E, because it gives the game a meaningful climax without making the final outcome entirely random.
+
+For example, the last catastrophe could be revealed on Round 12 and resolve after Round 15. That gives players three rounds to prepare, negotiate, attack, or sabotage.
+
+Importantly, the catastrophe should be dangerous without automatically eliminating a player who made sound strategic decisions. This is especially important if we want players to feel that their research, expansion, and resource management actually mattered.
+
+After this, we'll settle the unique faction system and assemble the game into a coherent prototype with a board layout, resources, research branches, neutral faction behavior, seasonal effects, and victory conditions.
+
+Board game interview Q18: I choose an advance-revealed final catastrophe with survival requirements. Additional thoughts: . Continue to Question 19 about unique player factions, then synthesize the complete first-pass board game concept without asking unnecessary additional questions. Preserve all original 4/5-rated requirements and established decisions.
+Interview: Question 19 — How should unique player factions work?
+This is our final major design question before combining everything into a complete game concept.
+
+We've established the final catastrophe system: a disaster is revealed several rounds before Round 15, giving civilizations time to prepare. Players who haven't achieved an early victory must meet the catastrophe's survival requirements, and the strongest surviving civilization wins.
+
+Now we need to decide how the playable factions differ.
+
+The central design question
+Should factions primarily influence how players develop their civilizations, or should they have fundamentally different capabilities and objectives?
+
+
+A. Shared abilities with unique bonuses
+
+Every faction has identical actions, units, buildings, and technologies, but receives different starting resources and passive advantages.
+
+For example, one faction produces extra food, while another gains a combat bonus.
+
+
+B. Faction-specific technology specializations
+
+All factions access the same three research branches, but each has advantages in certain technologies.
+
+A military faction might research weapons more cheaply, while a scientific faction develops advanced infrastructure faster.
+
+
+C. Unique faction abilities
+
+Factions have special abilities that affect gameplay. One might capture neutral outposts more easily, another might survive disasters better, and another might trade resources more efficiently.
+
+Players still share the same fundamental turn structure.
+
+
+D. Faction-specific victory objectives
+
+Each faction has a unique difficult objective for achieving early victory.
+
+A scientific faction might construct an advanced survival system, while a military faction might need to control particular strategic locations.
+
+
+E. Unique abilities, research advantages, and objectives
+
+Every faction has a distinct ability, an advantage in one research branch, and a unique early victory objective.
+
+All factions retain access to the same core mechanics, research branches, and general victory conditions.
+
+Additional thoughts (optional)
+For example, I want factions to feel very different, but I don't want one faction locked into being a military civilization...
+
+My preference is E, but with one important restriction: faction bonuses should encourage certain strategies without forcing players into them. A military-oriented faction should still be able to win through research, and a scientific faction should still be capable of conquest.
+
+After your answer, I'll synthesize the design into a first-pass game concept with concrete mechanics, examples of gameplay, and a proposed rules structure. I'll also identify where the design may be too complicated for the 60-minute playtime and 15-minute teaching requirements.
+
+Board game interview Q19: My faction design choice is shared mechanics with unique faction bonuses. Additional thoughts: . The interview is now complete. Synthesize all 19 answers and every original idea rated 4 or 5 into a cohesive, detailed first-pass board game concept, including thematic premise, components, setup, map, factions, resources, turn structure, 15-round timeline, 1–2 long randomized seasons, era advancement, research branches, neutral faction AI, combat, environmental effects, early objectives, final catastrophe, victory and scoring, with concrete example mechanics. Distinguish confirmed choices from proposed details and flag balancing issues. Do not ask further interview questions.
+Board Game Design Concept: Age of Collapse
+Benedictine College ENGR 1200 | Concept Design v1.0
+
+Interview complete: 19 questions
+Circadians: Ład Chaosu - PORTAL GAMES Sp. z o.o
+1. Executive concept
+Age of Collapse is a competitive civilization-building strategy board game in which players establish settlements, develop technology, expand into resource-rich territories, and compete to survive an increasingly hostile world.
+
+Each player controls a civilization with unique starting advantages. Players can pursue economic development, scientific advancement, or military expansion, but must balance these strategies against deteriorating environmental conditions and a growing neutral civilization.
+
+The game progresses over 15 rounds, divided into one or two major seasonal periods. Environmental conditions affect resource availability, while the neutral civilization advances through technological eras and responds to the players' actions.
+
+Players can win by completing one of several difficult civilization objectives before the game ends. Otherwise, they must survive a final catastrophe and compete to become the strongest surviving civilization.
+
+Proposed design specifications
+2–4
+Players
+
+15
+Rounds
+
+≤60
+Minutes
+
+≤15
+Minutes to teach
+
+These are design targets, not yet demonstrated playtest results.
+
+2. Core gameplay loop
+Every civilization follows the same fundamental process:
+
+Produce resources. Controlled resource sites generate food, materials, or knowledge.
+
+Take two actions. Players can move, construct, research, recruit, or attack.
+
+Develop civilization. Increase population, improve technology, capture outposts, and achieve milestones.
+
+Respond to the world. Neutral faction events, era transitions, and seasonal effects alter available opportunities.
+
+Pursue victory. Complete an early objective or prepare to survive the final catastrophe.
+
+The central strategic decision is whether to invest in long-term improvements or pursue immediate gains through expansion and conquest.
+
+Neither approach should guarantee victory.
+
+3. Board and territory system
+Revive Solo Review: A Chillingly Good Game of Rediscovery
+Confirmed: Territory tiles provide resources, players use physical pieces to control them, and certain outposts belong to a hostile neutral faction.
+
+Proposed map design: A modular board composed of 19–25 hexagonal territory tiles, scaled to player count.
+
+Each territory has a resource or strategic feature.
+
+Territory
+
+Production or benefit
+
+Environmental vulnerability
+
+Orchard
+
+Food
+
+Frost
+
+Farmland
+
+Food
+
+Drought
+
+Mine
+
+Materials
+
+Flooding
+
+Ruins
+
+Materials or technology
+
+Raids
+
+Research site
+
+Knowledge
+
+Storm damage
+
+Mountain pass
+
+Controls movement
+
+Snow blockage
+
+Neutral fortress
+
+Strategic control and rewards
+
+Neutral reinforcement
+
+These are candidate tile types, not additional finalized requirements.
+
+Territory ownership
+Players establish control through a pawn or outpost building.
+
+A controlled production site generates its resource automatically.
+
+An opposing player may attempt to capture it.
+
+The neutral faction begins with control of several valuable locations.
+
+Terrain restrictions prevent units from moving freely across the entire map.
+
+Proposed simplification: Each tile holds only one production building. This avoids tracking several independent structures per tile.
+
+Territory should remain important even when some resources become temporarily inaccessible or permanently depleted.
+
+4. Resources and production
+I recommend beginning with only three principal resources:
+
+Food
+
+Supports population growth and survival requirements.
+
+Materials
+
+Used to construct buildings, recruit military units, and improve infrastructure.
+
+Knowledge
+
+Used to purchase technologies and progress through technological eras.
+
+A fourth resource, such as energy, could eventually be added, but the initial prototype should establish whether three resources provide enough strategic depth.
+
+Example production
+An orchard with a production building generates 1 Food per round. A mine produces 1 Material. A research laboratory produces 1 Knowledge.
+
+If summer provides a food-production bonus, the orchard may produce 2 Food instead.
+
+This makes seasonal conditions relevant without requiring several complicated calculations.
+
+5. Civilizations and factions
+All factions share the same action system, technological branches, buildings, and victory conditions.
+
+Confirmed: Their differences come primarily from unique starting advantages rather than entirely separate mechanics.
+
+Proposed playable factions
+Save 50% on Endzone - A World Apart: Prosperity on Steam
+The Cultivators
+
+Begin with additional food production.
+
+Advantage: Easier population growth and early economic development.
+
+Firefly Studios
+The Scholars
+
+Begin with additional knowledge or a research discount.
+
+Advantage: Faster technological development.
+
+Правила Войны – Возрождение / Total Domination Reborn 4.11.6 на андроид скачать
+The Wardens
+
+Begin with an additional military unit or defensive bonus.
+
+Advantage: Earlier expansion and stronger territory defense.
+
+Broken Roads
+The Salvagers
+
+Begin with additional materials or a construction discount.
+
+Advantage: Faster infrastructure development.
+
+Players are not restricted to their faction's advantage. For example, the Scholars can develop a powerful military, while the Wardens can pursue scientific victory.
+
+This preserves strategic freedom and reduces the amount of faction-specific rules players must learn.
+
+6. Turn structure
+Each round includes three phases:
+
+Phase
+
+Activity
+
+1. Production
+
+All players gain resources from controlled production sites
+
+2. Player actions
+
+Each player performs two actions
+
+3. World phase
+
+Neutral faction acts; scheduled season and era effects resolve
+
+Available player actions
+Action
+
+Effect
+
+Move
+
+Relocate units across accessible tiles
+
+Build
+
+Construct a production building, lab, or fortification
+
+Research
+
+Purchase an available technology
+
+Recruit
+
+Add a unit or grow population by paying its cost
+
+Attack
+
+Attempt to capture an enemy-controlled territory
+
+The same action system applies to every civilization.
+
+Suggested rule: An action resolves immediately, including combat. Players should not have to reference a complex separate combat procedure.
+
+The game uses automatic production instead of requiring players to spend actions manually collecting resources.
+
+7. Technological eras and research
+Individual civilization progression
+
+Proposed structure
+
+Era I
+
+Survival
+
+Era II
+
+Development
+
+Era III
+
+Advanced
+
+Players advance independently by meeting population, research, and civilization milestone requirements. Advancement unlocks more technologies but does not grant them automatically.
+
+Research branches
+Branch
+
+Early technology
+
+Mid-game
+
+Late-game
+
+Economy
+
+Improved farming
+
+Efficient production
+
+Automated infrastructure
+
+Military
+
+Basic weaponry
+
+Reinforced units
+
+Advanced combat
+
+Science
+
+Improved research
+
+Enhanced laboratories
+
+Catastrophe mitigation
+
+Important distinction: Unlocking Era III gives access to Era III technologies. Players must still purchase technologies within each branch and satisfy their prerequisites.
+
+A civilization might reach Era III while having invested heavily in Economy but relatively little in Military.
+
+Proposed advancement requirements
+Advancement
+
+Population
+
+Research
+
+Milestone
+
+Era I → II
+
+3
+
+2 technologies
+
+Develop or capture an outpost
+
+Era II → III
+
+5
+
+4 total technologies
+
+Complete 2 civilization milestones
+
+Exact numbers require playtesting. Higher-era science technologies could reduce future research costs, making late-game research faster without granting free upgrades.
+
+8. Neutral faction: The Remnants
+The Remnants are a non-player civilization that controls strategic outposts and becomes more dangerous as the game progresses.
+
+They serve three purposes: introduce competition for resources, provide military challenges, and establish the world's technological pace.
+
+Fixed era progression
+Rounds
+
+Neutral era
+
+Behavior
+
+1–5
+
+Era I
+
+Small outposts, limited defenses
+
+6–10
+
+Era II
+
+Stronger outposts and coordinated raids
+
+11–15
+
+Era III
+
+Advanced units, fortified positions, aggressive expansion
+
+Players may develop faster or slower than this schedule.
+
+Event-card behavior
+At the end of each round, draw one neutral faction card.
+
+Raid
+
+The nearest eligible neutral outpost attacks a player-controlled territory.
+
+Fortify
+
+Strengthen a neutral outpost's defenses.
+
+Expand
+
+Place a neutral unit on an adjacent unoccupied territory.
+
+Exploit
+
+The Remnants occupy territory weakened or abandoned by environmental events.
+
+Each card should have a short, precise resolution rule. If no eligible target exists, its fallback effect should be explicitly defined.
+
+The Remnants should not require a separate player or complicated artificial intelligence.
+
+9. Combat
+Confirmed: Combat uses dice, with strength influenced by unit advantages.
+
+Proposed combat rules
+Both players roll one six-sided die and add bonuses.
+
+Combat Strength
+=
+Die Roll
++
+Units
++
+Bonuses
+Combat Strength=Die Roll+Units+Bonuses
+Units could be counted up to a maximum of three, keeping rolls easy to calculate.
+
+For example:
+
+Attacking a neutral mine
+
+Attacker
+
+8
+Roll 4 + 3 units + 1 technology
+
+Defender
+
+6
+Roll 3 + 2 units + 1 terrain
+
+The attacker wins, captures the mine, and gains access to its resource production.
+
+A tentative rule is that the losing side removes one unit and retreats, with additional losses possible from high-risk attacks. Defenders win ties.
+
+High-risk attacks: Players could optionally commit an extra resource or unit for a combat bonus. If the attack fails, the committed resource or unit is lost.
+
+This directly supports your 5/5 risk-reward requirement while preserving simple dice resolution.
+
+10. Environmental seasons
+Your latest seasonal decision is clear: only one or two seasons occur during the entire game, and each season has a global effect.
+
+The starting season is randomly selected. If the game has two seasons, the second follows the normal seasonal sequence.
+
+For a 15-round game:
+
+Season timeline
+
+Proposed
+
+Season 1
+
+Rounds 1–7
+
+Season 2
+
+Rounds 8–15
+
+Proposed seasonal effects
+Season
+
+Global effect
+
+Spring
+
+Population growth costs 1 less Food
+
+Summer
+
+Food-producing sites generate +1 Food
+
+Autumn
+
+Construction costs 1 less Material
+
+Winter
+
+Food-producing sites generate 1 less Food, minimum 0
+
+These provide strong differences between games without requiring players to remember many conditional rules.
+
+Permanent environmental damage
+Your orchard example remains important. A season can also introduce a one-time, clearly defined collapse event.
+
+For example, when winter begins, unprotected orchard sites could become permanently depleted. This would happen to every qualifying orchard, not randomly to an individual player.
+
+Players can anticipate the risk and invest in protection, diversify food sources, or capture alternative production sites.
+
+To preserve the global-effects design, map changes should follow one shared rule rather than many independent tile-specific random events.
+
+11. Victory conditions
+There are two methods of victory.
+
+Method A: Early objective victory
+Players can win before Round 15 by completing one of several difficult objectives.
+
+Technological Ascendancy
+
+Reach Era III, research a required advanced technology, and construct a major research project.
+
+Territorial Dominance
+
+Control a specified number of strategic outposts, including at least one fortified neutral location.
+
+Economic Independence
+
+Establish a sufficiently developed, self-sustaining economy that meets defined production and population targets.
+
+These objectives must be difficult enough that players cannot achieve them routinely by the middle of the game.
+
+Their exact thresholds will depend on the number of players and available territory.
+
+Method B: Final survival victory
+If nobody completes an early objective, the game ends after Round 15.
+
+A final catastrophe card is revealed around Round 12, giving players several rounds to prepare.
+
+Example catastrophe: The Great Freeze
+
+Example only
+Revealed after Round 11 · Resolves after Round 15
+
+All civilizations must maintain at least 3 population, supply 4 Food, and control a protected settlement to survive.
+
+Civilizations failing these requirements are eliminated from final scoring.
+
+Among surviving civilizations, score the following:
+
+Category
+
+Proposed scoring
+
+Population
+
+1 point per surviving population
+
+Technology
+
+2 points per researched technology
+
+Territory
+
+1 point per controlled productive site
+
+Strategic outposts
+
+2 additional points per controlled neutral stronghold
+
+Civilization milestones
+
+2 points per completed milestone
+
+The highest score wins.
+
+If no civilization survives, nobody wins. This is an optional rule drawn from your lower-rated ideas and should be tested carefully.
+
+The final-round opportunity
+Because players can attack, capture resources, and disrupt opponents' survival plans, the final round can dramatically change the outcome.
+
+The game must avoid a situation in which a single unavoidable random card automatically eliminates the leading player.
+
+A strong final round should be unpredictable primarily because of player decisions, not arbitrary punishment.
+
+12. Physical components
+The game should rely primarily on physical pieces and a relatively small number of cards.
+
+Component
+
+Proposed quantity
+
+Modular territory tiles
+
+25
+
+Player settlement markers
+
+4
+
+Player unit pawns
+
+32
+
+Production building markers
+
+20
+
+Research laboratory markers
+
+8
+
+Neutral outpost markers
+
+8
+
+Neutral unit markers
+
+12
+
+Resource tokens
+
+60
+
+Technology / civilization reference boards
+
+4
+
+Neutral event cards
+
+20
+
+Catastrophe cards
+
+6
+
+Early victory objective cards
+
+3
+
+Seasonal cards
+
+4
+
+Six-sided dice
+
+2
+
+Round / era tracking board
+
+1
+
+This is a proposed inventory, not a verified manufacturing bill of materials. Tokens can be reused between players, and paper prototypes should come before custom-designed pieces.
+
+13. Game setup
+A simple setup procedure is necessary to satisfy your 4/5 requirement for easy setup.
+
+Assemble the modular map using a predetermined layout or a small number of approved layouts.
+
+Each player chooses a civilization, places their starting settlement and units, and receives starting resources.
+
+Place neutral outposts on designated strategic locations.
+
+Randomly determine the starting season and apply its global effect.
+
+Shuffle the neutral faction event deck and the final catastrophe deck.
+
+Set the round tracker to Round 1 and all civilizations to Era I.
+
+A proposed starting configuration is 2 population, 2 units, 2 Food, 2 Materials, and 1 Knowledge per player, with faction bonuses added afterward.
+
+The final catastrophe should remain hidden until its scheduled reveal. Early objectives should be public so opponents can recognize and interfere with a developing victory strategy.
+
+14. Complete 15-round structure
+Rounds
+
+Game phase
+
+Expected developments
+
+1–3
+
+Establishment
+
+Initial expansion, resource collection, early research
+
+4–5
+
+Competition
+
+First major outpost contests and civilization milestones
+
+6–7
+
+Escalation
+
+Neutral faction reaches Era II; stronger units emerge
+
+8–10
+
+Environmental transition
+
+Second season begins; players adjust economic strategies
+
+11
+
+Late development
+
+Neutral faction enters Era III
+
+12
+
+Catastrophe warning
+
+Final disaster revealed; survival requirements become known
+
+13–14
+
+Preparation
+
+Rapid research, military offensives, resource stockpiling
+
+15
+
+Final confrontation
+
+Last actions, potential sabotage, survival resolution and scoring
+
+The seasonal transition and neutral era transitions are independent.
+
+15. Example gameplay scenario
+Consider a four-player game starting in summer.
+
+The Scholars begin with a Knowledge bonus, while the Wardens have an additional military unit.
+
+During the first five rounds, the Scholars invest in laboratories and scientific research. The Wardens expand into neutral territory and capture a mine, gaining additional Materials each round.
+
+At Round 6, the Remnants advance to Era II and reinforce their outposts. The Wardens now face stronger resistance, while the Scholars begin developing more advanced technologies.
+
+At Round 8, the game enters autumn. Construction becomes cheaper, allowing the Scholars to develop infrastructure rapidly. The Wardens use their accumulated materials to establish fortified positions.
+
+By Round 11, the Remnants reach Era III. Both players must consider the danger posed by powerful neutral strongholds.
+
+At Round 12, the final catastrophe is revealed: a severe winter that will require food reserves and protected settlements.
+
+The Scholars begin constructing a protective system. The Wardens instead attempt to capture an agricultural outpost controlled by another player.
+
+During the final round, the Wardens launch a risky attack that could secure enough food for survival. The Scholars must decide whether to complete their research project or spend their remaining action defending their food supply.
+
+The outcome depends on technological preparation, territorial control, resource management, and calculated military risks.
+
+This is the kind of interaction the game should encourage.
+
+16. Verification against your original highest-rated ideas
+I checked every original idea rated 4 or 5 against this concept.
+
+Design requirement coverage
+
+Physical pieces
+
+Unit pawns, buildings, outposts, and resource tokens
+
+Supports different group sizes
+
+Target 2–4 players; map and objectives scale
+
+Dice
+
+Dice-based combat
+
+Clear effect-card rules
+
+Short neutral event and catastrophe cards
+
+High-risk attacks
+
+Optional combat commitments and losses
+
+Delayed effects
+
+Advance-revealed final catastrophe
+
+Multiple ways to win
+
+Three early objectives plus survival scoring
+
+Volatile final turn
+
+Final sabotage, capture, and survival decisions
+
+Event or effect tiles
+
+Special resource and strategic outpost tiles
+
+Easy setup
+
+Six-step setup procedure
+
+Random disasters
+
+Neutral events and catastrophe deck
+
+Consistent actions
+
+Five common actions for every faction
+
+Movement obstacles
+
+Mountains, blocked routes, and other terrain
+
+All 13 original 4/5-rated requirements are represented. However, three are not yet fully proven: game length across group sizes, the balance of final-round variability, and whether special outpost effects are interesting without introducing excessive rules.
+
+17. Important balancing issues
+These are the main issues I would investigate before treating this as a finished game.
+
+Issue
+
+Why it matters
+
+Proposed response
+
+15 rounds may take too long
+
+Four players take 120 total actions, excluding world events
+
+Target 15–20 seconds per action and test actual timing
+
+Research may dominate
+
+Technologies improve multiple aspects of a civilization
+
+Make research require meaningful investment and opportunity costs
+
+Conquest may snowball
+
+Capturing territory creates more resources to fund further conquest
+
+Use unit upkeep, defensive advantages, or limited army size
+
+Neutral faction may slow play
+
+15 event cards could generate many extra actions
+
+Resolve each neutral card in under 20 seconds
+
+Permanent resource loss may cause softlocks
+
+Players could lose the resources required for continued development
+
+Provide alternative resource production or trading mechanisms
+
+Early victory may bypass the endgame
+
+A player could finish before the catastrophe becomes relevant
+
+Make early objective thresholds demanding and test their completion timing
+
+Random starting season may be unbalanced
+
+Summer starts could offer much better economies than winter starts
+
+Adjust starting resources or seasonal bonuses
+
+Two-player balance may differ
+
+Less competition for outposts and resources
+
+Scale the map and objective thresholds to player count
+
+The biggest mechanical concern
+Fifteen rounds is ambitious for a game that includes research, armies, neutral enemies, resource production, and environmental effects.
+
+Even at 2 actions per turn, four players would perform 120 actions. At 20 seconds per action, that's 40 minutes before accounting for production, combat resolution, events, and scoring.
+
+I would preserve the 15-round structure initially but be prepared to reduce it to 10–12 rounds based on playtesting. We shouldn't simplify away the decisions that make the game interesting just to retain an arbitrary round count.
+
+18. What is confirmed versus proposed?
+Confirmed by your interview
+
+Proposed for prototyping
+
+Small settlements with unique faction bonuses
+
+Four factions and their starting bonuses
+
+Economy, Military, and Science research branches
+
+Specific technologies and costs
+
+Era advancement requiring population, research, and milestones
+
+Three eras and numerical thresholds
+
+Neutral faction with fixed era progression and event cards
+
+Remnant faction and 20-card event deck
+
+Dice-based combat with unit advantages
+
+Exact combat strength formula
+
+Two actions and automatic production
+
+Five-action menu
+
+Resource-producing tiles and strategic outposts
+
+Three-resource economy
+
+Random starting season and global effects
+
+Exact seasonal bonuses
+
+One or two long seasons
+
+Season change after Round 7
+
+Multiple early objectives and final survival victory
+
+Specific objective requirements and scoring
+
+Advance-revealed final catastrophe
+
+Round 12 reveal
+
+Proposed 15-round game
+
+Exact round-by-round pacing
+
+The first-pass concept is complete enough to begin developing and testing a prototype. The next phase is no longer brainstorming; it is determining whether the mechanics can coexist in a playable game.
+
+19. Final assessment and recommended next step
+I think the strongest part of this concept is the interaction between technological progress, territorial expansion, and environmental deterioration.
+
+Those three systems create meaningful strategic tradeoffs:
+
+Expanding provides resources but exposes players to military threats.
+
+Research creates long-term advantages but consumes resources and actions.
+
+Environmental collapse changes which investments remain valuable.
+
+The neutral faction prevents players from developing without external pressure.
+
+The final catastrophe rewards preparation while leaving room for last-minute competition.
+
+The biggest risk is not a lack of ideas. It is having so many interesting systems that each one receives too little attention during a 60-minute game.
+
+My recommendation is to prototype the complete economic and military loop first: resource production, two actions, basic research, and neutral outpost conquest. Once those mechanics are enjoyable, introduce seasonal effects and the endgame.
+
+That gives you a testable foundation without abandoning the more ambitious design.
+
+I've also saved the confirmed interview decisions, proposed mechanics, and outstanding balancing issues in your approved private Notion workspace: Age of Collapse — Board Game Concept v1.0.
+
+The concept is ready to move from brainstorming into prototype development.
+
+I want to create this into an actual 3d game with TABs like artwork and stuff. how can we go about beginning this project
+I think Age of Collapse could work particularly well as a 3D strategy game with the art style of Totally Accurate Battle Simulator (TABS).
+
+Rather than trying to build a full-scale Civilization game, I would start with a smaller, stylized 3D strategy game that combines civilization development, territorial expansion, technological progression, and environmental collapse.
+
+The important distinction is that we're turning the board game into a playable digital game, not merely creating a 3D representation of a physical board.
+
+1. The visual direction
+Gra | Totally Accurate Battle Simulator | PS+
+TABS-inspired characters
+
+Simple low-poly models, exaggerated proportions, colorful units, playful animation.
+
+Land of Honey and Wine on Steam
+3D strategy map
+
+Modular terrain, physical-looking structures, visible resource sites, and an angled camera.
+
+I would retain the clarity and charm of TABS, but make the gameplay more strategic and deliberate. Your armies don't necessarily need to use TABS-style physics simulation for every battle.
+
+My proposed visual identity
+Low-poly, colorful 3D environment.
+
+Hexagonal or irregular territory tiles with elevation.
+
+Miniature settlements that visually develop as technology advances.
+
+Characters with exaggerated, simple proportions.
+
+Animated neutral faction outposts and roaming units.
+
+Visually distinct seasons, from lush summers to frozen wastelands.
+
+A camera that can zoom from an overview of the civilization down to its individual soldiers and buildings.
+
+This style would be achievable for a small development team compared with realistic graphics.
+
+2. What software should we use?
+I would recommend this development stack:
+
+File:Godot logo original vertical.svg - Wikimedia Commons
+Godot Engine 4.7.2 — Game engine
+
+Free and open source. Handles the 3D world, game rules, user interface, unit movement, turns, and combat.
+
+My preferred choice for a small, custom strategy game.
+
+Download Godot
+blender 3d logo | Logo tutorial, Blender 3d, 3d logo
+Blender — 3D modeling
+
+Create low-poly characters, buildings, trees, mountains, resource sites, and other game assets.
+
+I'd use Blender 5.2 LTS for a stable asset-production workflow.
+
+Download Blender
+Download Free GitHub Logo PNG and SVG Icons
+GitHub — Project management and version control
+
+Store source code, track issues, manage branches, and collaborate with other developers.
+
+Especially useful if classmates contribute code or assets.
+
+Open GitHub
+Godot 4.7.2 is the current stable version listed by the project, while Blender offers stable and long-term-support releases. 
+
+godotengine.org
++1
+
+Alternatively, Unity 6 is an excellent choice if you prefer C# and its broader ecosystem of prebuilt assets. For this project, though, I'd start with Godot unless you already have substantial Unity experience.
+
+3. Our development roadmap
+Rockets, Planes, Soldiers on Steam
+Phase 1 — Build the interactive world
+
+Create a 3D hex map with a controllable camera. Players should be able to select tiles, move placeholder units, and inspect resource information.
+
+Goal: A working 3D map, even if the units are just cubes.
+
+Asset Store | Isometric, Game concept art, Cool wallpapers backgrounds
+Phase 2 — Implement civilization gameplay
+
+Add resources, production buildings, settlements, population, two-action turns, and Economy/Military/Science research.
+
+Goal: Play through several rounds with two civilizations.
+
+Army Rush - Mmimgame
+ Games
+Phase 3 — Combat and neutral faction
+
+Add dice combat, unit movement, territory capture, neutral outposts, automated faction progression, and event cards.
+
+Goal: Players can develop or conquer to gain advantages.
+
+城市建造卡牌遊戲《拼貼小島》Demo 更新上線 打造專屬牌組和獨特連擊《Islantiles》 - 巴哈姆特
+Phase 4 — Environmental systems and victory
+
+Implement randomized starting seasons, transitions, technological eras, catastrophe warnings, early victory objectives, and final scoring.
+
+Goal: A complete game from Round 1 through Round 15.
+
+Dominus - Multiplayer Sim Turn Based Strategy — дата выхода, описание, платформы | DZPlay
+Phase 5 — Visual polish and playtesting
+
+Replace placeholder models, create animations, add sound, improve UI, and balance the gameplay.
+
+Goal: A presentable playable game.
+
+4. What we should actually build first
+I would make our first milestone a single-player sandbox against a basic computer-controlled opponent, using the same rules intended for the eventual board game. Local multiplayer can come later, and online multiplayer should wait until the core gameplay works.
+
+Our first prototype would include:
+
+Prototype 0.1 — Minimum playable sandbox
+
+0 of 10 tasks completed
+
+0%
+
+
+Generate a small 19-tile 3D hex map
+
+Implement an orbiting and zoomable strategy camera
+
+Click a tile to select it
+
+Display the tile's resource and owner
+
+Place a starting settlement and military pawn
+
+Move units to accessible adjacent tiles
+
+Implement an End Turn button
+
+Generate resources from controlled tiles
+
+Display Food, Materials, and Knowledge in the UI
+
+Save and load the game state
+We shouldn't spend weeks creating attractive character models before confirming that selecting units, moving them, controlling resources, and ending turns feels good.
+
+5. How I would organize the code
+Use separate systems so the artwork doesn't become tightly coupled to the rules.
+
+AgeOfCollapse/
+├── scenes/
+│   ├── world/
+│   ├── units/
+│   ├── buildings/
+│   └── ui/
+├── scripts/
+│   ├── game_manager.gd
+│   ├── turn_manager.gd
+│   ├── hex_grid.gd
+│   ├── resource_system.gd
+│   ├── research_system.gd
+│   ├── combat_system.gd
+│   ├── neutral_faction.gd
+│   └── season_manager.gd
+├── data/
+│   ├── factions/
+│   ├── technologies/
+│   └── events/
+└── assets/
+    ├── models/
+    ├── materials/
+    └── animations/
+The important architectural decision is to separate the underlying board-game simulation from the 3D presentation. Game rules should work independently of character animations, camera movement, or visual effects. That makes balancing, automated testing, and future multiplayer support substantially easier.
+
+6. One design decision before development
+I recommend making a turn-based 3D strategy game first, rather than attempting fully physics-driven TABS-style real-time battles. We can add animated battle sequences later while preserving the original dice combat system.
+
+Here's the visual/gameplay distinction:
+
+Strategy layer: Move armies, develop settlements, research technologies, and conquer resource sites.
+
+Battle presentation: When an attack happens, show two groups of stylized soldiers clashing, with the outcome determined by the game's combat rules.
+
+That gives us much of the charm of TABS without requiring a complex physics combat simulation from day one.
+
+The best starting point is Godot + Blender, a 19-tile map, and one settlement with working movement and resource production. Once that foundation works, we can expand it system by system into the complete Age of Collapse concept.
+
+We can use the existing Age of Collapse concept in Notion as the design reference while the game code and assets live in a GitHub repository.
+
+What would be the best game engine, how should the plan be amde, and how should agent files work
+For Age of Collapse, I would build the project around three principles: a stable game engine, a detailed development plan with independently testable milestones, and a repository designed from the beginning for multiple AI coding agents.
+
+My recommendation is Godot 4 with GDScript, Blender for 3D assets, GitHub for source control, and Notion for planning and long-term project knowledge.
+
+Most importantly, I would design the project so that agents can develop the map, simulation, user interface, artificial intelligence, and artwork without constantly modifying the same files.
+
+1. Which game engine is best?
+File:Godot logo original vertical.svg - Wikimedia Commons
+Godot Engine 4
+
+My recommendation
+Lightweight, free, open-source, strong for custom turn-based gameplay, and relatively straightforward for coding agents to modify.
+Unity 2022 最新專業正式版 穩定使用 隨時安裝 | 蝦皮購物
+Unity 6
+
+Excellent 3D tooling, a large asset ecosystem, C#, and mature animation workflows. A strong alternative if sophisticated character animation and asset-store integration are higher priorities.
+
+友情链接 | 温志洪
+Unreal Engine 5
+
+Powerful rendering and physics systems, but considerably more engine infrastructure than this particular turn-based strategy game needs.
+
+Criterion
+
+Godot
+
+Unity
+
+Unreal
+
+Turn-based strategy
+
+Excellent
+
+Excellent
+
+Good
+
+Stylized low-poly 3D
+
+Excellent
+
+Excellent
+
+Excellent
+
+Agent-friendly text code
+
+Excellent
+
+Excellent
+
+Good
+
+Small project iteration
+
+Excellent
+
+Good
+
+Fair
+
+Advanced character animation
+
+Good
+
+Excellent
+
+Excellent
+
+Engine licensing
+
+Free, open-source
+
+Free tier, conditions apply
+
+Royalty conditions apply
+
+My overall choice
+
+1st
+
+2nd
+
+3rd
+
+Godot supports 3D rendering, navigation, and multiplayer systems. Its AStar3D pathfinding is particularly suitable for movement across discrete territory positions. Unity 6.3 LTS is also a viable choice, with support through December 2027. 
+
+GitHub
++2
+
+Which language?
+I'd use GDScript initially, not C#.
+
+GDScript is concise, integrates directly with Godot, and makes small iterative modifications relatively easy. C# becomes more attractive if you already have a C# team or need to share large amounts of .NET code.
+
+Your game won't be computationally intensive enough at the initial scale for GDScript performance to be a concern.
+
+2. How I would structure the development plan
+I would not organize everything into a single huge game-design document.
+
+Instead, use three levels of planning:
+
+Level 1: Game Design Document (GDD)
+
+Defines what the game is supposed to do, including its rules, economy, research system, factions, combat, victory conditions, and visual style.
+
+Level 2: Technical Architecture Document
+
+Defines how the game works internally, where the state lives, how components communicate, and which systems own which responsibilities.
+
+Level 3: Implementation Plan
+
+Breaks development into milestones, tasks, acceptance criteria, dependencies, and tests that agents can independently complete.
+
+The design document describes the product. The architecture describes the system. The implementation plan describes the work.
+
+Proposed milestones
+M0 — Project foundation
+
+Establish Godot project, GitHub repository, coding standards, test framework, documentation, and agent instructions.
+
+Exit condition: A clean checkout opens and runs successfully.
+
+M1 — Core simulation
+
+Implement hex coordinates, tile ownership, resources, turn progression, action validation, and game-state serialization without requiring graphics.
+
+Exit condition: Automated tests can execute valid turns and reject illegal moves.
+
+M2 — Interactive 3D board
+
+Render terrain, settlements, and placeholder units. Add camera movement, tile selection, movement, and a HUD.
+
+Exit condition: A player can interact with the simulation through the 3D interface.
+
+M3 — Economic and technological gameplay
+
+Add production buildings, population, three research branches, technologies, and era milestones.
+
+Exit condition: Multiple civilizations can develop through different strategic paths.
+
+M4 — Combat and world systems
+
+Implement dice combat, neutral outposts, neutral event cards, scheduled era progression, and terrain restrictions.
+
+Exit condition: A complete match can run against the neutral faction.
+
+M5 — Complete playable game
+
+Add seasons, catastrophe warnings, early victory objectives, survival resolution, game scoring, and basic computer opponents.
+
+Exit condition: A full 15-round game can be completed without developer intervention.
+
+M6 — TABS-inspired art and polish
+
+Replace placeholder assets with low-poly environments, animated characters, buildings, visual effects, sound, and improved interface design.
+
+Exit condition: The game has a consistent visual identity and passes performance and usability tests.
+
+I would not assign calendar deadlines until the first technical milestone reveals how quickly the implementation is progressing.
+
+The most important planning rule
+Every task needs an objective acceptance test.
+
+For example, avoid assigning an agent a task called Implement movement.
+
+Instead:
+
+Implement hex-based unit movement. Units may move only across traversable adjacent tiles, must not pass through impassable terrain, and must reject movements that exceed their movement allowance. Include automated tests for valid movement, blocked movement, and unreachable destinations.
+
+That is much easier to implement, review, and verify.
+
+3. How agent files should work
+This is where I would invest some effort early.
+
+I would make AGENTS.md the primary instruction file for every coding agent.
+
+It is an established convention for placing repository-specific instructions, build steps, test requirements, and coding rules where agents can discover them. OpenAI also uses repository-local skills for repeatable, specialized workflows. 
+
+agentsmd.ai
++1
+
+Recommended repository structure
+AgeOfCollapse/
+
+AGENTS.md
+
+— Global instructions for every agent
+
+README.md
+
+— Human setup instructions
+
+project.godot
+
+— Godot project configuration
+
+docs/
+
+— Design, architecture, milestones
+
+game/
+
+— Godot scenes and gameplay code
+
+assets/
+
+— Blender sources, models, materials
+
+tests/
+
+— Unit and integration tests
+
+tools/
+
+— Development and asset scripts
+
+.agents/skills/
+
+— Reusable coding-agent workflows
+
+.github/workflows/
+
+— Automated validation on PRs
+
+I would use multiple instruction files, but only where they serve different purposes.
+
+File
+
+Purpose
+
+/AGENTS.md
+
+Rules every agent must follow
+
+/game/simulation/AGENTS.md
+
+Simulation invariants and game rules
+
+/game/presentation/AGENTS.md
+
+UI, camera, and rendering conventions
+
+/assets/AGENTS.md
+
+Modeling standards and asset requirements
+
+/docs/ARCHITECTURE.md
+
+Technical system design
+
+/docs/GDD.md
+
+Approved and proposed gameplay rules
+
+/docs/IMPLEMENTATION_PLAN.md
+
+Milestones and acceptance criteria
+
+/docs/DECISIONS.md
+
+Architectural decisions and changes
+
+/docs/STATUS.md
+
+Current verified project status
+
+I would not create 15 different agent personalities or enormous instruction files. That usually introduces unnecessary context and contradictory directions.
+
+4. What goes inside AGENTS.md?
+Here's the sort of root file I would use.
+
+
+# Age of Collapse - Agent Instructions
+
+## Project
+A turn-based 3D civilization strategy game built
+with Godot 4 and GDScript.
+
+## Source of Truth
+- Gameplay rules: docs/GDD.md
+- Architecture: docs/ARCHITECTURE.md
+- Milestones: docs/IMPLEMENTATION_PLAN.md
+- Decisions: docs/DECISIONS.md
+- Current progress: docs/STATUS.md
+
+## Required Workflow
+1. Read relevant documentation before editing.
+2. Identify affected files and dependencies.
+3. Make the smallest complete change.
+4. Add or update tests for behavior changes.
+5. Run available validation.
+6. Report changes, tests, and limitations.
+7. Do not claim untested features work.
+
+## Architecture Rules
+- Simulation logic must not depend on 3D scenes.
+- Game state has one authoritative owner.
+- UI reads state and submits requested actions.
+- All actions use a common validation pipeline.
+- Random behavior must support deterministic tests.
+- Use typed GDScript for gameplay systems.
+- Do not change public interfaces without
+  updating dependent systems and tests.
+
+## Scope
+- Do not rewrite unrelated files.
+- Do not change approved game mechanics silently.
+- Do not add dependencies without justification.
+- Do not replace working code merely for style.
+- Do not overwrite another agent's active changes.
+
+## Completion Requirements
+- Changes compile or parse successfully.
+- Relevant automated tests pass.
+- Acceptance criteria are satisfied.
+- New behavior is documented.
+- Remaining issues are reported accurately.
+
+## Asset Rules
+- Keep original editable 3D source files.
+- Use consistent scale, naming, and orientation.
+- Do not commit unlicensed third-party assets.
+- Prefer placeholder geometry until mechanics work.
+An AGENTS.md file is not a replacement for the project documentation. It tells agents where to find the truth and how to work safely.
+
+For example, the GDD might say combat ties go to defenders. The simulation agent's instructions say to implement rules from the GDD, not invent a different combat system.
+
+5. Multiple agents should have clear ownership
+For Age of Collapse, I would separate work into five development domains.
+
+Simulation agent
+
+Owns turn logic, resources, research, combat calculations, game state, and victory conditions.
+
+Primary ownership: game/simulation/
+
+World agent
+
+Owns hex generation, tile meshes, terrain, camera, selection, and unit visualization.
+
+Primary ownership: game/world/
+
+AI agent
+
+Owns neutral behavior, event resolution, and later computer-player strategy.
+
+Primary ownership: game/ai/
+
+Visual and interface agent
+
+Owns HUD, menus, 3D models, materials, animations, and visual feedback.
+
+Primary ownership: game/ui/ and assets/
+
+Integration and test agent
+
+Reviews compatibility between systems, tests saved games, validates builds, and identifies regressions.
+
+Primary ownership: tests/ and CI tooling
+
+These are responsibility areas, not five autonomous agents that need to run continuously. Initially, one coding agent can handle each task using these boundaries.
+
+When the architecture becomes stable, work can be parallelized.
+
+6. How should agents communicate?
+I would use a structured handoff process rather than letting agents edit the same shared plan whenever they want.
+
+Approved task
+
+Scope, dependencies, acceptance criteria
+
+Agent branch A
+
+Simulation implementation
+
+Agent branch B
+
+World visualization
+
+Pull request + automated tests
+
+Review API compatibility and behavior
+
+Merge verified work
+
+Update project status and decisions
+
+Each agent should work on an isolated branch or worktree. A task should specify which files it may modify and what interfaces it must preserve.
+
+For example, the simulation agent could implement GameState.move_unit(unit_id, target_tile) while the world agent implements the visual interaction that calls it.
+
+That interface should be agreed on before both agents start. Otherwise, they may create incompatible systems.
+
+An example task handoff
+
+task_id: AOC-012
+title: Implement hexagonal movement
+owner: simulation
+status: ready
+
+depends_on:
+  - AOC-008 # Hex coordinate representation
+
+allowed_paths:
+  - game/simulation/
+  - tests/simulation/
+
+requirements:
+  - Validate hex adjacency
+  - Reject impassable terrain
+  - Respect unit movement allowance
+  - Do not modify rendering code
+
+acceptance:
+  - Legal movements update game state
+  - Illegal movements leave state unchanged
+  - Movement tests pass
+  - Godot project parses without errors
+
+deliverables:
+  - Implementation
+  - Automated tests
+  - Summary of limitations
+
+You don't necessarily need a YAML file for every task. GitHub Issues can hold this information, and a template makes it consistent.
+
+7. How Notion, GitHub, and agent memory should interact
+Since you're already using Notion as a shared knowledge workspace, I would keep it as the planning and decision-making layer rather than putting every technical detail into it.
+
+System
+
+Source of truth for
+
+Notion
+
+Project vision, approved game rules, design decisions, roadmap, and meeting notes
+
+GitHub repository
+
+Source code, assets, tests, technical instructions, and current implementation
+
+GitHub Issues / PRs
+
+Individual tasks, reviews, and verified completion
+
+AGENTS.md
+
+Coding-agent behavior and repository constraints
+
+docs/STATUS.md
+
+Concise snapshot of what actually works in the latest integrated build
+
+I would establish two important rules:
+
+First, agents should not automatically treat brainstormed ideas as finalized requirements. Your game-design interview contains both confirmed decisions and proposed mechanics. The GDD should explicitly distinguish them.
+
+Second, avoid two competing sources of truth. Notion can hold the master game-design decisions, but each development milestone should reference a specific approved version of the GDD stored with the repository. Agents should not continuously fetch changing Notion pages and silently reinterpret implementation requirements.
+
+For durable memory, I would record major design corrections and architectural decisions in Notion, while preserving exact code-related details, tests, and implementation status in GitHub.
+
+8. Reusable skills for the agents
+I would begin with three reusable skills under .agents/skills/, rather than creating complex custom agents immediately.
+
+Skill
+
+Responsibility
+
+godot-validation
+
+Run Godot project checks, automated tests, and report failures
+
+gameplay-feature
+
+Implement a gameplay rule, validate its behavior, and update relevant documentation
+
+asset-pipeline
+
+Import Blender models, validate scale and materials, and verify asset references
+
+OpenAI documents this combination of repository instructions, local skills, and automated GitHub workflows as a way to make recurring coding tasks more consistent. 
+
+OpenAI Developers
+
+Once the project is functional, a fourth skill for balance simulations would be particularly useful. It could run thousands of headless games with different starting seasons and strategies to detect advantages, unwinnable situations, and unusually strong research paths.
+
+9. What I would establish before the first line of gameplay code
+Project initialization checklist
+
+0/8
+
+
+Lock the Godot version and choose GDScript
+
+Create the private GitHub repository
+
+Add README.md, AGENTS.md, and .gitignore
+
+Publish the initial Game Design Document
+
+Write the technical architecture and game-state interfaces
+
+Create the implementation plan and issue templates
+
+Set up headless Godot validation in GitHub Actions
+
+Implement and test the first hex-grid simulation
+My recommended architecture
+One final technical decision is especially important: build Age of Collapse as a deterministic game simulation with a separate 3D presentation layer.
+
+The simulation owns facts such as whose turn it is, who controls a tile, how many resources a settlement has, and which civilization won combat.
+
+The 3D layer only displays those facts, gathers player input, and animates the results.
+
+That separation gives you substantial flexibility. You can change the TABS-inspired appearance without rewriting the rules, test game balance without rendering thousands of frames, add computer-controlled opponents more easily, and eventually support multiplayer.
+
+The first deliverable should be an architecture-ready Godot repository containing the GDD, implementation plan, AGENTS.md, simulation interfaces, and automated validation. After that, the first coding milestone should be a simple 3D hex map connected to a tested turn-based simulation.
+
+That foundation will make the project much easier to grow, especially if you intend to use several coding agents throughout development.
+

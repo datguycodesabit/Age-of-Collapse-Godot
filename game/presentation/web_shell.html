@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$GODOT_PROJECT_NAME</title>
+$GODOT_HEAD_INCLUDE
+<style>
+:root { color-scheme: dark; font-family: Arial, sans-serif; background: #15121b; color: #f2e6d9; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+#canvas { display: block; width: 100%; height: 100%; outline: none; }
+#loading { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background-color: #15121b;
+ background-image: radial-gradient(ellipse at 50% 42%, #322b3b88, transparent 65%),
+ repeating-linear-gradient(0deg, transparent 0 47px, #08060c55 48px 50px),
+ repeating-linear-gradient(90deg, transparent 0 118px, #08060c33 119px 121px); }
+.cover { width: min(100%, 380px); text-align: center; }
+.gate { display: block; width: 88px; height: 88px; object-fit: contain; image-rendering: pixelated; margin: 0 auto 28px;
+ filter: drop-shadow(0 0 28px #d5936433); }
+h1 { font: 500 clamp(28px, 6vw, 38px)/1.15 Georgia, serif; margin: 0; color: #f7cf87; }
+.subtitle { margin: 10px 0 42px; font-size: 16px; color: #cbbcc6; letter-spacing: .06em; }
+progress { appearance: none; display: block; width: 100%; height: 6px; border: 0; border-radius: 4px; overflow: hidden;
+ background: #322b3b; accent-color: #f7cf87; }
+progress::-webkit-progress-bar { background: #322b3b; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, #d59364, #f7cf87); border-radius: 4px; }
+progress::-moz-progress-bar { background: #f7cf87; }
+.loading-text { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 14px; color: #cbbcc6; }
+#failure { white-space: pre-line; line-height: 1.5; font-size: 14px; }
+button { margin-top: 16px; padding: 12px 30px; font: inherit; color: #f2e6d9; border: 1px solid #f7cf87;
+ border-radius: 3px; background: #6b503b; cursor: pointer; }
+button:focus-visible { outline: 2px solid #f7cf87; outline-offset: 4px; }
+[hidden] { display: none !important; }
+progress:not([value]) { animation: breathe 1.5s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: .45; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { progress:not([value]) { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Your browser does not support the canvas needed to play.</canvas>
+<div id="loading">
+ <main class="cover" aria-label="Loading Dice Expedition">
+  <img class="gate" src="$GODOT_SPLASH" width="88" height="88" alt="">
+  <h1>Age of Collapse</h1>
+  <p class="subtitle">Dice Expedition</p>
+  <div id="download">
+   <progress id="progress" aria-label="Game download"></progress>
+   <div class="loading-text"><span id="phase" role="status">Loading the cave…</span><span id="percent" aria-hidden="true"></span></div>
+  </div>
+  <p id="failure" role="alert" hidden></p>
+  <button id="retry" type="button" hidden>Retry</button>
+  <noscript>Enable JavaScript to play Dice Expedition.</noscript>
+ </main>
+</div>
+<script>
+window.aocLoadingFailed = function (error) {
+ const failure = document.getElementById('failure');
+ document.getElementById('download').hidden = true;
+ failure.textContent = 'The cave could not be loaded.\n' + (error.message || String(error));
+ failure.hidden = false;
+ document.getElementById('retry').hidden = false;
+};
+window.aocGameReady = function () {
+ const overlay = document.getElementById('loading');
+ if (overlay) overlay.remove();
+ document.getElementById('canvas').focus();
+};
+document.getElementById('retry').addEventListener('click', function () { window.location.reload(); });
+</script>
+<script src="$GODOT_URL" onerror="window.aocLoadingFailed('Check your connection and try again.')"></script>
+<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+if (typeof Engine !== 'undefined') {
+ const engine = new Engine(GODOT_CONFIG);
+ const missing = Engine.getMissingFeatures({threads: false});
+ if (missing.length) {
+  window.aocLoadingFailed('Your browser needs support for ' + missing.join(', ') + '.');
+ } else {
+  engine.startGame({onProgress: function (current, total) {
+   const progress = document.getElementById('progress');
+   if (!progress) return;
+   if (current > 0 && total > 0) {
+    progress.max = total;
+    progress.value = current;
+    document.getElementById('percent').textContent = Math.floor(current / total * 100) + '%';
+    if (current >= total) {
+     document.getElementById('phase').textContent = 'Preparing the cave…';
+     document.getElementById('percent').textContent = '';
+     progress.removeAttribute('value');
+    }
+   }
+  }}).then(function () {
+   const phase = document.getElementById('phase');
+   if (phase) phase.textContent = 'Preparing the cave…';
+  }).catch(window.aocLoadingFailed);
+ }
+}
+</script>
+</body>
+</html>

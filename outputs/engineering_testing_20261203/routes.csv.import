@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://8n5m5b8we084"
+
+[deps]
+
+files=["res://outputs/engineering_testing_20261203/routes.lineup.translation", "res://outputs/engineering_testing_20261203/routes.games.translation", "res://outputs/engineering_testing_20261203/routes.depth.translation", "res://outputs/engineering_testing_20261203/routes.seats.translation", "res://outputs/engineering_testing_20261203/routes.mean.translation", "res://outputs/engineering_testing_20261203/routes.score.translation", "res://outputs/engineering_testing_20261203/routes.score.translation", "res://outputs/engineering_testing_20261203/routes.win.translation", "res://outputs/engineering_testing_20261203/routes.surface.translation", "res://outputs/engineering_testing_20261203/routes.mine.translation", "res://outputs/engineering_testing_20261203/routes.later.translation", "res://outputs/engineering_testing_20261203/routes.delta.translation", "res://outputs/engineering_testing_20261203/routes.delta.translation", "res://outputs/engineering_testing_20261203/routes.delta.translation"]
+
+source_file="res://outputs/engineering_testing_20261203/routes.csv"
+dest_files=["res://outputs/engineering_testing_20261203/routes.lineup.translation", "res://outputs/engineering_testing_20261203/routes.games.translation", "res://outputs/engineering_testing_20261203/routes.depth.translation", "res://outputs/engineering_testing_20261203/routes.seats.translation", "res://outputs/engineering_testing_20261203/routes.mean.translation", "res://outputs/engineering_testing_20261203/routes.score.translation", "res://outputs/engineering_testing_20261203/routes.score.translation", "res://outputs/engineering_testing_20261203/routes.win.translation", "res://outputs/engineering_testing_20261203/routes.surface.translation", "res://outputs/engineering_testing_20261203/routes.mine.translation", "res://outputs/engineering_testing_20261203/routes.later.translation", "res://outputs/engineering_testing_20261203/routes.delta.translation", "res://outputs/engineering_testing_20261203/routes.delta.translation", "res://outputs/engineering_testing_20261203/routes.delta.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

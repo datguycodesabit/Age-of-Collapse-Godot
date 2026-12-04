@@ -1,0 +1,50 @@
+[
+  {
+    "configuration": "baseline",
+    "lineup": 0,
+    "seed": 20261203,
+    "identical": true
+  },
+  {
+    "configuration": "baseline",
+    "lineup": 1,
+    "seed": 20261203,
+    "identical": true
+  },
+  {
+    "configuration": "cache_6",
+    "lineup": 0,
+    "seed": 20261203,
+    "identical": true
+  },
+  {
+    "configuration": "cache_6",
+    "lineup": 1,
+    "seed": 20261203,
+    "identical": true
+  },
+  {
+    "configuration": "start_2",
+    "lineup": 0,
+    "seed": 20261203,
+    "identical": true
+  },
+  {
+    "configuration": "start_2",
+    "lineup": 1,
+    "seed": 20261203,
+    "identical": true
+  },
+  {
+    "configuration": "sequential_combat",
+    "lineup": 0,
+    "seed": 20261203,
+    "identical": true
+  },
+  {
+    "configuration": "sequential_combat",
+    "lineup": 1,
+    "seed": 20261203,
+    "identical": true
+  }
+]

@@ -1,0 +1,3586 @@
+{
+  "baseline": [
+    {
+      "seat": 3,
+      "rows": [
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            1,
+            1
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            1,
+            1
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            3,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 1,
+          "action": "Rest",
+          "position_in": [
+            3,
+            3
+          ],
+          "position_out": [
+            3,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            3,
+            3
+          ],
+          "position_out": [
+            5,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            5,
+            3
+          ],
+          "position_out": [
+            5,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            5,
+            5
+          ],
+          "position_out": [
+            3,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 2,
+          "action": "Rest",
+          "position_in": [
+            3,
+            5
+          ],
+          "position_out": [
+            3,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 3,
+          "action": "Delve",
+          "position_in": [
+            3,
+            5
+          ],
+          "position_out": [
+            1,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 3,
+          "action": "Delve",
+          "position_in": [
+            1,
+            5
+          ],
+          "position_out": [
+            0,
+            6
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 3,
+          "action": "Rest",
+          "position_in": [
+            0,
+            6
+          ],
+          "position_out": [
+            0,
+            6
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            0,
+            6
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 4,
+          "action": "Drink Energy Tonic",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            1,
+            9
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            1,
+            9
+          ],
+          "position_out": [
+            3,
+            9
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            3,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 4,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 5,
+          "action": "Farm",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            0,
+            6
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 2,
+          "farm_zone": 3,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 6,
+          "action": "Delve",
+          "position_in": [
+            0,
+            6
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 6,
+          "action": "Delve",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 6,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 7,
+          "action": "Mine",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 1,
+          "farm_zone": 3,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 7,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 8,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 9,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 5
+        },
+        {
+          "turn": 10,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 7
+        },
+        {
+          "turn": 11,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 9
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            0,
+            7
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 9
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            7
+          ],
+          "position_out": [
+            0,
+            5
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 8
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            5
+          ],
+          "position_out": [
+            1,
+            4
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 7
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            4
+          ],
+          "position_out": [
+            3,
+            4
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 6
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            3,
+            4
+          ],
+          "position_out": [
+            4,
+            4
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 5
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            4,
+            4
+          ],
+          "position_out": [
+            5,
+            3
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            5,
+            3
+          ],
+          "position_out": [
+            3,
+            3
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            3,
+            3
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            0,
+            2
+          ],
+          "loot_in": 9,
+          "loot_out": 9,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            2
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 9,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 12,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 12,
+          "action": "Boss roll",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 13,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 13,
+          "action": "Boss roll",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 14,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 14,
+          "action": "Boss roll",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 15,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 6
+        },
+        {
+          "turn": 15,
+          "action": "Boss seals entrance",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 6
+        }
+      ]
+    },
+    {
+      "seat": 4,
+      "rows": [
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            1,
+            1
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            1,
+            1
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            2,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 1,
+          "action": "Rest",
+          "position_in": [
+            2,
+            3
+          ],
+          "position_out": [
+            2,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            2,
+            3
+          ],
+          "position_out": [
+            4,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            4,
+            3
+          ],
+          "position_out": [
+            5,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            5,
+            3
+          ],
+          "position_out": [
+            5,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 2,
+          "action": "Rest",
+          "position_in": [
+            5,
+            5
+          ],
+          "position_out": [
+            5,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 3,
+          "action": "Delve",
+          "position_in": [
+            5,
+            5
+          ],
+          "position_out": [
+            3,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 3,
+          "action": "Delve",
+          "position_in": [
+            3,
+            5
+          ],
+          "position_out": [
+            1,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 3,
+          "action": "Rest",
+          "position_in": [
+            1,
+            5
+          ],
+          "position_out": [
+            1,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            1,
+            5
+          ],
+          "position_out": [
+            0,
+            6
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            0,
+            6
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 4,
+          "action": "Drink Energy Tonic",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 4,
+          "action": "Mine",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 1,
+          "farm_zone": 3,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 4,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 5,
+          "action": "Delve",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            2,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 5,
+          "action": "Delve",
+          "position_in": [
+            2,
+            9
+          ],
+          "position_out": [
+            4,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 5,
+          "action": "Delve",
+          "position_in": [
+            4,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 5,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 6,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 7,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 8,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 6
+        },
+        {
+          "turn": 9,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 8
+        },
+        {
+          "turn": 10,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 10
+        },
+        {
+          "turn": 11,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 10
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            3,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 9
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            3,
+            9
+          ],
+          "position_out": [
+            1,
+            9
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 8
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            9
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 7
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            0,
+            6
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 6
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            6
+          ],
+          "position_out": [
+            0,
+            4
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 5
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            4
+          ],
+          "position_out": [
+            2,
+            4
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            2,
+            4
+          ],
+          "position_out": [
+            4,
+            4
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            4,
+            4
+          ],
+          "position_out": [
+            5,
+            3
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            5,
+            3
+          ],
+          "position_out": [
+            3,
+            3
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            3,
+            3
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 12,
+          "action": "Rest",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 12,
+          "action": "Boss roll",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 13,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            1,
+            1
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 13,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            1
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 11,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 13,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 13,
+          "action": "Boss roll",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 14,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 14,
+          "action": "Boss roll",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 15,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 15,
+          "action": "Boss seals entrance",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        }
+      ]
+    }
+  ],
+  "cache_6": [
+    {
+      "seat": 3,
+      "rows": [
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            1,
+            1
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            1,
+            1
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            3,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 1,
+          "action": "Rest",
+          "position_in": [
+            3,
+            3
+          ],
+          "position_out": [
+            3,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            3,
+            3
+          ],
+          "position_out": [
+            5,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            5,
+            3
+          ],
+          "position_out": [
+            5,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            5,
+            5
+          ],
+          "position_out": [
+            3,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 2,
+          "action": "Rest",
+          "position_in": [
+            3,
+            5
+          ],
+          "position_out": [
+            3,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 3,
+          "action": "Delve",
+          "position_in": [
+            3,
+            5
+          ],
+          "position_out": [
+            1,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 3,
+          "action": "Delve",
+          "position_in": [
+            1,
+            5
+          ],
+          "position_out": [
+            0,
+            6
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 3,
+          "action": "Rest",
+          "position_in": [
+            0,
+            6
+          ],
+          "position_out": [
+            0,
+            6
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            0,
+            6
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 4,
+          "action": "Drink Energy Tonic",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            1,
+            9
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            1,
+            9
+          ],
+          "position_out": [
+            3,
+            9
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            3,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 0,
+          "loot_out": 6,
+          "cache_loot": 6,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 4,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 5,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 6,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 5
+        },
+        {
+          "turn": 7,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 7
+        },
+        {
+          "turn": 8,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 9
+        },
+        {
+          "turn": 9,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 10
+        },
+        {
+          "turn": 10,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 10
+        },
+        {
+          "turn": 11,
+          "action": "Rest",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            5,
+            9
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 10
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            5,
+            9
+          ],
+          "position_out": [
+            3,
+            9
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 9
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            3,
+            9
+          ],
+          "position_out": [
+            1,
+            9
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 8
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            9
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 7
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            0,
+            6
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 6
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            6
+          ],
+          "position_out": [
+            0,
+            4
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 5
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            4
+          ],
+          "position_out": [
+            2,
+            4
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            2,
+            4
+          ],
+          "position_out": [
+            4,
+            4
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            4,
+            4
+          ],
+          "position_out": [
+            5,
+            3
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            5,
+            3
+          ],
+          "position_out": [
+            3,
+            3
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            3,
+            3
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 12,
+          "action": "Rest",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 12,
+          "action": "Boss roll",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 13,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            1,
+            1
+          ],
+          "loot_in": 6,
+          "loot_out": 6,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 13,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            1
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 6,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 13,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 13,
+          "action": "Boss roll",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 14,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 14,
+          "action": "Boss roll",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 15,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 15,
+          "action": "Boss seals entrance",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        }
+      ]
+    },
+    {
+      "seat": 4,
+      "rows": [
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            1,
+            1
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            1,
+            1
+          ],
+          "position_out": [
+            1,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 1,
+          "action": "Delve",
+          "position_in": [
+            1,
+            3
+          ],
+          "position_out": [
+            2,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 1,
+          "action": "Rest",
+          "position_in": [
+            2,
+            3
+          ],
+          "position_out": [
+            2,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            2,
+            3
+          ],
+          "position_out": [
+            4,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            4,
+            3
+          ],
+          "position_out": [
+            5,
+            3
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 2,
+          "action": "Delve",
+          "position_in": [
+            5,
+            3
+          ],
+          "position_out": [
+            5,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 2,
+          "action": "Rest",
+          "position_in": [
+            5,
+            5
+          ],
+          "position_out": [
+            5,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 3,
+          "action": "Delve",
+          "position_in": [
+            5,
+            5
+          ],
+          "position_out": [
+            3,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 3,
+          "action": "Delve",
+          "position_in": [
+            3,
+            5
+          ],
+          "position_out": [
+            1,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 3,
+          "action": "Rest",
+          "position_in": [
+            1,
+            5
+          ],
+          "position_out": [
+            1,
+            5
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            1,
+            5
+          ],
+          "position_out": [
+            0,
+            6
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            0,
+            6
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 4,
+          "action": "Drink Energy Tonic",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            0,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 4,
+          "action": "Delve",
+          "position_in": [
+            0,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 4,
+          "action": "Mine",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 0,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 1,
+          "farm_zone": 3,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 4,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 5,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 6,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 5
+        },
+        {
+          "turn": 7,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 7
+        },
+        {
+          "turn": 8,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 9
+        },
+        {
+          "turn": 9,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 10
+        },
+        {
+          "turn": 10,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 10
+        },
+        {
+          "turn": 11,
+          "action": "Rest",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            1,
+            8
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 10
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            8
+          ],
+          "position_out": [
+            0,
+            7
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 9
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            7
+          ],
+          "position_out": [
+            0,
+            5
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 8
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            5
+          ],
+          "position_out": [
+            1,
+            4
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 7
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            1,
+            4
+          ],
+          "position_out": [
+            3,
+            4
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 6
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            3,
+            4
+          ],
+          "position_out": [
+            4,
+            4
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 5
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            4,
+            4
+          ],
+          "position_out": [
+            5,
+            3
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            5,
+            3
+          ],
+          "position_out": [
+            3,
+            3
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 3
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            3,
+            3
+          ],
+          "position_out": [
+            2,
+            2
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            2,
+            2
+          ],
+          "position_out": [
+            0,
+            2
+          ],
+          "loot_in": 11,
+          "loot_out": 11,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 1
+        },
+        {
+          "turn": 12,
+          "action": "Retreat",
+          "position_in": [
+            0,
+            2
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 11,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 12,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 12,
+          "action": "Boss roll",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 0
+        },
+        {
+          "turn": 13,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 13,
+          "action": "Boss roll",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 2
+        },
+        {
+          "turn": 14,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 14,
+          "action": "Boss roll",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 4
+        },
+        {
+          "turn": 15,
+          "action": "Rest",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 6
+        },
+        {
+          "turn": 15,
+          "action": "Boss seals entrance",
+          "position_in": [
+            0,
+            0
+          ],
+          "position_out": [
+            0,
+            0
+          ],
+          "loot_in": 0,
+          "loot_out": 0,
+          "cache_loot": 0,
+          "draw_count": 0,
+          "farm_zone": 0,
+          "energy_in": null,
+          "energy_out": null,
+          "end_energy": 6
+        }
+      ]
+    }
+  ]
+}

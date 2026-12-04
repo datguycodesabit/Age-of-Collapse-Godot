@@ -1,0 +1,871 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/presentation/map_hud.gd" id="1_map_hud"]
+
+[ext_resource type="Script" path="res://game/presentation/energy_dial.gd" id="2_energy_dial"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_panel"]
+bg_color = Color(0.091, 0.112, 0.142, 0.98)
+border_color = Color(0.39, 0.34, 0.245, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_seed_input"]
+bg_color = Color(0.054, 0.071, 0.096, 1)
+border_color = Color(0.30, 0.32, 0.35, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_seed_input_focus"]
+bg_color = Color(0.054, 0.071, 0.096, 1)
+border_color = Color(0.84, 0.72, 0.43, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 7.0
+content_margin_top = 3.0
+content_margin_right = 7.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_button"]
+bg_color = Color(0.78, 0.67, 0.39, 1)
+border_color = Color(0.88, 0.77, 0.49, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_button_hover"]
+bg_color = Color(0.88, 0.76, 0.46, 1)
+border_color = Color(0.96, 0.84, 0.54, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_button_pressed"]
+bg_color = Color(0.64, 0.54, 0.31, 1)
+border_color = Color(0.84, 0.72, 0.43, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_secondary_button"]
+bg_color = Color(0.16, 0.20, 0.25, 1)
+border_color = Color(0.37, 0.39, 0.41, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_secondary_button_hover"]
+bg_color = Color(0.23, 0.28, 0.34, 1)
+border_color = Color(0.63, 0.55, 0.39, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_secondary_button_pressed"]
+bg_color = Color(0.11, 0.14, 0.19, 1)
+border_color = Color(0.63, 0.55, 0.39, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0.94, 0.81, 0.48, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_command_bar"]
+bg_color = Color(0.073, 0.096, 0.13, 1)
+border_color = Color(0.58, 0.48, 0.31, 1)
+border_width_top = 1
+border_width_bottom = 2
+border_width_left = 1
+border_width_right = 1
+content_margin_left = 17.0
+content_margin_right = 15.0
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+
+[sub_resource type="SystemFont" id="SystemFont_title"]
+font_names = PackedStringArray("Georgia", "Liberation Serif")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_glass"]
+bg_color = Color(0.055, 0.078, 0.12, 0.52)
+border_color = Color(0.80, 0.68, 0.43, 0.76)
+border_width_top = 2
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.015, 0.025, 0.035, 0.44)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+content_margin_left = 8.0
+content_margin_right = 8.0
+content_margin_top = 6.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_button"]
+bg_color = Color(0.04, 0.063, 0.096, 0.35)
+border_color = Color(0.77, 0.67, 0.46, 0.65)
+border_width_bottom = 1
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_hover"]
+bg_color = Color(0.44, 0.34, 0.19, 0.72)
+border_color = Color(0.95, 0.79, 0.48, 0.9)
+border_width_bottom = 1
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_disabled"]
+bg_color = Color(0.035, 0.05, 0.072, 0.24)
+
+[node name="MapHud" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_map_hud")
+
+[node name="HudRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CommandBar" type="PanelContainer" parent="HudRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_command_bar")
+
+[node name="Row" type="HBoxContainer" parent="HudRoot/CommandBar"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="HudRoot/CommandBar/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.94, 0.82, 0.59, 1)
+theme_override_fonts/font = SubResource("SystemFont_title")
+theme_override_font_sizes/font_size = 22
+text = "Age of Collapse"
+
+[node name="TitleDivider" type="VSeparator" parent="HudRoot/CommandBar/Row"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RunStatus" type="Label" parent="HudRoot/CommandBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 14
+custom_minimum_size = Vector2(264, 0)
+size_flags_vertical = 4
+
+[node name="Spacer" type="Control" parent="HudRoot/CommandBar/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Treasury" type="VBoxContainer" parent="HudRoot/CommandBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 1
+
+[node name="TreasuryCaption" type="Label" parent="HudRoot/CommandBar/Row/Treasury"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.67, 0.46, 1)
+theme_override_font_sizes/font_size = 10
+text = "TREASURY"
+
+[node name="Reserves" type="Label" parent="HudRoot/CommandBar/Row/Treasury"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="HudPanel" type="PanelContainer" parent="HudRoot"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 94.0
+offset_right = 282.0
+offset_bottom = 94.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_panel")
+
+[node name="Content" type="VBoxContainer" parent="HudRoot/HudPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="SeedHeader" type="HBoxContainer" parent="HudRoot/HudPanel/Content"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HudRoot/HudPanel/Content/SeedHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.94, 0.82, 0.59, 1)
+theme_override_font_sizes/font_size = 13
+text = "WORLD SEED"
+
+[node name="SeedToggle" type="Button" parent="HudRoot/HudPanel/Content/SeedHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(24, 23)
+toggle_mode = true
+button_pressed = true
+text = "^"
+tooltip_text = "Hide world seed"
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_secondary_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+
+[node name="SeedSection" type="VBoxContainer" parent="HudRoot/HudPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Separator" type="HSeparator" parent="HudRoot/HudPanel/Content/SeedSection"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SeedRow" type="HBoxContainer" parent="HudRoot/HudPanel/Content/SeedSection"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SeedLabel" type="Label" parent="HudRoot/HudPanel/Content/SeedSection/SeedRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.86, 0.79, 1)
+theme_override_font_sizes/font_size = 13
+text = "Seed"
+
+[node name="SeedInput" type="LineEdit" parent="HudRoot/HudPanel/Content/SeedSection/SeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+placeholder_text = "0 to 2,147,483,647"
+text = "1"
+theme_override_colors/font_color = Color(0.95, 0.95, 0.89, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_seed_input")
+theme_override_styles/focus = SubResource("StyleBoxFlat_seed_input_focus")
+tooltip_text = "Enter a nonnegative 32-bit integer seed."
+
+[node name="SquareTiles" type="CheckButton" parent="HudRoot/HudPanel/Content/SeedSection"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Square tiles (off = hex)"
+
+[node name="TileCount" type="OptionButton" parent="HudRoot/HudPanel/Content/SeedSection"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Choose the number of map tiles, then select Generate."
+
+[node name="Dimensions" type="HBoxContainer" parent="HudRoot/HudPanel/Content/SeedSection"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WidthLabel" type="Label" parent="HudRoot/HudPanel/Content/SeedSection/Dimensions"]
+layout_mode = 2
+text = "Width"
+
+[node name="Width" type="LineEdit" parent="HudRoot/HudPanel/Content/SeedSection/Dimensions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(56, 0)
+size_flags_horizontal = 3
+text = "9"
+
+[node name="LengthLabel" type="Label" parent="HudRoot/HudPanel/Content/SeedSection/Dimensions"]
+layout_mode = 2
+text = "Length"
+
+[node name="Length" type="LineEdit" parent="HudRoot/HudPanel/Content/SeedSection/Dimensions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(56, 0)
+size_flags_horizontal = 3
+text = "9"
+
+[node name="ActionRow" type="HBoxContainer" parent="HudRoot/HudPanel/Content/SeedSection"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="GenerateButton" type="Button" parent="HudRoot/HudPanel/Content/SeedSection/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+text = "Generate"
+theme_override_colors/font_color = Color(0.13, 0.13, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.1, 0.08, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_primary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_primary_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_primary_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+
+[node name="RandomSeedButton" type="Button" parent="HudRoot/HudPanel/Content/SeedSection/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+text = "Random Seed"
+theme_override_colors/font_color = Color(0.88, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(0.97, 0.97, 0.91, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_secondary_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+
+[node name="SeedError" type="Label" parent="HudRoot/HudPanel/Content/SeedSection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.56, 0.43, 1)
+theme_override_font_sizes/font_size = 12
+text = "Enter a seed from 0 to 2,147,483,647."
+autowrap_mode = 3
+
+[node name="MapInfo" type="Label" parent="HudRoot/HudPanel/Content/SeedSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.77, 0.85, 1)
+theme_override_font_sizes/font_size = 12
+text = "Seed 1  ·  Generator v1"
+
+[node name="RunSeparator" type="HSeparator" parent="HudRoot/HudPanel/Content"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RunHint" type="Label" parent="HudRoot/HudPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.79, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="RunButtons" type="HBoxContainer" parent="HudRoot/HudPanel/Content"]
+layout_mode = 2
+
+[node name="ResetCameraButton" type="Button" parent="HudRoot/HudPanel/Content/RunButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+text = "Reset View"
+theme_override_colors/font_color = Color(0.88, 0.9, 0.83, 1)
+theme_override_colors/font_hover_color = Color(0.97, 0.97, 0.91, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_secondary_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+tooltip_text = "Home: reset view · WASD/arrows: pan · right-drag: orbit\nQ/E: rotate · O: top-down · scroll or +/−: zoom"
+
+[node name="RestartButton" type="Button" parent="HudRoot/HudPanel/Content/RunButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+size_flags_horizontal = 3
+text = "Restart"
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_secondary_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+
+[node name="InspectorPanel" type="PanelContainer" parent="HudRoot"]
+unique_name_in_owner = true
+visible = false
+z_index = 2
+layout_mode = 0
+offset_right = 258.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_command_bar")
+
+[node name="Content" type="VBoxContainer" parent="HudRoot/InspectorPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Header" type="HBoxContainer" parent="HudRoot/InspectorPanel/Content"]
+layout_mode = 2
+
+[node name="TileHeader" type="Label" parent="HudRoot/InspectorPanel/Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.82, 0.59, 1)
+theme_override_font_sizes/font_size = 13
+size_flags_horizontal = 3
+text = "TILE DETAILS"
+
+[node name="CloseTileButton" type="Button" parent="HudRoot/InspectorPanel/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(26, 24)
+text = "×"
+tooltip_text = "Close tile details"
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_button_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+
+[node name="TileDetails" type="Label" parent="HudRoot/InspectorPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.89, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "No tile selected.\nClick a tile to inspect it."
+autowrap_mode = 3
+
+[node name="EconomyPanel" type="PanelContainer" parent="HudRoot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -282.0
+offset_top = 94.0
+offset_right = -12.0
+offset_bottom = 94.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_panel")
+
+[node name="Content" type="VBoxContainer" parent="HudRoot/EconomyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EconomyTitle" type="Label" parent="HudRoot/EconomyPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.82, 0.59, 1)
+theme_override_font_sizes/font_size = 13
+text = "PRODUCTION"
+
+[node name="IncomeBreakdown" type="Label" parent="HudRoot/EconomyPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.80, 0.84, 0.77, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ProductionNotice" type="Label" parent="HudRoot/EconomyPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.70, 0.89, 0.57, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ExpeditionPanel" type="PanelContainer" parent="HudRoot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -194.0
+offset_top = -239.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_panel")
+
+[node name="Content" type="VBoxContainer" parent="HudRoot/ExpeditionPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EnergyTitle" type="Label" parent="HudRoot/ExpeditionPanel/Content"]
+layout_mode = 2
+text = "ENERGY"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.94, 0.82, 0.59, 1)
+
+[node name="EnergyDial" type="Control" parent="HudRoot/ExpeditionPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 146)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_energy_dial")
+
+[node name="CharacterCard" type="Button" parent="HudRoot/ExpeditionPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.94, 0.82, 0.59, 1)
+
+[node name="EquipmentCards" type="Button" parent="HudRoot/ExpeditionPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Equipment"
+
+[node name="TreasureToggle" type="Button" parent="HudRoot/ExpeditionPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Private Treasure"
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_secondary_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+
+[node name="ActionDock" type="CenterContainer" parent="HudRoot"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -112.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ActionCards" type="HBoxContainer" parent="HudRoot/ActionDock"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="FoundButton" type="Button" parent="HudRoot/ActionDock/ActionCards"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+text = "Found Settlement"
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.09, 0.07, 0.04, 1)
+theme_override_colors/font_hover_color = Color(0.09, 0.07, 0.04, 1)
+theme_override_colors/font_pressed_color = Color(0.09, 0.07, 0.04, 1)
+theme_override_colors/font_focus_color = Color(0.09, 0.07, 0.04, 1)
+theme_override_colors/font_disabled_color = Color(0.72, 0.73, 0.74, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_primary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_primary_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_primary_button_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_action_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+
+[node name="ExtractButton" type="Button" parent="HudRoot/ActionDock/ActionCards"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(158, 54)
+layout_mode = 2
+text = "Extract"
+theme_override_colors/font_color = Color(0.09, 0.07, 0.04, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_primary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_primary_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_primary_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+
+[node name="BuyEquipment" type="Button" parent="HudRoot/ActionDock/ActionCards"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(165, 54)
+layout_mode = 2
+text = "Buy Gear"
+tooltip_text = "Trade your lowest-value Treasure card for a random Equipment card."
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_secondary_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+
+[node name="BossAttackButton" type="Button" parent="HudRoot/ActionDock/ActionCards"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(172, 54)
+text = "Attack Boss"
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_secondary_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+
+[node name="ArmyCard" type="PanelContainer" parent="HudRoot/ActionDock/ActionCards"]
+visible = false
+custom_minimum_size = Vector2(176, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_action_glass")
+
+[node name="Content" type="VBoxContainer" parent="HudRoot/ActionDock/ActionCards/ArmyCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SelectArmyButton" type="Button" parent="HudRoot/ActionDock/ActionCards/ArmyCard/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 31)
+text = "Select Army"
+
+theme_override_colors/font_color = Color(0.98, 0.91, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_disabled_color = Color(0.72, 0.73, 0.74, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_action_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_action_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_action_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+tooltip_text = "Show reachable neighboring tiles."
+
+[node name="ArmyInfo" type="Label" parent="HudRoot/ActionDock/ActionCards/ArmyCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.85, 0.79, 1)
+theme_override_font_sizes/font_size = 11
+text = "Show adjacent moves"
+horizontal_alignment = 1
+
+[node name="BuildCard" type="PanelContainer" parent="HudRoot/ActionDock/ActionCards"]
+visible = false
+custom_minimum_size = Vector2(176, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_action_glass")
+
+[node name="Content" type="VBoxContainer" parent="HudRoot/ActionDock/ActionCards/BuildCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BuildButton" type="Button" parent="HudRoot/ActionDock/ActionCards/BuildCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 31)
+text = "Build"
+theme_override_font_sizes/font_size = 12
+
+theme_override_colors/font_color = Color(0.98, 0.91, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_disabled_color = Color(0.72, 0.73, 0.74, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_action_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_action_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_action_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+tooltip_text = "Construct a production building."
+
+[node name="BuildInfo" type="Label" parent="HudRoot/ActionDock/ActionCards/BuildCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="GrowCard" type="PanelContainer" parent="HudRoot/ActionDock/ActionCards"]
+visible = false
+custom_minimum_size = Vector2(176, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_action_glass")
+
+[node name="Content" type="VBoxContainer" parent="HudRoot/ActionDock/ActionCards/GrowCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="GrowButton" type="Button" parent="HudRoot/ActionDock/ActionCards/GrowCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 31)
+text = "Grow Population"
+theme_override_font_sizes/font_size = 12
+
+theme_override_colors/font_color = Color(0.98, 0.91, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_disabled_color = Color(0.72, 0.73, 0.74, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_action_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_action_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_action_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+tooltip_text = "Increase population at your settlement."
+
+[node name="GrowInfo" type="Label" parent="HudRoot/ActionDock/ActionCards/GrowCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="RecruitCard" type="PanelContainer" parent="HudRoot/ActionDock/ActionCards"]
+visible = false
+custom_minimum_size = Vector2(176, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_action_glass")
+
+[node name="Content" type="VBoxContainer" parent="HudRoot/ActionDock/ActionCards/RecruitCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RecruitButton" type="Button" parent="HudRoot/ActionDock/ActionCards/RecruitCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 31)
+text = "Recruit"
+theme_override_font_sizes/font_size = 12
+
+theme_override_colors/font_color = Color(0.98, 0.91, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_disabled_color = Color(0.72, 0.73, 0.74, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_action_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_action_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_action_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+tooltip_text = "Add a soldier to the army."
+
+[node name="RecruitInfo" type="Label" parent="HudRoot/ActionDock/ActionCards/RecruitCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="TurnCard" type="PanelContainer" parent="HudRoot/ActionDock/ActionCards"]
+visible = false
+custom_minimum_size = Vector2(176, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_action_glass")
+
+[node name="Content" type="VBoxContainer" parent="HudRoot/ActionDock/ActionCards/TurnCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="EndTurnButton" type="Button" parent="HudRoot/ActionDock/ActionCards/TurnCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 31)
+text = "End Turn"
+
+theme_override_colors/font_color = Color(0.98, 0.91, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_disabled_color = Color(0.72, 0.73, 0.74, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_action_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_action_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_action_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+tooltip_text = "Finish this turn and start the next round."
+
+[node name="TurnInfo" type="Label" parent="HudRoot/ActionDock/ActionCards/TurnCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.85, 0.79, 1)
+theme_override_font_sizes/font_size = 11
+text = "2 actions left"
+horizontal_alignment = 1
+
+[node name="IncomeTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 2.8
+one_shot = true
+
+[node name="ConfirmReset" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Discard this run?"
+initial_position = 2
+size = Vector2i(390, 120)
+exclusive = true
+ok_button_text = "Discard Progress"

@@ -1,0 +1,7 @@
+services:
+  portfolio:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8780:80"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro

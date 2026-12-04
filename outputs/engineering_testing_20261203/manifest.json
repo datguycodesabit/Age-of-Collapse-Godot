@@ -1,0 +1,2100 @@
+{
+  "date": "2026-12-03",
+  "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "blocks": [
+    20261203,
+    30261203
+  ],
+  "stride": 15485863,
+  "games_per_block_lineup": 150,
+  "configurations": {
+    "baseline": {
+      "settings": {
+        "turns": 15,
+        "players": 5,
+        "runs": 100,
+        "seed": 20261117,
+        "start_energy": 4,
+        "gain": 2,
+        "cap": 10,
+        "lose_depth": 1,
+        "lose_loot": 2,
+        "hp1": 5,
+        "hp2": 8,
+        "hp3": 12,
+        "atk1": 1,
+        "atk2": 2,
+        "atk3": 3,
+        "avg_roll": 4.5,
+        "delve": 1,
+        "retreat": 1,
+        "retreat_start": 12,
+        "adaptive_retreat": 0,
+        "retreat_slack": 1,
+        "zone2_start": 1,
+        "zone3_start": 1,
+        "loot_per_depth": 2,
+        "deep_cache_loot": 0,
+        "enhance": 2,
+        "p_treasure": 25.0,
+        "p_monster": 25.0,
+        "p_enhance": 25.0,
+        "dark_cost": 1,
+        "rough_cost": 1,
+        "boots_price": 2,
+        "flashlight_price": 3,
+        "climbing_price": 5,
+        "buy_boots": 1,
+        "buy_flashlight": 1,
+        "buy_climbing": 1,
+        "farm_visits": 3,
+        "farm_cost": 2,
+        "farm_shared_limit": 0,
+        "farm_detour_limit": -1,
+        "boss_enabled": 1,
+        "boss_start": 12,
+        "boss_threshold": 4,
+        "moving_boss": 1,
+        "boss_hp": 32,
+        "boss_attack": 4,
+        "boss_hoard": 35,
+        "player_duels": 1,
+        "rolled_enemy_attacks": 1,
+        "opposed_rolls": 1,
+        "boss_challenge_pct": 40,
+        "monster_profiles": {
+          "1": {
+            "Striker": {
+              "hp": 7,
+              "faces": [
+                1,
+                1,
+                2,
+                2,
+                3,
+                4
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                1,
+                1,
+                1,
+                3,
+                5
+              ]
+            },
+            "Tank": {
+              "hp": 13,
+              "faces": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                4
+              ]
+            }
+          },
+          "2": {
+            "Striker": {
+              "hp": 8,
+              "faces": [
+                0,
+                1,
+                3,
+                3,
+                4,
+                6
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                1,
+                4,
+                4,
+                6
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                6
+              ]
+            }
+          },
+          "3": {
+            "Striker": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                4,
+                5,
+                5,
+                8
+              ]
+            },
+            "Balanced": {
+              "hp": 10,
+              "faces": [
+                0,
+                0,
+                1,
+                5,
+                6,
+                8
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                0,
+                1,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "boss_loot_loss": 2,
+        "boss_energy_hit": 2,
+        "pick_price": 5,
+        "pack_price": 4,
+        "blade_price": 6,
+        "charm_price": 6,
+        "battery_price": 8,
+        "map_price": 4,
+        "harness_price": 5,
+        "buy_pick": 1,
+        "buy_pack": 1,
+        "buy_blade": 1,
+        "buy_charm": 1,
+        "buy_battery": 1,
+        "buy_map": 1,
+        "buy_harness": 1,
+        "gear_slots": 3,
+        "gear_priority": 0,
+        "max_zone": 3,
+        "route_policy": 0,
+        "mine_cost": 1,
+        "blade_savings": 2,
+        "pack_protection": 2,
+        "charm_bonus": 1,
+        "battery_gain": 1,
+        "potion_chance": 0,
+        "use_potions": 1,
+        "deep_entry_tonic": 1,
+        "deep_tonic_energy": 3,
+        "boots_move_range": 4,
+        "shield_block_per_level": 1,
+        "shared_decks": 1,
+        "sword_savings": 2,
+        "shield_savings": 1,
+        "upgrade_price": 2,
+        "bow_savings": 1,
+        "grenade_savings": 4,
+        "canister_gain": 1,
+        "energy_potion_gain": 3,
+        "dice_rules": 1,
+        "bot_lookahead": 2,
+        "hp_min1": 1,
+        "hp_max1": 3,
+        "hp_min2": 4,
+        "hp_max2": 6,
+        "hp_min3": 7,
+        "hp_max3": 11,
+        "treasure_min1": 4,
+        "treasure_max1": 5,
+        "treasure_min2": 3,
+        "treasure_max2": 6,
+        "treasure_min3": 8,
+        "treasure_max3": 12,
+        "treasure_profiles": {},
+        "deck_monsters1": 10,
+        "deck_monsters2": 13,
+        "deck_monsters3": 17,
+        "deck_treasures1": 15,
+        "deck_treasures2": 23,
+        "deck_treasures3": 28,
+        "bounty1": 1,
+        "bounty2": 2,
+        "bounty3": 3,
+        "sword_price": 1,
+        "shield_price": 1,
+        "field_starter_gear": 1,
+        "sword_damage_bonus": 1,
+        "shop_gold_prices": 1,
+        "full_energy_moves": 1
+      },
+      "board": {
+        "rows": [
+          "S.....",
+          "......",
+          "F..M..",
+          "M....S",
+          "....MF",
+          ".....M",
+          "S.....",
+          "S.....",
+          ".M..M.",
+          ".....F"
+        ],
+        "gates": [
+          0,
+          5,
+          0
+        ],
+        "shop_detours": false
+      }
+    },
+    "start_2": {
+      "settings": {
+        "turns": 15,
+        "players": 5,
+        "runs": 100,
+        "seed": 20261117,
+        "start_energy": 2,
+        "gain": 2,
+        "cap": 10,
+        "lose_depth": 1,
+        "lose_loot": 2,
+        "hp1": 5,
+        "hp2": 8,
+        "hp3": 12,
+        "atk1": 1,
+        "atk2": 2,
+        "atk3": 3,
+        "avg_roll": 4.5,
+        "delve": 1,
+        "retreat": 1,
+        "retreat_start": 12,
+        "adaptive_retreat": 0,
+        "retreat_slack": 1,
+        "zone2_start": 1,
+        "zone3_start": 1,
+        "loot_per_depth": 2,
+        "deep_cache_loot": 0,
+        "enhance": 2,
+        "p_treasure": 25.0,
+        "p_monster": 25.0,
+        "p_enhance": 25.0,
+        "dark_cost": 1,
+        "rough_cost": 1,
+        "boots_price": 2,
+        "flashlight_price": 3,
+        "climbing_price": 5,
+        "buy_boots": 1,
+        "buy_flashlight": 1,
+        "buy_climbing": 1,
+        "farm_visits": 3,
+        "farm_cost": 2,
+        "farm_shared_limit": 0,
+        "farm_detour_limit": -1,
+        "boss_enabled": 1,
+        "boss_start": 12,
+        "boss_threshold": 4,
+        "moving_boss": 1,
+        "boss_hp": 32,
+        "boss_attack": 4,
+        "boss_hoard": 35,
+        "player_duels": 1,
+        "rolled_enemy_attacks": 1,
+        "opposed_rolls": 1,
+        "boss_challenge_pct": 40,
+        "monster_profiles": {
+          "1": {
+            "Striker": {
+              "hp": 7,
+              "faces": [
+                1,
+                1,
+                2,
+                2,
+                3,
+                4
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                1,
+                1,
+                1,
+                3,
+                5
+              ]
+            },
+            "Tank": {
+              "hp": 13,
+              "faces": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                4
+              ]
+            }
+          },
+          "2": {
+            "Striker": {
+              "hp": 8,
+              "faces": [
+                0,
+                1,
+                3,
+                3,
+                4,
+                6
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                1,
+                4,
+                4,
+                6
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                6
+              ]
+            }
+          },
+          "3": {
+            "Striker": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                4,
+                5,
+                5,
+                8
+              ]
+            },
+            "Balanced": {
+              "hp": 10,
+              "faces": [
+                0,
+                0,
+                1,
+                5,
+                6,
+                8
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                0,
+                1,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "boss_loot_loss": 2,
+        "boss_energy_hit": 2,
+        "pick_price": 5,
+        "pack_price": 4,
+        "blade_price": 6,
+        "charm_price": 6,
+        "battery_price": 8,
+        "map_price": 4,
+        "harness_price": 5,
+        "buy_pick": 1,
+        "buy_pack": 1,
+        "buy_blade": 1,
+        "buy_charm": 1,
+        "buy_battery": 1,
+        "buy_map": 1,
+        "buy_harness": 1,
+        "gear_slots": 3,
+        "gear_priority": 0,
+        "max_zone": 3,
+        "route_policy": 0,
+        "mine_cost": 1,
+        "blade_savings": 2,
+        "pack_protection": 2,
+        "charm_bonus": 1,
+        "battery_gain": 1,
+        "potion_chance": 0,
+        "use_potions": 1,
+        "deep_entry_tonic": 1,
+        "deep_tonic_energy": 3,
+        "boots_move_range": 4,
+        "shield_block_per_level": 1,
+        "shared_decks": 1,
+        "sword_savings": 2,
+        "shield_savings": 1,
+        "upgrade_price": 2,
+        "bow_savings": 1,
+        "grenade_savings": 4,
+        "canister_gain": 1,
+        "energy_potion_gain": 3,
+        "dice_rules": 1,
+        "bot_lookahead": 2,
+        "hp_min1": 1,
+        "hp_max1": 3,
+        "hp_min2": 4,
+        "hp_max2": 6,
+        "hp_min3": 7,
+        "hp_max3": 11,
+        "treasure_min1": 4,
+        "treasure_max1": 5,
+        "treasure_min2": 3,
+        "treasure_max2": 6,
+        "treasure_min3": 8,
+        "treasure_max3": 12,
+        "treasure_profiles": {},
+        "deck_monsters1": 10,
+        "deck_monsters2": 13,
+        "deck_monsters3": 17,
+        "deck_treasures1": 15,
+        "deck_treasures2": 23,
+        "deck_treasures3": 28,
+        "bounty1": 1,
+        "bounty2": 2,
+        "bounty3": 3,
+        "sword_price": 1,
+        "shield_price": 1,
+        "field_starter_gear": 1,
+        "sword_damage_bonus": 1,
+        "shop_gold_prices": 1,
+        "full_energy_moves": 1
+      },
+      "board": {
+        "rows": [
+          "S.....",
+          "......",
+          "F..M..",
+          "M....S",
+          "....MF",
+          ".....M",
+          "S.....",
+          "S.....",
+          ".M..M.",
+          ".....F"
+        ],
+        "gates": [
+          0,
+          5,
+          0
+        ],
+        "shop_detours": false
+      }
+    },
+    "refill_3": {
+      "settings": {
+        "turns": 15,
+        "players": 5,
+        "runs": 100,
+        "seed": 20261117,
+        "start_energy": 4,
+        "gain": 3,
+        "cap": 10,
+        "lose_depth": 1,
+        "lose_loot": 2,
+        "hp1": 5,
+        "hp2": 8,
+        "hp3": 12,
+        "atk1": 1,
+        "atk2": 2,
+        "atk3": 3,
+        "avg_roll": 4.5,
+        "delve": 1,
+        "retreat": 1,
+        "retreat_start": 12,
+        "adaptive_retreat": 0,
+        "retreat_slack": 1,
+        "zone2_start": 1,
+        "zone3_start": 1,
+        "loot_per_depth": 2,
+        "deep_cache_loot": 0,
+        "enhance": 2,
+        "p_treasure": 25.0,
+        "p_monster": 25.0,
+        "p_enhance": 25.0,
+        "dark_cost": 1,
+        "rough_cost": 1,
+        "boots_price": 2,
+        "flashlight_price": 3,
+        "climbing_price": 5,
+        "buy_boots": 1,
+        "buy_flashlight": 1,
+        "buy_climbing": 1,
+        "farm_visits": 3,
+        "farm_cost": 2,
+        "farm_shared_limit": 0,
+        "farm_detour_limit": -1,
+        "boss_enabled": 1,
+        "boss_start": 12,
+        "boss_threshold": 4,
+        "moving_boss": 1,
+        "boss_hp": 32,
+        "boss_attack": 4,
+        "boss_hoard": 35,
+        "player_duels": 1,
+        "rolled_enemy_attacks": 1,
+        "opposed_rolls": 1,
+        "boss_challenge_pct": 40,
+        "monster_profiles": {
+          "1": {
+            "Striker": {
+              "hp": 7,
+              "faces": [
+                1,
+                1,
+                2,
+                2,
+                3,
+                4
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                1,
+                1,
+                1,
+                3,
+                5
+              ]
+            },
+            "Tank": {
+              "hp": 13,
+              "faces": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                4
+              ]
+            }
+          },
+          "2": {
+            "Striker": {
+              "hp": 8,
+              "faces": [
+                0,
+                1,
+                3,
+                3,
+                4,
+                6
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                1,
+                4,
+                4,
+                6
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                6
+              ]
+            }
+          },
+          "3": {
+            "Striker": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                4,
+                5,
+                5,
+                8
+              ]
+            },
+            "Balanced": {
+              "hp": 10,
+              "faces": [
+                0,
+                0,
+                1,
+                5,
+                6,
+                8
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                0,
+                1,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "boss_loot_loss": 2,
+        "boss_energy_hit": 2,
+        "pick_price": 5,
+        "pack_price": 4,
+        "blade_price": 6,
+        "charm_price": 6,
+        "battery_price": 8,
+        "map_price": 4,
+        "harness_price": 5,
+        "buy_pick": 1,
+        "buy_pack": 1,
+        "buy_blade": 1,
+        "buy_charm": 1,
+        "buy_battery": 1,
+        "buy_map": 1,
+        "buy_harness": 1,
+        "gear_slots": 3,
+        "gear_priority": 0,
+        "max_zone": 3,
+        "route_policy": 0,
+        "mine_cost": 1,
+        "blade_savings": 2,
+        "pack_protection": 2,
+        "charm_bonus": 1,
+        "battery_gain": 1,
+        "potion_chance": 0,
+        "use_potions": 1,
+        "deep_entry_tonic": 1,
+        "deep_tonic_energy": 3,
+        "boots_move_range": 4,
+        "shield_block_per_level": 1,
+        "shared_decks": 1,
+        "sword_savings": 2,
+        "shield_savings": 1,
+        "upgrade_price": 2,
+        "bow_savings": 1,
+        "grenade_savings": 4,
+        "canister_gain": 1,
+        "energy_potion_gain": 3,
+        "dice_rules": 1,
+        "bot_lookahead": 2,
+        "hp_min1": 1,
+        "hp_max1": 3,
+        "hp_min2": 4,
+        "hp_max2": 6,
+        "hp_min3": 7,
+        "hp_max3": 11,
+        "treasure_min1": 4,
+        "treasure_max1": 5,
+        "treasure_min2": 3,
+        "treasure_max2": 6,
+        "treasure_min3": 8,
+        "treasure_max3": 12,
+        "treasure_profiles": {},
+        "deck_monsters1": 10,
+        "deck_monsters2": 13,
+        "deck_monsters3": 17,
+        "deck_treasures1": 15,
+        "deck_treasures2": 23,
+        "deck_treasures3": 28,
+        "bounty1": 1,
+        "bounty2": 2,
+        "bounty3": 3,
+        "sword_price": 1,
+        "shield_price": 1,
+        "field_starter_gear": 1,
+        "sword_damage_bonus": 1,
+        "shop_gold_prices": 1,
+        "full_energy_moves": 1
+      },
+      "board": {
+        "rows": [
+          "S.....",
+          "......",
+          "F..M..",
+          "M....S",
+          "....MF",
+          ".....M",
+          "S.....",
+          "S.....",
+          ".M..M.",
+          ".....F"
+        ],
+        "gates": [
+          0,
+          5,
+          0
+        ],
+        "shop_detours": false
+      }
+    },
+    "no_tonic": {
+      "settings": {
+        "turns": 15,
+        "players": 5,
+        "runs": 100,
+        "seed": 20261117,
+        "start_energy": 4,
+        "gain": 2,
+        "cap": 10,
+        "lose_depth": 1,
+        "lose_loot": 2,
+        "hp1": 5,
+        "hp2": 8,
+        "hp3": 12,
+        "atk1": 1,
+        "atk2": 2,
+        "atk3": 3,
+        "avg_roll": 4.5,
+        "delve": 1,
+        "retreat": 1,
+        "retreat_start": 12,
+        "adaptive_retreat": 0,
+        "retreat_slack": 1,
+        "zone2_start": 1,
+        "zone3_start": 1,
+        "loot_per_depth": 2,
+        "deep_cache_loot": 0,
+        "enhance": 2,
+        "p_treasure": 25.0,
+        "p_monster": 25.0,
+        "p_enhance": 25.0,
+        "dark_cost": 1,
+        "rough_cost": 1,
+        "boots_price": 2,
+        "flashlight_price": 3,
+        "climbing_price": 5,
+        "buy_boots": 1,
+        "buy_flashlight": 1,
+        "buy_climbing": 1,
+        "farm_visits": 3,
+        "farm_cost": 2,
+        "farm_shared_limit": 0,
+        "farm_detour_limit": -1,
+        "boss_enabled": 1,
+        "boss_start": 12,
+        "boss_threshold": 4,
+        "moving_boss": 1,
+        "boss_hp": 32,
+        "boss_attack": 4,
+        "boss_hoard": 35,
+        "player_duels": 1,
+        "rolled_enemy_attacks": 1,
+        "opposed_rolls": 1,
+        "boss_challenge_pct": 40,
+        "monster_profiles": {
+          "1": {
+            "Striker": {
+              "hp": 7,
+              "faces": [
+                1,
+                1,
+                2,
+                2,
+                3,
+                4
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                1,
+                1,
+                1,
+                3,
+                5
+              ]
+            },
+            "Tank": {
+              "hp": 13,
+              "faces": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                4
+              ]
+            }
+          },
+          "2": {
+            "Striker": {
+              "hp": 8,
+              "faces": [
+                0,
+                1,
+                3,
+                3,
+                4,
+                6
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                1,
+                4,
+                4,
+                6
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                6
+              ]
+            }
+          },
+          "3": {
+            "Striker": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                4,
+                5,
+                5,
+                8
+              ]
+            },
+            "Balanced": {
+              "hp": 10,
+              "faces": [
+                0,
+                0,
+                1,
+                5,
+                6,
+                8
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                0,
+                1,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "boss_loot_loss": 2,
+        "boss_energy_hit": 2,
+        "pick_price": 5,
+        "pack_price": 4,
+        "blade_price": 6,
+        "charm_price": 6,
+        "battery_price": 8,
+        "map_price": 4,
+        "harness_price": 5,
+        "buy_pick": 1,
+        "buy_pack": 1,
+        "buy_blade": 1,
+        "buy_charm": 1,
+        "buy_battery": 1,
+        "buy_map": 1,
+        "buy_harness": 1,
+        "gear_slots": 3,
+        "gear_priority": 0,
+        "max_zone": 3,
+        "route_policy": 0,
+        "mine_cost": 1,
+        "blade_savings": 2,
+        "pack_protection": 2,
+        "charm_bonus": 1,
+        "battery_gain": 1,
+        "potion_chance": 0,
+        "use_potions": 1,
+        "deep_entry_tonic": 0,
+        "deep_tonic_energy": 3,
+        "boots_move_range": 4,
+        "shield_block_per_level": 1,
+        "shared_decks": 1,
+        "sword_savings": 2,
+        "shield_savings": 1,
+        "upgrade_price": 2,
+        "bow_savings": 1,
+        "grenade_savings": 4,
+        "canister_gain": 1,
+        "energy_potion_gain": 3,
+        "dice_rules": 1,
+        "bot_lookahead": 2,
+        "hp_min1": 1,
+        "hp_max1": 3,
+        "hp_min2": 4,
+        "hp_max2": 6,
+        "hp_min3": 7,
+        "hp_max3": 11,
+        "treasure_min1": 4,
+        "treasure_max1": 5,
+        "treasure_min2": 3,
+        "treasure_max2": 6,
+        "treasure_min3": 8,
+        "treasure_max3": 12,
+        "treasure_profiles": {},
+        "deck_monsters1": 10,
+        "deck_monsters2": 13,
+        "deck_monsters3": 17,
+        "deck_treasures1": 15,
+        "deck_treasures2": 23,
+        "deck_treasures3": 28,
+        "bounty1": 1,
+        "bounty2": 2,
+        "bounty3": 3,
+        "sword_price": 1,
+        "shield_price": 1,
+        "field_starter_gear": 1,
+        "sword_damage_bonus": 1,
+        "shop_gold_prices": 1,
+        "full_energy_moves": 1
+      },
+      "board": {
+        "rows": [
+          "S.....",
+          "......",
+          "F..M..",
+          "M....S",
+          "....MF",
+          ".....M",
+          "S.....",
+          "S.....",
+          ".M..M.",
+          ".....F"
+        ],
+        "gates": [
+          0,
+          5,
+          0
+        ],
+        "shop_detours": false
+      }
+    },
+    "cache_6": {
+      "settings": {
+        "turns": 15,
+        "players": 5,
+        "runs": 100,
+        "seed": 20261117,
+        "start_energy": 4,
+        "gain": 2,
+        "cap": 10,
+        "lose_depth": 1,
+        "lose_loot": 2,
+        "hp1": 5,
+        "hp2": 8,
+        "hp3": 12,
+        "atk1": 1,
+        "atk2": 2,
+        "atk3": 3,
+        "avg_roll": 4.5,
+        "delve": 1,
+        "retreat": 1,
+        "retreat_start": 12,
+        "adaptive_retreat": 0,
+        "retreat_slack": 1,
+        "zone2_start": 1,
+        "zone3_start": 1,
+        "loot_per_depth": 2,
+        "deep_cache_loot": 6,
+        "enhance": 2,
+        "p_treasure": 25.0,
+        "p_monster": 25.0,
+        "p_enhance": 25.0,
+        "dark_cost": 1,
+        "rough_cost": 1,
+        "boots_price": 2,
+        "flashlight_price": 3,
+        "climbing_price": 5,
+        "buy_boots": 1,
+        "buy_flashlight": 1,
+        "buy_climbing": 1,
+        "farm_visits": 3,
+        "farm_cost": 2,
+        "farm_shared_limit": 0,
+        "farm_detour_limit": -1,
+        "boss_enabled": 1,
+        "boss_start": 12,
+        "boss_threshold": 4,
+        "moving_boss": 1,
+        "boss_hp": 32,
+        "boss_attack": 4,
+        "boss_hoard": 35,
+        "player_duels": 1,
+        "rolled_enemy_attacks": 1,
+        "opposed_rolls": 1,
+        "boss_challenge_pct": 40,
+        "monster_profiles": {
+          "1": {
+            "Striker": {
+              "hp": 7,
+              "faces": [
+                1,
+                1,
+                2,
+                2,
+                3,
+                4
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                1,
+                1,
+                1,
+                3,
+                5
+              ]
+            },
+            "Tank": {
+              "hp": 13,
+              "faces": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                4
+              ]
+            }
+          },
+          "2": {
+            "Striker": {
+              "hp": 8,
+              "faces": [
+                0,
+                1,
+                3,
+                3,
+                4,
+                6
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                1,
+                4,
+                4,
+                6
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                6
+              ]
+            }
+          },
+          "3": {
+            "Striker": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                4,
+                5,
+                5,
+                8
+              ]
+            },
+            "Balanced": {
+              "hp": 10,
+              "faces": [
+                0,
+                0,
+                1,
+                5,
+                6,
+                8
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                0,
+                1,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "boss_loot_loss": 2,
+        "boss_energy_hit": 2,
+        "pick_price": 5,
+        "pack_price": 4,
+        "blade_price": 6,
+        "charm_price": 6,
+        "battery_price": 8,
+        "map_price": 4,
+        "harness_price": 5,
+        "buy_pick": 1,
+        "buy_pack": 1,
+        "buy_blade": 1,
+        "buy_charm": 1,
+        "buy_battery": 1,
+        "buy_map": 1,
+        "buy_harness": 1,
+        "gear_slots": 3,
+        "gear_priority": 0,
+        "max_zone": 3,
+        "route_policy": 0,
+        "mine_cost": 1,
+        "blade_savings": 2,
+        "pack_protection": 2,
+        "charm_bonus": 1,
+        "battery_gain": 1,
+        "potion_chance": 0,
+        "use_potions": 1,
+        "deep_entry_tonic": 1,
+        "deep_tonic_energy": 3,
+        "boots_move_range": 4,
+        "shield_block_per_level": 1,
+        "shared_decks": 1,
+        "sword_savings": 2,
+        "shield_savings": 1,
+        "upgrade_price": 2,
+        "bow_savings": 1,
+        "grenade_savings": 4,
+        "canister_gain": 1,
+        "energy_potion_gain": 3,
+        "dice_rules": 1,
+        "bot_lookahead": 2,
+        "hp_min1": 1,
+        "hp_max1": 3,
+        "hp_min2": 4,
+        "hp_max2": 6,
+        "hp_min3": 7,
+        "hp_max3": 11,
+        "treasure_min1": 4,
+        "treasure_max1": 5,
+        "treasure_min2": 3,
+        "treasure_max2": 6,
+        "treasure_min3": 8,
+        "treasure_max3": 12,
+        "treasure_profiles": {},
+        "deck_monsters1": 10,
+        "deck_monsters2": 13,
+        "deck_monsters3": 17,
+        "deck_treasures1": 15,
+        "deck_treasures2": 23,
+        "deck_treasures3": 28,
+        "bounty1": 1,
+        "bounty2": 2,
+        "bounty3": 3,
+        "sword_price": 1,
+        "shield_price": 1,
+        "field_starter_gear": 1,
+        "sword_damage_bonus": 1,
+        "shop_gold_prices": 1,
+        "full_energy_moves": 1
+      },
+      "board": {
+        "rows": [
+          "S.....",
+          "......",
+          "F..M..",
+          "M....S",
+          "....MF",
+          ".....M",
+          "S.....",
+          "S.....",
+          ".M..M.",
+          ".....F"
+        ],
+        "gates": [
+          0,
+          5,
+          0
+        ],
+        "shop_detours": false
+      }
+    },
+    "farm_cost_3": {
+      "settings": {
+        "turns": 15,
+        "players": 5,
+        "runs": 100,
+        "seed": 20261117,
+        "start_energy": 4,
+        "gain": 2,
+        "cap": 10,
+        "lose_depth": 1,
+        "lose_loot": 2,
+        "hp1": 5,
+        "hp2": 8,
+        "hp3": 12,
+        "atk1": 1,
+        "atk2": 2,
+        "atk3": 3,
+        "avg_roll": 4.5,
+        "delve": 1,
+        "retreat": 1,
+        "retreat_start": 12,
+        "adaptive_retreat": 0,
+        "retreat_slack": 1,
+        "zone2_start": 1,
+        "zone3_start": 1,
+        "loot_per_depth": 2,
+        "deep_cache_loot": 0,
+        "enhance": 2,
+        "p_treasure": 25.0,
+        "p_monster": 25.0,
+        "p_enhance": 25.0,
+        "dark_cost": 1,
+        "rough_cost": 1,
+        "boots_price": 2,
+        "flashlight_price": 3,
+        "climbing_price": 5,
+        "buy_boots": 1,
+        "buy_flashlight": 1,
+        "buy_climbing": 1,
+        "farm_visits": 3,
+        "farm_cost": 3,
+        "farm_shared_limit": 0,
+        "farm_detour_limit": -1,
+        "boss_enabled": 1,
+        "boss_start": 12,
+        "boss_threshold": 4,
+        "moving_boss": 1,
+        "boss_hp": 32,
+        "boss_attack": 4,
+        "boss_hoard": 35,
+        "player_duels": 1,
+        "rolled_enemy_attacks": 1,
+        "opposed_rolls": 1,
+        "boss_challenge_pct": 40,
+        "monster_profiles": {
+          "1": {
+            "Striker": {
+              "hp": 7,
+              "faces": [
+                1,
+                1,
+                2,
+                2,
+                3,
+                4
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                1,
+                1,
+                1,
+                3,
+                5
+              ]
+            },
+            "Tank": {
+              "hp": 13,
+              "faces": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                4
+              ]
+            }
+          },
+          "2": {
+            "Striker": {
+              "hp": 8,
+              "faces": [
+                0,
+                1,
+                3,
+                3,
+                4,
+                6
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                1,
+                4,
+                4,
+                6
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                6
+              ]
+            }
+          },
+          "3": {
+            "Striker": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                4,
+                5,
+                5,
+                8
+              ]
+            },
+            "Balanced": {
+              "hp": 10,
+              "faces": [
+                0,
+                0,
+                1,
+                5,
+                6,
+                8
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                0,
+                1,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "boss_loot_loss": 2,
+        "boss_energy_hit": 2,
+        "pick_price": 5,
+        "pack_price": 4,
+        "blade_price": 6,
+        "charm_price": 6,
+        "battery_price": 8,
+        "map_price": 4,
+        "harness_price": 5,
+        "buy_pick": 1,
+        "buy_pack": 1,
+        "buy_blade": 1,
+        "buy_charm": 1,
+        "buy_battery": 1,
+        "buy_map": 1,
+        "buy_harness": 1,
+        "gear_slots": 3,
+        "gear_priority": 0,
+        "max_zone": 3,
+        "route_policy": 0,
+        "mine_cost": 1,
+        "blade_savings": 2,
+        "pack_protection": 2,
+        "charm_bonus": 1,
+        "battery_gain": 1,
+        "potion_chance": 0,
+        "use_potions": 1,
+        "deep_entry_tonic": 1,
+        "deep_tonic_energy": 3,
+        "boots_move_range": 4,
+        "shield_block_per_level": 1,
+        "shared_decks": 1,
+        "sword_savings": 2,
+        "shield_savings": 1,
+        "upgrade_price": 2,
+        "bow_savings": 1,
+        "grenade_savings": 4,
+        "canister_gain": 1,
+        "energy_potion_gain": 3,
+        "dice_rules": 1,
+        "bot_lookahead": 2,
+        "hp_min1": 1,
+        "hp_max1": 3,
+        "hp_min2": 4,
+        "hp_max2": 6,
+        "hp_min3": 7,
+        "hp_max3": 11,
+        "treasure_min1": 4,
+        "treasure_max1": 5,
+        "treasure_min2": 3,
+        "treasure_max2": 6,
+        "treasure_min3": 8,
+        "treasure_max3": 12,
+        "treasure_profiles": {},
+        "deck_monsters1": 10,
+        "deck_monsters2": 13,
+        "deck_monsters3": 17,
+        "deck_treasures1": 15,
+        "deck_treasures2": 23,
+        "deck_treasures3": 28,
+        "bounty1": 1,
+        "bounty2": 2,
+        "bounty3": 3,
+        "sword_price": 1,
+        "shield_price": 1,
+        "field_starter_gear": 1,
+        "sword_damage_bonus": 1,
+        "shop_gold_prices": 1,
+        "full_energy_moves": 1
+      },
+      "board": {
+        "rows": [
+          "S.....",
+          "......",
+          "F..M..",
+          "M....S",
+          "....MF",
+          ".....M",
+          "S.....",
+          "S.....",
+          ".M..M.",
+          ".....F"
+        ],
+        "gates": [
+          0,
+          5,
+          0
+        ],
+        "shop_detours": false
+      }
+    },
+    "sequential_combat": {
+      "settings": {
+        "turns": 15,
+        "players": 5,
+        "runs": 100,
+        "seed": 20261117,
+        "start_energy": 4,
+        "gain": 2,
+        "cap": 10,
+        "lose_depth": 1,
+        "lose_loot": 2,
+        "hp1": 5,
+        "hp2": 8,
+        "hp3": 12,
+        "atk1": 1,
+        "atk2": 2,
+        "atk3": 3,
+        "avg_roll": 4.5,
+        "delve": 1,
+        "retreat": 1,
+        "retreat_start": 12,
+        "adaptive_retreat": 0,
+        "retreat_slack": 1,
+        "zone2_start": 1,
+        "zone3_start": 1,
+        "loot_per_depth": 2,
+        "deep_cache_loot": 0,
+        "enhance": 2,
+        "p_treasure": 25.0,
+        "p_monster": 25.0,
+        "p_enhance": 25.0,
+        "dark_cost": 1,
+        "rough_cost": 1,
+        "boots_price": 2,
+        "flashlight_price": 3,
+        "climbing_price": 5,
+        "buy_boots": 1,
+        "buy_flashlight": 1,
+        "buy_climbing": 1,
+        "farm_visits": 3,
+        "farm_cost": 2,
+        "farm_shared_limit": 0,
+        "farm_detour_limit": -1,
+        "boss_enabled": 1,
+        "boss_start": 12,
+        "boss_threshold": 4,
+        "moving_boss": 1,
+        "boss_hp": 32,
+        "boss_attack": 4,
+        "boss_hoard": 35,
+        "player_duels": 1,
+        "rolled_enemy_attacks": 1,
+        "opposed_rolls": 0,
+        "boss_challenge_pct": 40,
+        "monster_profiles": {
+          "1": {
+            "Striker": {
+              "hp": 7,
+              "faces": [
+                1,
+                1,
+                2,
+                2,
+                3,
+                4
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                1,
+                1,
+                1,
+                3,
+                5
+              ]
+            },
+            "Tank": {
+              "hp": 13,
+              "faces": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                4
+              ]
+            }
+          },
+          "2": {
+            "Striker": {
+              "hp": 8,
+              "faces": [
+                0,
+                1,
+                3,
+                3,
+                4,
+                6
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                1,
+                4,
+                4,
+                6
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                6
+              ]
+            }
+          },
+          "3": {
+            "Striker": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                4,
+                5,
+                5,
+                8
+              ]
+            },
+            "Balanced": {
+              "hp": 10,
+              "faces": [
+                0,
+                0,
+                1,
+                5,
+                6,
+                8
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                0,
+                1,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "boss_loot_loss": 2,
+        "boss_energy_hit": 2,
+        "pick_price": 5,
+        "pack_price": 4,
+        "blade_price": 6,
+        "charm_price": 6,
+        "battery_price": 8,
+        "map_price": 4,
+        "harness_price": 5,
+        "buy_pick": 1,
+        "buy_pack": 1,
+        "buy_blade": 1,
+        "buy_charm": 1,
+        "buy_battery": 1,
+        "buy_map": 1,
+        "buy_harness": 1,
+        "gear_slots": 3,
+        "gear_priority": 0,
+        "max_zone": 3,
+        "route_policy": 0,
+        "mine_cost": 1,
+        "blade_savings": 2,
+        "pack_protection": 2,
+        "charm_bonus": 1,
+        "battery_gain": 1,
+        "potion_chance": 0,
+        "use_potions": 1,
+        "deep_entry_tonic": 1,
+        "deep_tonic_energy": 3,
+        "boots_move_range": 4,
+        "shield_block_per_level": 1,
+        "shared_decks": 1,
+        "sword_savings": 2,
+        "shield_savings": 1,
+        "upgrade_price": 2,
+        "bow_savings": 1,
+        "grenade_savings": 4,
+        "canister_gain": 1,
+        "energy_potion_gain": 3,
+        "dice_rules": 1,
+        "bot_lookahead": 2,
+        "hp_min1": 1,
+        "hp_max1": 3,
+        "hp_min2": 4,
+        "hp_max2": 6,
+        "hp_min3": 7,
+        "hp_max3": 11,
+        "treasure_min1": 4,
+        "treasure_max1": 5,
+        "treasure_min2": 3,
+        "treasure_max2": 6,
+        "treasure_min3": 8,
+        "treasure_max3": 12,
+        "treasure_profiles": {},
+        "deck_monsters1": 10,
+        "deck_monsters2": 13,
+        "deck_monsters3": 17,
+        "deck_treasures1": 15,
+        "deck_treasures2": 23,
+        "deck_treasures3": 28,
+        "bounty1": 1,
+        "bounty2": 2,
+        "bounty3": 3,
+        "sword_price": 1,
+        "shield_price": 1,
+        "field_starter_gear": 1,
+        "sword_damage_bonus": 1,
+        "shop_gold_prices": 1,
+        "full_energy_moves": 1
+      },
+      "board": {
+        "rows": [
+          "S.....",
+          "......",
+          "F..M..",
+          "M....S",
+          "....MF",
+          ".....M",
+          "S.....",
+          "S.....",
+          ".M..M.",
+          ".....F"
+        ],
+        "gates": [
+          0,
+          5,
+          0
+        ],
+        "shop_detours": false
+      }
+    },
+    "original_sites": {
+      "settings": {
+        "turns": 15,
+        "players": 5,
+        "runs": 100,
+        "seed": 20261117,
+        "start_energy": 4,
+        "gain": 2,
+        "cap": 10,
+        "lose_depth": 1,
+        "lose_loot": 2,
+        "hp1": 5,
+        "hp2": 8,
+        "hp3": 12,
+        "atk1": 1,
+        "atk2": 2,
+        "atk3": 3,
+        "avg_roll": 4.5,
+        "delve": 1,
+        "retreat": 1,
+        "retreat_start": 12,
+        "adaptive_retreat": 0,
+        "retreat_slack": 1,
+        "zone2_start": 1,
+        "zone3_start": 1,
+        "loot_per_depth": 2,
+        "deep_cache_loot": 0,
+        "enhance": 2,
+        "p_treasure": 25.0,
+        "p_monster": 25.0,
+        "p_enhance": 25.0,
+        "dark_cost": 1,
+        "rough_cost": 1,
+        "boots_price": 2,
+        "flashlight_price": 3,
+        "climbing_price": 5,
+        "buy_boots": 1,
+        "buy_flashlight": 1,
+        "buy_climbing": 1,
+        "farm_visits": 3,
+        "farm_cost": 2,
+        "farm_shared_limit": 0,
+        "farm_detour_limit": -1,
+        "boss_enabled": 1,
+        "boss_start": 12,
+        "boss_threshold": 4,
+        "moving_boss": 1,
+        "boss_hp": 32,
+        "boss_attack": 4,
+        "boss_hoard": 35,
+        "player_duels": 1,
+        "rolled_enemy_attacks": 1,
+        "opposed_rolls": 1,
+        "boss_challenge_pct": 40,
+        "monster_profiles": {
+          "1": {
+            "Striker": {
+              "hp": 7,
+              "faces": [
+                1,
+                1,
+                2,
+                2,
+                3,
+                4
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                1,
+                1,
+                1,
+                3,
+                5
+              ]
+            },
+            "Tank": {
+              "hp": 13,
+              "faces": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                4
+              ]
+            }
+          },
+          "2": {
+            "Striker": {
+              "hp": 8,
+              "faces": [
+                0,
+                1,
+                3,
+                3,
+                4,
+                6
+              ]
+            },
+            "Balanced": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                1,
+                4,
+                4,
+                6
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                6
+              ]
+            }
+          },
+          "3": {
+            "Striker": {
+              "hp": 9,
+              "faces": [
+                0,
+                0,
+                4,
+                5,
+                5,
+                8
+              ]
+            },
+            "Balanced": {
+              "hp": 10,
+              "faces": [
+                0,
+                0,
+                1,
+                5,
+                6,
+                8
+              ]
+            },
+            "Tank": {
+              "hp": 12,
+              "faces": [
+                0,
+                0,
+                0,
+                1,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "boss_loot_loss": 2,
+        "boss_energy_hit": 2,
+        "pick_price": 5,
+        "pack_price": 4,
+        "blade_price": 6,
+        "charm_price": 6,
+        "battery_price": 8,
+        "map_price": 4,
+        "harness_price": 5,
+        "buy_pick": 1,
+        "buy_pack": 1,
+        "buy_blade": 1,
+        "buy_charm": 1,
+        "buy_battery": 1,
+        "buy_map": 1,
+        "buy_harness": 1,
+        "gear_slots": 3,
+        "gear_priority": 0,
+        "max_zone": 3,
+        "route_policy": 0,
+        "mine_cost": 1,
+        "blade_savings": 2,
+        "pack_protection": 2,
+        "charm_bonus": 1,
+        "battery_gain": 1,
+        "potion_chance": 0,
+        "use_potions": 1,
+        "deep_entry_tonic": 1,
+        "deep_tonic_energy": 3,
+        "boots_move_range": 4,
+        "shield_block_per_level": 1,
+        "shared_decks": 1,
+        "sword_savings": 2,
+        "shield_savings": 1,
+        "upgrade_price": 2,
+        "bow_savings": 1,
+        "grenade_savings": 4,
+        "canister_gain": 1,
+        "energy_potion_gain": 3,
+        "dice_rules": 1,
+        "bot_lookahead": 2,
+        "hp_min1": 1,
+        "hp_max1": 3,
+        "hp_min2": 4,
+        "hp_max2": 6,
+        "hp_min3": 7,
+        "hp_max3": 11,
+        "treasure_min1": 4,
+        "treasure_max1": 5,
+        "treasure_min2": 3,
+        "treasure_max2": 6,
+        "treasure_min3": 8,
+        "treasure_max3": 12,
+        "treasure_profiles": {},
+        "deck_monsters1": 10,
+        "deck_monsters2": 13,
+        "deck_monsters3": 17,
+        "deck_treasures1": 15,
+        "deck_treasures2": 23,
+        "deck_treasures3": 28,
+        "bounty1": 1,
+        "bounty2": 2,
+        "bounty3": 3,
+        "sword_price": 1,
+        "shield_price": 1,
+        "field_starter_gear": 1,
+        "sword_damage_bonus": 1,
+        "shop_gold_prices": 1,
+        "full_energy_moves": 1
+      },
+      "board": {
+        "rows": [
+          "S.....",
+          "......",
+          "M..M..",
+          "F....S",
+          "......",
+          ".M..M.",
+          "S....F",
+          "S.....",
+          ".M..M.",
+          ".....F"
+        ],
+        "gates": [
+          0,
+          5,
+          0
+        ],
+        "shop_detours": false
+      }
+    }
+  },
+  "routes": [
+    {
+      "deposit": [
+        7,
+        17,
+        24
+      ],
+      "slack": 2,
+      "gear": false,
+      "alternate_mines": true,
+      "approach": "farm"
+    },
+    {
+      "deposit": [
+        7,
+        17,
+        24
+      ],
+      "slack": 2,
+      "gear": false,
+      "alternate_mines": true,
+      "approach": "farm"
+    },
+    {
+      "deposit": [
+        5,
+        13,
+        19
+      ],
+      "slack": 3,
+      "gear": false,
+      "alternate_mines": true,
+      "approach": "farm"
+    }
+  ],
+  "source_sha256": {
+    "outputs/local_web_simulator/adaptive_route.py": "30d2e9bace81c0a723c8cb10a4e5ecfb47aa15f91bef010e91f6531c80cc544c",
+    "outputs/local_web_simulator/agent_cli.py": "08f820a2e1bb70fb9ac79ec0ea59e275caa31cd147c7edac9157f89157991d14",
+    "outputs/local_web_simulator/agent_match.py": "7672af3e7f9446458034cf74a2c70cc2a99a5c3c8205d13a052cd36b992369c4",
+    "outputs/local_web_simulator/balance_study.py": "969f24afaf63cc03f99c6ebb0de7c56ae26e552d5a2397befe32fec82c262f9c",
+    "outputs/local_web_simulator/development_metrics.py": "c405906952843234d8a76931b5580ea330e1d9c743d28a46d2cd9842cac69e01",
+    "outputs/local_web_simulator/dice_rules.py": "0a8689f6aec1b0cce3493acb39f14d19c0e75bde92f94ead2b72e23f212cb045",
+    "outputs/local_web_simulator/enemy_profiles.py": "d95907a0dea72c19f5d9e70ae4f7f30163470787f6d3fbebada6190b7e1ca048",
+    "outputs/local_web_simulator/engine.py": "0da7380dd6c0a6ede2fe7fd23cff0d6506f4cf336d1685b789fecff3b214fb31",
+    "outputs/local_web_simulator/ev_audit.py": "02dc8077f5256b617971a8ea4c70d01a2889a9549a455afba8431653b7e87b39",
+    "outputs/local_web_simulator/large_study.py": "4039b1debe7f63c00f5948ede1d2b570e0100c26ff787e485600edf33e373fbf",
+    "outputs/local_web_simulator/model.py": "3b47bb9ac5afa18dbc48e84c5fe67d2dce37d3a97da7fb125892469bcfaf8c28",
+    "outputs/local_web_simulator/server.py": "65a622b08636cf2892ddb6ab3876e6920aa8f51d1a0be261048413c2bb5e78e6",
+    "outputs/local_web_simulator/settings_presets.py": "6029a2c1b1edf321af85b893809fe2591aaba35f9635d9abaa29ec9770a7b7fa",
+    "outputs/local_web_simulator/study_design.py": "e8024281c21847c5083e907da046cc979a971c4210b62d71a27fdbf704e53d30",
+    "outputs/local_web_simulator/test_agent_match.py": "a673ceb43ebef8a07734461e0b2afcdfd67a0072d51a1e8650f32e12fd40f6b6",
+    "outputs/local_web_simulator/test_balance_study.py": "5c132cfec6211417154fa12f102d988582fecb9bbb7bd4479a13a7358807c9b8",
+    "outputs/local_web_simulator/test_cave_mechanics.py": "3b50d7e766e762dfc70f167ff75472940ff2f891d5138efc00f08cba65cf3c78",
+    "outputs/local_web_simulator/test_dice_rules.py": "05b1c36058f204792208f1ffeb72d141acac3c8334af8d4518315414bb2d5c0e",
+    "outputs/local_web_simulator/test_expedition_combat.py": "027c833053e955663f51f67d90ca58db1b5e9f3a81b664a7fa3d7e6017d840f4",
+    "outputs/local_web_simulator/test_large_study.py": "0f047adf42bd0482f52d4d5edf236a3d8185b3f3cfe3a8282b7018a0fe2f75d5",
+    "outputs/local_web_simulator/test_rolled_enemy_attacks.py": "f37f927e23fa12653492ef3739ea2ef3f641e73a142db1ccaba18a567cfcd643",
+    "outputs/local_web_simulator/test_web_simulator.py": "64514ba1eee33727afe788a4b811eca0d7b574b2293f69f3f274d950d5e97d2c",
+    "outputs/local_web_simulator/test_zone_decks.py": "5b0aa4d863cf267704db05050e9e8cd39f710bd9a9a88112d70ce6f18ef1aa5c",
+    "outputs/local_web_simulator/tune_cave.py": "b23de8b16bb21f37a0143645bd3223588e52c0f13bc6e656bd38b02cad2355b5",
+    "outputs/local_web_simulator/tune_dice.py": "ff4e2c3f43311a367327c16e30431dc0ae874a48978e1ce4ba82fe09fbc4ae93",
+    "outputs/local_web_simulator/tune_enemy_combat.py": "efdb7ea86ea935a8989c847071bf59e7f6715eb51eb4a001d618f16a50b6c5e4",
+    "outputs/local_web_simulator/tune_equipment.py": "8349db9859977ad5af5894ed2b3e13f918c52dd97158d59b5d2ef06682c72ef1",
+    "outputs/local_web_simulator/tune_farm_routes.py": "508d3fedffd06f9fe062794cb6f920f1aeb25438d1099ef6330ad93ca84aa7bb",
+    "outputs/local_web_simulator/tune_shop.py": "28958a7b1a15c8e3e3dfa832b2b9ea469b56b9351d0a7b83e82fd23f8667f551",
+    "outputs/local_web_simulator/tune_sites.py": "0683fd10ea45b2c7d9d67d23b4a9597978c4c3c012bcfca8688a86d40c3fe836",
+    "outputs/local_web_simulator/tune_treasure.py": "2715726c7beae325e6769a794e7881dd23d2a924016e03d1af0f91bcd0a3c39f",
+    "outputs/local_web_simulator/tune_turn_length.py": "126138088d6d6c48812600650a4115a8030525236d472a80190869ea27f5195c",
+    "outputs/local_web_simulator/zone_decks.py": "ed2de0a2adb102673596a1ed9e9b6223eddf7ec30cbe5b2eb057ed723640aa37",
+    "outputs/engineering_testing_20261203/run_study.py": "c09b3e8c078a3e3d736ca8901ac5cc8371f39c00009b5a303d814f33dc98af16"
+  },
+  "note": "Fixed authored boards; fixed target depths; combat choices remain reactive. Same seed does not imply identical later draws after actions diverge."
+}
