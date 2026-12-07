@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Contact — Carmelo D’Alio’s project portfolio.">
   <title>Contact — Carmelo D’Alio</title>
-  <link rel="stylesheet" href="../assets/home.css?v=4c6ef85929">
+  <link rel="stylesheet" href="../assets/home.css?v=1ceef600c9">
+  <script defer src="../assets/contact.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <div class="portfolio">
     <header class="sidebar">
       <a class="wordmark" href="../" aria-label="Carmelo D’Alio home">Carmelo D’Alio</a>
+      <p class="sidebar-intro">building systems,<br>games & useful tools.</p>
       <nav class="primary-nav" aria-label="Main">
         <a href="../index.html#projects">Projects</a>
         <a href="https://github.com/datguycodesabit">GitHub</a>
@@ -19,16 +21,31 @@
         <a href="../info/">Info</a>
       </nav>
       <nav class="project-index" aria-label="Project index">
-        <details><summary>index: hardware</summary><a href="../projects/riscv/">RISC-V32I Computer</a></details>
-        <details><summary>index: games</summary><a href="../projects/age-of-collapse/">Age of Collapse</a></details>
-        <details><summary>index: research</summary><a href="../projects/discovery-day/">Discovery Day</a></details>
+        <details><summary>hardware</summary><a href="../projects/riscv/">RISC-V32I Computer</a></details>
+        <details><summary>games</summary><a href="../projects/age-of-collapse/">Age of Collapse</a></details>
+        <details><summary>research</summary><a href="../projects/discovery-day/">Discovery Day</a></details>
       </nav>
       <p class="sidebar-copyright">© Carmelo D’Alio<br>All rights reserved</p>
     </header>
-    <main id="content" tabindex="-1">
+    <main class="contact-page" id="content" tabindex="-1">
       <h1 class="project-title">Contact</h1>
-      <p class="project-intro">Find me on <a class="text-link" href="https://github.com/datguycodesabit">GitHub</a>.</p>
-      <p class="contact-note">Email details coming soon.</p>
+      <p class="project-intro">interested in something i’m building?<br>get in touch about projects, research, or working together.</p>
+      <ul class="contact-methods" aria-label="Contact and profiles">
+        <li class="contact-row">
+          <span class="contact-label">email</span>
+          <a class="contact-email" href="mailto:carmelodalio08@gmail.com">carmelodalio08@gmail.com</a>
+          <button class="copy-email" type="button" aria-label="copy email" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>copy</span></button>
+        </li>
+        <li class="contact-row">
+          <span class="contact-label">github</span>
+          <a href="https://github.com/datguycodesabit">datguycodesabit</a>
+        </li>
+        <li class="contact-row">
+          <span class="contact-label">linkedin</span>
+          <a href="https://www.linkedin.com/in/carmelo-dalio/">carmelo d’alio</a>
+        </li>
+      </ul>
+      <p class="copy-status" role="status" aria-live="polite"></p>
     </main>
   </div>
 </body>
