@@ -1,0 +1,178 @@
+{
+  "boss": {
+    "faces": [
+      5,
+      5,
+      6,
+      8,
+      11,
+      13
+    ],
+    "new_win": 0.253921180963516,
+    "old_win": 0.999606311321259
+  },
+  "regular": [
+    {
+      "faces": [
+        2,
+        3,
+        3,
+        3,
+        5,
+        7
+      ],
+      "hp": 8,
+      "new_win": 0.870043635368347,
+      "old_win": 0.999904155731201,
+      "profile": "Balanced",
+      "reward": 1,
+      "zone": 1
+    },
+    {
+      "faces": [
+        3,
+        3,
+        4,
+        4,
+        5,
+        6
+      ],
+      "hp": 6,
+      "new_win": 0.881538927555084,
+      "old_win": 0.999981999397278,
+      "profile": "Striker",
+      "reward": 1,
+      "zone": 1
+    },
+    {
+      "faces": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        6
+      ],
+      "hp": 12,
+      "new_win": 0.989446103572845,
+      "old_win": 0.999997615814209,
+      "profile": "Tank",
+      "reward": 1,
+      "zone": 1
+    },
+    {
+      "faces": [
+        3,
+        3,
+        4,
+        7,
+        7,
+        9
+      ],
+      "hp": 8,
+      "new_win": 0.737729251384735,
+      "old_win": 0.999750316143036,
+      "profile": "Balanced",
+      "reward": 2,
+      "zone": 2
+    },
+    {
+      "faces": [
+        3,
+        4,
+        6,
+        6,
+        7,
+        9
+      ],
+      "hp": 7,
+      "new_win": 0.629809439182281,
+      "old_win": 0.999915301799774,
+      "profile": "Striker",
+      "reward": 2,
+      "zone": 2
+    },
+    {
+      "faces": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        9
+      ],
+      "hp": 11,
+      "new_win": 0.891807377338409,
+      "old_win": 0.999987125396729,
+      "profile": "Tank",
+      "reward": 2,
+      "zone": 2
+    },
+    {
+      "faces": [
+        4,
+        4,
+        5,
+        9,
+        10,
+        12
+      ],
+      "hp": 9,
+      "new_win": 0.593723177909851,
+      "old_win": 0.998562097549438,
+      "profile": "Balanced",
+      "reward": 3,
+      "zone": 3
+    },
+    {
+      "faces": [
+        4,
+        4,
+        8,
+        9,
+        9,
+        12
+      ],
+      "hp": 8,
+      "new_win": 0.475899457931519,
+      "old_win": 0.999204397201538,
+      "profile": "Striker",
+      "reward": 3,
+      "zone": 3
+    },
+    {
+      "faces": [
+        4,
+        4,
+        4,
+        5,
+        10,
+        11
+      ],
+      "hp": 11,
+      "new_win": 0.839698612689972,
+      "old_win": 0.999800622463226,
+      "profile": "Tank",
+      "reward": 3,
+      "zone": 3
+    }
+  ],
+  "conditions": {
+    "regular": {
+      "remaining_energy": 6,
+      "sword": "zone level",
+      "shield": "zone level",
+      "bow": 0,
+      "grenade": 0
+    },
+    "boss": {
+      "remaining_energy": 9,
+      "sword": 3,
+      "bow": 1,
+      "shield": 3,
+      "grenade": 0,
+      "old_hp": 32,
+      "new_hp": 28
+    }
+  }
+}

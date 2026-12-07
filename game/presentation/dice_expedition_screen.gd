@@ -5,6 +5,7 @@ const Rules := preload("res://game/simulation/dice_expedition_rules.gd")
 const Board := preload("res://game/simulation/dice_expedition_board.gd")
 const SAVE_PATH := "user://dice_expedition.json"
 const Style := preload("res://game/presentation/dice_expedition_style.gd")
+const Monsters := preload("res://game/presentation/dice_expedition_monsters.gd")
 const FEED_LIMIT := 24
 const Dialog := preload("res://game/presentation/dice_expedition_dialog.gd")
 const Encounter := preload("res://game/presentation/dice_expedition_encounter.gd")
@@ -893,7 +894,7 @@ func _add_actions(moves: PackedStringArray, targets: PackedStringArray) -> void:
 					detail = _card_title(card)
 					title = "Draw " + detail
 					if card.kind == "Monster":
-						title = "Draw %s\n%d HP" % [card.name, card.value]
+						title = "Draw %s\n%d HP" % [Monsters.display_name(card.name), card.value]
 				else:
 					var draw := _mine_details(_state.actor)
 					title = "Draw\n%d %s · %d EN" % [draw.y, "card" if draw.y == 1 else "cards", draw.x]
@@ -1355,13 +1356,13 @@ func _show_event(event: Dictionary, public_only: bool) -> void:
 			for exchange: Dictionary in event.exchanges:
 				if exchange.has("net"):
 					var outcome: String = "%d damage to %s" % [absi(exchange.net),
-						event.monster if exchange.net > 0 else _seat_name(event.actor)] if exchange.net else "Tie"
+						Monsters.display_name(event.monster) if exchange.net > 0 else _seat_name(event.actor)] if exchange.net else "Tie"
 					rolls.append("%d vs %d · %s" % [exchange.left.total, exchange.right.total, outcome])
 				else:
 					rolls.append("d6 %d → %d damage · %s" % [
 						exchange.die, exchange.damage, _counter_description(exchange)])
 			message = "%s · %s (%d HP)\n%s" % [
-				_seat_name(event.actor), event.monster, event.health, "\n".join(rolls)]
+				_seat_name(event.actor), Monsters.display_name(event.monster), event.health, "\n".join(rolls)]
 			if not event.lost:
 				message += "\nBoss hoard · %d gold banked" % event.bounty if event.boss \
 					else "\nVictory · %d gold bounty" % event.bounty
@@ -1408,8 +1409,8 @@ func _card_title(card: Dictionary) -> String:
 		"Monster":
 			if card.has("attack_faces"):
 				return "%s · %d HP · d6 %s" % [
-					card.name, card.value, "/".join(PackedStringArray(card.attack_faces.map(str)))]
-			return "%s · %d HP" % [card.name, card.value]
+					Monsters.display_name(card.name), card.value, "/".join(PackedStringArray(card.attack_faces.map(str)))]
+			return "%s · %d HP" % [Monsters.display_name(card.name), card.value]
 		"Treasure":
 			return "%d gold" % card.value
 		"Nothing":

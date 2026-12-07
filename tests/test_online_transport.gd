@@ -71,6 +71,7 @@ func match_run(count: int) -> void:
 	tokens.append(identity.token)
 	states[0] = await receive(clients[0])
 	var settings: Dictionary = states[0].settings
+	require(int(settings.sword_bonus) == 0, "new online rooms use reduced Sword bonuses")
 	settings.seats = count
 	settings.humans = count
 	settings.boss_arrival = 0

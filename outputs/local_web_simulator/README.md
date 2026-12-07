@@ -54,6 +54,12 @@ Follow one action through the code in this order.
 Run `python3 -m unittest test_dice_rules test_agent_match` from this folder
 to see examples of legal and rejected commands, round transitions, and save replay.
 
+## Sword tuning — December 6, 2026
+
+Current five-seat, fixed-counter and rolled/opposed presets give Sword levels
+1/2/3 bonuses of +1/+2/+3. Explicit custom settings and saved journals retain
+their recorded values. Historical calibration results below used +2/+3/+4.
+
 ## Combat playtest
 
 The browser opens with the opposed combat preset. Select **Load opposed
@@ -82,6 +88,12 @@ Use [rolled_combat_playtest.json](playtests/rolled_combat_playtest.json) with th
 Set `opposed_rolls` to `1` in its settings to use the new rules.
 
 ## Mac app
+
+The December 6, 2026 Sword update is packaged in
+`builds/balance-lab-macos-sword-20261206/Age-of-Collapse-Balance-Lab-macOS.dmg`
+(relative to the repository root). This signed local package reuses the existing
+launcher and bundled runtimes with current simulator sources.
+
 
 Open `Age-of-Collapse-Balance-Lab-macOS.dmg`, drag **Age of Collapse Balance Lab**
 to Applications, and launch it there. The universal app targets macOS 13 or

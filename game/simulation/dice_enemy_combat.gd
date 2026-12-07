@@ -2,10 +2,17 @@ class_name DiceEnemyCombat
 extends RefCounted
 
 const ARCHETYPES := ["Balanced", "Striker", "Tank"]
-const PROFILES := [
+## Historical profiles are needed when restoring saves with missing settings.
+const LEGACY_PROFILES := [
 	[[9, [0, 1, 1, 1, 3, 5]], [7, [1, 1, 2, 2, 3, 4]], [13, [0, 0, 0, 0, 1, 4]]],
 	[[9, [0, 0, 1, 4, 4, 6]], [8, [0, 1, 3, 3, 4, 6]], [12, [0, 0, 1, 1, 1, 6]]],
 	[[10, [0, 0, 1, 5, 6, 8]], [9, [0, 0, 4, 5, 5, 8]], [12, [0, 0, 0, 1, 6, 7]]],
+]
+## User's photographed setup values (IMG_1332/1333, December 6, 2026).
+const PROFILES := [
+	[[5, [0, 1, 1, 1, 3, 7]], [3, [0, 1, 2, 3, 5, 6]], [8, [0, 0, 0, 1, 3, 8]]],
+	[[7, [1, 2, 3, 4, 6, 6]], [4, [1, 3, 4, 5, 5, 7]], [9, [0, 0, 0, 4, 6, 8]]],
+	[[8, [1, 3, 4, 4, 6, 8]], [6, [2, 3, 4, 5, 6, 9]], [10, [0, 0, 0, 5, 8, 9]]],
 ]
 const BOSS_DAMAGE := [1, 1, 2, 4, 7, 9]
 const SHIELD_BLOCK := [0, 2, 3, 5]

@@ -1,3 +1,274 @@
+## Boss card uses the regular monster format - 2026-12-06
+
+Replaced the special dark boss layout with the regular cards' shared
+renderer: light frame, colored header, portrait window, HP/bounty row and
+six die/attack columns. Boss reads "Bounty: 35 Gold". Artwork source,
+28 HP, six attack values and game rules are unchanged.
+Rebuilt standalone boss PDFs/PNG and both five-page full-deck PDFs.
+PDF verification checks boss bounty/attacks, all regular card values and
+copies, page counts and sizes. Visually inspected the final standalone
+card, Letter/A4 boss sheets and all ten full-deck pages.
+sh tools/validate.sh and both packaging tests passed; git diff --check passed.
+
+## Short bounty labels on printed cards - 2026-12-06
+
+Changed the regular-card reward text to "Bounty: X Gold" as requested,
+removing "WIN" and "CARRIED" from the printed labels. Rebuilt Letter/A4
+full decks and one-of-each samples. Reopened PDF checks verified all 40
+bounty labels per full set and no old wording; rendered and visually
+inspected all ten full-deck pages. Stats, quantities and rules did not
+change. sh tools/validate.sh passed, including both packaging tests;
+git diff --check passed.
+
+## Monster profiles copied from supplied setup photos - 2026-12-06
+
+The user's IMG_1332.heic and IMG_1333.heic replace the earlier experimental
+regular-monster HP and attack tuning. New local Godot defaults and all
+printed regular cards now use the exact nine displayed profiles; GDD has
+the full table. The independent transcription fixture is
+tests/fixtures/monster_reference_20261206.json. The reference test checks
+all nine HP values and 54 attacks and reproduces every fully visible
+rounded win-chance percentage from the photos at two remaining Energy.
+Cropped Zone 1 both-gear percentages were not inferred. Fight Energy 2
+is only the preview setting; starting Energy and action costs did not change.
+
+The photos do not replace boss stats, rewards or deck quantities.
+Keep boss HP 28, faces 5/5/6/8/11/13 and banked reward 35; regular rewards
+remain 1/2/3 carried gold, with 10/13/17 monster cards. Saved explicit
+profiles and historical restore fallbacks remain intact. No live service,
+Python lab setting or artwork changed.
+
+Regenerated Letter/A4 full sets in output/pdf/monster_cards/, still 41
+cards on five sheets at 63 x 88 mm with rewards, crop marks and scale guide.
+Reopened print checks verify every copy, HP, reward and printed attack.
+All ten final full-deck pages were rendered with Poppler and visually
+reviewed, plus the one-of-each card preview.
+
+sh tools/validate.sh passed fully, including reference stats, committed
+combat/rewards, historical/current/custom saves, AI, UI, online playback
+and both Python packaging tests. The first focused reference-test attempt
+needed JSON numbers normalized to ints; the corrected focused run and
+full validator passed. git diff --check passed.
+Evidence: [reference transcription, odds and validation](../outputs/monster_reference_20261206/).
+
+## Harder local monsters, lower HP and revised print set - 2026-12-06
+
+Following the user's request and explicit cards-plus-local-Godot choice,
+new local matches increase every regular attack face by +2/+3/+4 across
+Zones 1/2/3 and reduce each regular HP by one. The boss now has 28 HP
+and faces 5/5/6/8/11/13. Normal rewards remain 1/2/3 carried gold by zone;
+the boss banks 35 gold and ends the match. Explicit saved/custom settings
+retain their values. Missing historical settings restore the old profiles,
+boss center 4 and boss HP 32; deck order, RNG and continuation are verified.
+No deployed service, Python lab setting or in-game model was changed.
+
+Both final full-deck PDFs in output/pdf/monster_cards/ contain 41 cards
+on five pages: 10/13/17 regular monsters by zone plus one boss. All remain
+63 x 88 mm with crop marks and a 50 mm scale guide. Every card labels its
+reward; all printed HP and six attack values are sourced from game defaults.
+Reopened PDF checks verify every copy, reward, printed table and paper size.
+All ten full-deck pages were rendered with Poppler and visually inspected.
+The boss's replacement print artwork follows the original cuboid miniature
+style; its built-in image-generation prompt, references and untouched source
+are preserved in output/pdf/boss_card/.
+
+The exact Zone 3 Striker win chance with six remaining Energy, Sword 3
+and Shield 3 falls from 99.92% to 47.59%, including the one-HP reduction.
+With nine Energy, Sword 3, Shield 3 and Bow, the 28-HP boss's win chance
+is 25.39%, versus 99.96% for the former 32-HP boss and old attack faces.
+These are single-fight checks, not human or full-match balance evidence.
+
+sh tools/validate.sh passed fully, including the new harder-monster/reward/
+historical-save suite, bot risk checks and two Python packaging tests.
+Earlier runs exposed an incorrect test mine location and two older tests
+whose favorable boss outcomes depended on the old tuning; corrected the
+mine fixture and pinned easy custom/legacy boss values for those UI and
+personality fixtures. Separately verified Boss Hunter refuses the new boss
+below its win threshold. Generated build/print/temp folders now have local
+.gdignore markers so Godot skips the installer's /Applications symlink.
+No gameplay milestone is marked complete.
+Evidence: [validation and exact odds](../outputs/monster_difficulty_20261206/).
+
+## Epic printable boss card - 2026-12-06
+
+Added output/pdf/boss_card/ with a 63 x 88 mm final boss card, standalone
+300 dpi PNG and PDF, and single-card Letter/A4 sheets with crop marks and
+a 50 mm scale guide. Generated an epic basalt-guardian illustration with
+the built-in image tool; preserved the untouched source and exact prompt.
+The editable PDF builder reads default HP 32, hoard 35, arrival Round 12,
+and six attack values 1/1/2/4/7/9 from the current game source.
+Both final print sheets and the standalone card were rendered with Poppler
+and visually inspected. Reopened PDF checks verify page sizes and counts,
+title and primary stats; verification.json records source values.
+No gameplay or in-game asset changed. sh tools/validate.sh was rerun and
+failed at project import while scanning unrecognized resources in the
+existing builds/balance-lab-macos-sword-20261206/disk/Applications tree.
+
+## Full printable zone monster quantities - 2026-12-06
+
+Expanded the print export to the actual default deck quantities: Zone 1
+has 10 monsters (4/3/3 Balanced/Striker/Tank), Zone 2 has 13 (5/4/4), and
+Zone 3 has 17 (6/6/5). Counts are read from DiceExpeditionSettings and use
+the same repeating profile cycle as DiceExpeditionRules.deal().
+The full Letter and A4 PDFs in output/pdf/monster_cards/ each contain
+40 cards over five sheets (9/9/9/9/4), still at 63 x 88 mm.
+Reopened both PDFs and verified every monster's copy count and paper size.
+All ten final pages were rendered and visually reviewed in a contact sheet.
+Gameplay is unchanged. The required validator was rerun and failed again
+at project import while scanning the existing macOS disk/Applications tree;
+full_decks_verification.json records the passing artifact-specific checks.
+
+## Printable monster cards - 2026-12-06
+
+Created Letter and A4 PDFs in output/pdf/monster_cards/, each with the
+nine regular monster identities at 63 x 88 mm, cut marks and a 50 mm print
+scale guide. Original game models were rendered to transparent PNGs using
+Godot 4.7.2; HP and six attack outcomes come from the current default
+DiceEnemyCombat.PROFILES. Custom match settings may differ.
+Both final PDF pages were rendered with Poppler and visually inspected.
+Programmatic checks verified one page, paper dimensions, all nine names,
+and nonempty portraits without viewport-edge clipping. No gameplay changed.
+sh tools/validate.sh was attempted: engine pin passed, project import hit
+its 30-second timeout while scanning the existing
+builds/balance-lab-macos-sword-20261206/disk/Applications tree and reported
+unrecognized resources from that tree. This is not a passing full validator.
+
+## Sword reduction deployed across games and simulators — 2026-12-06
+
+Following the user's rollout request and explicit approval of the multiplayer
+restart/room reset, rebuilt and recreated `game-web`, `multiplayer`, `lab-public`
+and `age-of-collapse`. New Godot matches and all current Python five-seat,
+fixed-counter, rolled and opposed preset endpoints now use Sword +1/+2/+3.
+The separate `Age of Collapse Balance Lab` checkout's three presets and the
+installed Mac app are updated too. The installed app has current simulator
+sources and a verified ad-hoc signature. Reopen existing app/browser sessions
+to load the update; saved explicit match settings retain their recorded values.
+Archived study results, blind journals and historical installer images remain
+historical evidence. Earlier nondice models have no comparable Sword attack
+bonus and were not given a new combat system.
+
+Public `https://play.dalioprojects.com/` and private `http://localhost:8765/play/`
+serve verified package `index.0deae6afcc016744.pck` with matching full SHA-256.
+Public and private labs each served all four reduced-bonus preset routes and
+completed two-game simulations using them. Isolated staging and public network
+acceptance passed complete two-/five-player matches, seat resume, rejected
+commands, and the new-room zero-extra-Sword default assertion. All four live
+services are running. The Cloudflare tunnel container is unchanged and the
+private lab retains `godot_ageofcollapse_studies`.
+
+The full Godot validator passed all 22 checks and two packaging tests. Python
+suites passed 160 tests here and 148 in the separate lab checkout. The first
+restricted Python HTTP attempt failed on localhost binding; the unrestricted
+rerun passed. Staging origin-header configuration was corrected before its
+successful checks. Automatic approval initially rejected the live restart;
+the user explicitly approved the disruption before deployment proceeded.
+Docker could not retain rollback tags/commits because old image layers had
+been pruned; rollback would require rebuilding earlier sources.
+
+The refreshed Mac installer is
+`builds/balance-lab-macos-sword-20261206/Age-of-Collapse-Balance-Lab-macOS.dmg`.
+It reuses the installed app's launcher and Python 3.13.12 runtimes, includes the
+current validated simulator sources, passes deep/strict signature verification,
+serves all four presets with zero extra Sword bonus, and completed a bundled
+runtime simulation. Disk-image checksum verification passed. The original
+packager's slow runtime download was stopped; this is a repack using existing
+runtimes, not a successful download-based rebuild or a notarized release.
+Evidence and logs: [rollout evidence](../outputs/sword_balance_20261206/).
+No human-playtest or gameplay-milestone completion claim is made.
+
+## Sword effectiveness reduced locally — 2026-12-06
+
+Following the user's request to make saved Energy tactical, new Godot matches
+use Sword attack bonuses +1/+2/+3 instead of +2/+3/+4. The existing setting
+feeds authoritative monster/boss/duel combat, bot estimates, setup odds and
+gear labels. Explicit saved bonuses retain their values; missing historical
+bonuses fall back to +1 extra. Save version and random streams are unchanged.
+Historical Python lab presets retain their original tuning.
+
+Exact Sword-only Zone 3 Striker win probability at two remaining Energy falls
+from 85.42% to 73.00%; reserving four Energy raises it to 86.30%. Across all
+nine same-zone profiles, the reduction lowers two-Energy victory odds by more
+than five percentage points, and saving two additional Energy raises the new
+odds by more than eight points. Energy is measured after mining/entry costs;
+these are single-fight probabilities with no Shield, Bow or Grenade. Shallow
+combat remains easier; human and full-match shopping balance remain unverified.
+[Exact odds](../outputs/sword_balance_20261206/exact_odds.json).
+
+`sh tools/validate.sh` passed all 22 pinned Godot checks and both Python
+packaging tests, including new authoritative Sword event checks for every
+level, all-profile Energy sensitivity, historical/new settings replay and
+continuation, and the missing historical setting fallback. The first restricted
+attempt failed to write Godot editor settings; the full-access rerun passed.
+[Validation log](../outputs/sword_balance_20261206/validation.log) and
+[restricted attempt](../outputs/sword_balance_20261206/validation-restricted.log).
+This is a local rules change; live deployment is pending. No milestone status
+changed.
+
+## Host availability restored — 2026-12-05
+
+Following the outage report, public game and public lab returned HTTP 200.
+Tunnel logs show all four QUIC connections timed out at 22:43:10 UTC
+(16:43:10 America/Chicago) and reconnected at 22:43:25 UTC; the fourth
+connection recovered again at 22:44:08 UTC after another remote close.
+The underlying network interruption was not established. Neither the public
+web container nor multiplayer had exited, and neither was restarted.
+The public transport suite passed complete two-/five-player matches, resume
+and rejected-command checks.
+
+The private localhost host was stopped (exit 137, three days earlier).
+Restarted its existing `private-lab-1` container without rebuilding or changing
+the study volume. After startup, both `http://localhost:8765/` and `/play/`
+returned HTTP 200. Public game, public lab and local lab each passed three
+consecutive HTTP checks. Evidence: `/tmp/aoc-host-recovery-http.json` and
+`/tmp/aoc-host-transport.log`. No gameplay or deployment image changed.
+
+## Named monsters deployed to live Docker game — 2026-12-05
+
+Following the user's deployment instruction, built and staged the nine-monster
+presentation update and recreated only `game-web`. The public game at
+https://play.dalioprojects.com/ now requests `index.83f9f7e88d52cdf1.pck`,
+matching the verified staging package. The multiplayer server, public Balance
+Lab and Cloudflare Tunnel retained their exact container IDs, images and
+start timestamps, preserving existing rooms. The private lab was already
+stopped and remained stopped.
+
+The preceding full validator passed. Staging and public HTTP checks verified
+package hashes, gzip/identity content equality, asset caching and revalidated
+HTML. Complete two-player and five-player transport matches passed through
+staging and the public endpoint, including resume and rejected commands.
+Background browsers visibly confirmed named enemies in staged/public setup;
+the live solo game also launched. Their captured warning/error logs were empty.
+Removed the temporary staging container and retained rollback image
+`aoc-game-web:before-monsters-20261205`. The deployed image is
+`sha256:f8ac7428102b05699e0442590c8c842dcb3c3a8ca732c231a9c7adba8f755916`.
+[Deployment evidence](../outputs/monster_presentation_20261205/README.md#live-docker-deployment)
+includes build logs, HTTP/network results and before/after service identities.
+
+## Named monster miniatures — 2026-12-05
+
+Regular Dice Expedition enemies now display nine creature identities: Cave
+Goblin, Fang Bat, Mossback Ogre, Ember Orc, Venom Wyvern, Crystal Golem,
+Ashen Minotaur, Inferno Dragon, and Obsidian Colossus. Each uses original
+procedural voxel art in combat and its portrait. Draw feedback, public logs,
+and enemy setup share the same names. Internal numbered names and archetypes
+remain intact, preserving saved decks, network events, customized profiles,
+HP, die values, rewards, encounter odds, RNG state and command outcomes.
+The boss and unknown custom enemy fallback are unchanged.
+
+`sh tools/validate.sh` passed all 22 pinned Godot checks, including the new
+monster presentation suite, and both Python packaging tests. Coverage includes
+all nine mappings, custom HP/faces, hidden bot encounters, input-event and
+snapshot immutability, save restoration and seeded continuation. A windowed
+Compatibility run on Apple M5 passed and produced 36 encounter views plus two
+setup views across 1152×720 and 1920×1080. Reviewed all four encounter contact
+sheets and both setup captures; all 38 image samples passed checks without flags.
+An initial restricted import failed to save editor settings, and a restricted
+standalone run reported a macOS certificate error; successful full-access
+reruns are recorded with those limitations in the
+[evidence packet](../outputs/monster_presentation_20261205/README.md).
+The initial implementation was local; the subsequent authorized deployment is
+recorded above. No milestone status changed.
+
 ## Expanded study: one million simulated player outcomes — 2026-12-03
 
 Completed 200,000 five-player games, 1,000,000 player outcomes and 36,391,412

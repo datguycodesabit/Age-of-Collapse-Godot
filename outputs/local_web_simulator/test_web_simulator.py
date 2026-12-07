@@ -432,6 +432,13 @@ class HTTPTests(unittest.TestCase):
         for path in ('/','/app.js','/styles.css','/api/config'):
             status,data=self.send('GET',path);self.assertEqual(status,200);self.assertTrue(data)
 
+    def test_all_served_presets_use_reduced_sword_bonuses(self):
+        for path in ('/api/balance-preset', '/api/combat-preset',
+                     '/api/rolled-combat-preset', '/api/opposed-combat-preset'):
+            status, data = self.send('GET', path)
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(data)['settings']['sword_damage_bonus'], 0, path)
+
     def test_combat_preset_runs_and_exposes_the_front_in_replay(self):
         import time
         status, data = self.send('GET', '/api/combat-preset')

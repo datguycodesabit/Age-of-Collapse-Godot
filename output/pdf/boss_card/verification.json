@@ -1,0 +1,56 @@
+{
+  "card": {
+    "pages": 1,
+    "card_mm": [
+      63,
+      88
+    ],
+    "hp": 28,
+    "hoard": 35,
+    "arrival": 12,
+    "attack_faces": [
+      5,
+      5,
+      6,
+      8,
+      11,
+      13
+    ]
+  },
+  "letter": {
+    "pages": 1,
+    "card_mm": [
+      63,
+      88
+    ],
+    "hp": 28,
+    "hoard": 35,
+    "arrival": 12,
+    "attack_faces": [
+      5,
+      5,
+      6,
+      8,
+      11,
+      13
+    ]
+  },
+  "a4": {
+    "pages": 1,
+    "card_mm": [
+      63,
+      88
+    ],
+    "hp": 28,
+    "hoard": 35,
+    "arrival": 12,
+    "attack_faces": [
+      5,
+      5,
+      6,
+      8,
+      11,
+      13
+    ]
+  }
+}

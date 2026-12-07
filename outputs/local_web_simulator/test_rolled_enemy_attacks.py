@@ -133,3 +133,26 @@ class RolledEnemyTests(unittest.TestCase):
         data['1']['Tank']['faces'] = [0, 1, 2, 3, 4]
         with self.assertRaisesRegex(ValueError,'six whole numbers'):
             self.settings(monster_profiles=data)
+
+
+class CurrentSwordBalanceTests(unittest.TestCase):
+    def test_shipped_presets_use_reduced_swords_and_keep_custom_values(self):
+        from pathlib import Path
+        from dice_rules import attack_bonuses
+        for path in (Path(__file__).parent / 'playtests').glob('*.json'):
+            if path.name.startswith('blind_'):
+                continue
+            settings = settings_from(json.loads(path.read_text())['settings'])
+            for level in (0, 1, 2, 3):
+                self.assertEqual(attack_bonuses(Player(sword=level), settings)[0], level, path.name)
+        self.assertEqual(attack_bonuses(Player(sword=3), settings_from({'sword_damage_bonus': 1}))[0], 4)
+
+    def test_opposed_sword_only_energy_reserves_change_every_same_zone_fight(self):
+        from enemy_profiles import DEFAULT_PROFILES
+        for zone in (1, 2, 3):
+            for hp, faces in DEFAULT_PROFILES[str(zone)].values():
+                old = opposed_odds(hp, 2, zone + 1, 0, faces, 0)[0]
+                low = opposed_odds(hp, 2, zone, 0, faces, 0)[0]
+                saved = opposed_odds(hp, 4, zone, 0, faces, 0)[0]
+                self.assertGreater(old - low, .05)
+                self.assertGreater(saved - low, .08)

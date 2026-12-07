@@ -1,0 +1,8 @@
+{
+  "python": "Python 3.13.12",
+  "presets": 4,
+  "simulation": "complete",
+  "sword_damage_bonus": 0,
+  "signature": "deep strict verified",
+  "runtime_source": "Installed Mac app; no new runtime download"
+}

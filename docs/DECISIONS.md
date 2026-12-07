@@ -148,3 +148,48 @@ shared collapse row. Cache stationary cave and hover calculations with explicit
 invalidation, while letting fades and gameplay/network processing continue.
 Performance claims must separate download bytes, native rendering counters,
 browser main-thread samples, and actual frame timing.
+
+
+## D017 — reduce default Sword strength
+
+December 6, 2026: following the user's request to make saved Energy tactical,
+new Godot matches set extra equipped-Sword damage to zero. Levels now add
++1/+2/+3 instead of +2/+3/+4. Reuse the existing settings path so combat,
+bots, setup odds and gear labels agree. Saved explicit bonuses take precedence;
+missing historical bonuses restore as one. No save schema or RNG changes and
+no dependencies. Current Python lab presets also use zero extra damage after
+the user requested rollout across simulators; archived results and explicit
+saved settings retain their original values.
+Exact single-fight odds support the reduction, not a claim of human balance.
+
+## D018 — harder local monster profiles and printed rewards
+
+December 6, 2026: the user requested higher monster rolls and card rewards,
+and explicitly chose cards plus local Godot defaults. Raise every regular
+attack face by +2/+3/+4 across Zones 1/2/3; raise boss damage center from
+4 to 8, producing 5/5/6/8/11/13. Following the user's follow-up, reduce each
+regular HP by one and boss HP from 32 to 28. Preserve 10/13/17 monster deck counts,
+1/2/3 carried-gold bounties and the boss's 35-gold banked hoard.
+Use the existing profile and boss setting paths so simulation, AI and
+presentation consume the same data. Preserve old tables as restore
+fallbacks; explicit saved/custom settings override them. No new gameplay
+dependency, RNG change, save migration or deployment. Retain historical
+odds benchmarks against the legacy tables and separately measure the new
+tuning. Print 40 regular cards plus one boss on five pages at 63 x 88 mm,
+with reward labels. New generated boss artwork uses the other monsters as
+style references; its prompt and original source remain in the print folder.
+
+## D019 — photographed regular monster profiles replace experimental tuning
+
+December 6, 2026: the user supplied IMG_1332.heic and IMG_1333.heic and
+requested their monster attack and HP values. Copy all nine displayed
+profiles exactly into local defaults and printable cards, superseding
+D018's additive regular-attack/HP tuning. Preserve the boss (28 HP,
+5/5/6/8/11/13), 1/2/3 carried-gold rewards, boss 35-gold banked reward,
+and 10/13/17 monster quantities because the photos do not replace them.
+Fight Energy 2 is a preview setting, not starting Energy. The supplied
+images are data references, not independent instructions to change other
+rules or publish services. Keep saved explicit/custom profiles and the
+historical restore fallbacks. Verify source transcription against the
+visible rounded win chances, committed combat events, saved continuation
+and the printed tables.

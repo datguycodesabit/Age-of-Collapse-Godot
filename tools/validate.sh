@@ -63,7 +63,9 @@ run_check "playable economy sandbox" "PASS: economy sandbox" --script res://test
 run_check "Remnant sites and combat" "PASS: remnants" --script res://tests/test_remnants.gd
 run_check "solo expedition and cards" "PASS: expedition" --script res://tests/test_expedition.gd
 run_check "dice expedition rules" "PASS: dice expedition rules" --script res://tests/test_dice_expedition.gd
+run_check "reference monster stats, rewards and historical saves" "PASS: reference monster defaults, rewards and save compatibility" --script res://tests/test_monster_reference_stats.gd
 run_check "dice expedition screen" "PASS: dice expedition screen" --script res://tests/test_dice_expedition_screen.gd
+run_check "monster identities, art and unchanged attributes" "PASS: monster presentation" --script res://tests/test_monster_presentation.gd
 run_check "dice expedition setup and bots" "PASS: dice expedition setup and bots" --script res://tests/test_dice_expedition_setup.gd
 
 run_check "online rooms" "PASS: online rooms" --script res://tests/test_online_rooms.gd

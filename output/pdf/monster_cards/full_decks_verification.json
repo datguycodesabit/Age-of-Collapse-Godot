@@ -1,0 +1,68 @@
+{
+  "letter": {
+    "pages": 5,
+    "cards": 41,
+    "cards_per_page": [
+      9,
+      9,
+      9,
+      9,
+      5
+    ],
+    "regular_monsters": 40,
+    "boss_cards": 1,
+    "zone_totals": [
+      10,
+      13,
+      17
+    ],
+    "copies_by_monster": {
+      "Cave Goblin": 4,
+      "Fang Bat": 3,
+      "Mossback Ogre": 3,
+      "Ember Orc": 5,
+      "Venom Wyvern": 4,
+      "Crystal Golem": 4,
+      "Ashen Minotaur": 6,
+      "Inferno Dragon": 6,
+      "Obsidian Colossus": 5
+    },
+    "card_mm": [
+      63,
+      88
+    ]
+  },
+  "a4": {
+    "pages": 5,
+    "cards": 41,
+    "cards_per_page": [
+      9,
+      9,
+      9,
+      9,
+      5
+    ],
+    "regular_monsters": 40,
+    "boss_cards": 1,
+    "zone_totals": [
+      10,
+      13,
+      17
+    ],
+    "copies_by_monster": {
+      "Cave Goblin": 4,
+      "Fang Bat": 3,
+      "Mossback Ogre": 3,
+      "Ember Orc": 5,
+      "Venom Wyvern": 4,
+      "Crystal Golem": 4,
+      "Ashen Minotaur": 6,
+      "Inferno Dragon": 6,
+      "Obsidian Colossus": 5
+    },
+    "card_mm": [
+      63,
+      88
+    ]
+  }
+}

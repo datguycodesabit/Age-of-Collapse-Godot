@@ -21,7 +21,7 @@
     "boots_price": 2,
     "shop_gold_prices": 1,
     "field_starter_gear": 1,
-    "sword_damage_bonus": 1,
+    "sword_damage_bonus": 0,
     "atk1": 1,
     "atk2": 2,
     "atk3": 3,

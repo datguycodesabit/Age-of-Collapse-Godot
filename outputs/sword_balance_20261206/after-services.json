@@ -1,0 +1,44 @@
+[
+  {
+    "service": "cloudflared",
+    "container": "e0a1fa840180be99716a28c5e54a216a06622e8d03c39e55558cd99d69788ca9",
+    "image": "sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6",
+    "started": "2026-12-02T18:58:07.448232583Z",
+    "state": "running",
+    "volumes": []
+  },
+  {
+    "service": "multiplayer",
+    "container": "db346eab52cda98d3f3c32c1cd11d73e0b1c5a634efb037eae2a469f3348503a",
+    "image": "sha256:6c08cfeb78400389624fb4bc28da8bc70e17efe91cebfc09c95092fee89dc119",
+    "started": "2026-12-06T22:09:46.887010042Z",
+    "state": "running",
+    "volumes": []
+  },
+  {
+    "service": "age-of-collapse",
+    "container": "bddc76e6159abe30ca644a069f93336fbafda9706620ee564329adc8cb26b91b",
+    "image": "sha256:7a7b472b2c2de49f04da9b073ba8d4335594a48f001568c23b0eaa66dca99a37",
+    "started": "2026-12-06T22:09:47.106483625Z",
+    "state": "running",
+    "volumes": [
+      "godot_ageofcollapse_studies"
+    ]
+  },
+  {
+    "service": "game-web",
+    "container": "32e247e7d9bc084fcebad8ff9a52700daaf4ba38c998bf3dc7e9ce2f7e597b12",
+    "image": "sha256:6abfe5a7317c4e9bb8a89d22264aec0b6f8b0a49e6b5cf0513bdc422a8c25aea",
+    "started": "2026-12-06T22:09:47.001091209Z",
+    "state": "running",
+    "volumes": []
+  },
+  {
+    "service": "lab-public",
+    "container": "7a925c7d82362bd5b81cca0fa7e366a843f7df23a61e0d3deb37096df58d0a2e",
+    "image": "sha256:8b9539180458985b4cf2cc04b60714adb54a9c6c9249fcc443defba284d58227",
+    "started": "2026-12-06T22:09:47.206006667Z",
+    "state": "running",
+    "volumes": []
+  }
+]

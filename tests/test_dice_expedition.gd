@@ -17,6 +17,7 @@ func _initialize() -> void:
 	_test_boss_and_scoring()
 	_test_rolled_combat()
 	_test_opposed_combat()
+	_test_sword_energy_balance()
 	_test_duels()
 	_test_fightable_boss()
 	_test_boss_angles_and_theft()
@@ -280,7 +281,7 @@ func _test_shops_and_items() -> void:
 		_act(items, {"kind": "end_turn"})
 	_check(first.energy == 6, "Canister grants one additional Energy on refill")
 
-	var equipped := Match.new(5, null, DiceExpeditionSettings.create({"rolled_enemies": 0}))
+	var equipped := Match.new(5, null, DiceExpeditionSettings.create({"rolled_enemies": 0, "sword_bonus": 1}))
 	var fighter := equipped._players[0]
 	fighter.tile = 59
 	fighter.energy = 7
@@ -346,13 +347,13 @@ func _test_boss_and_scoring() -> void:
 func _test_rolled_combat() -> void:
 	var model := Enemy.new()
 	for depth: int in range(1, 4):
-		var profile: Array = Enemy.PROFILES[depth - 1][1]
+		var profile: Array = Enemy.LEGACY_PROFILES[depth - 1][1]
 		var rates := Vector3(model.odds(profile[0], 2, 0, 0, profile[1], 0).x,
 			model.odds(profile[0], 2, depth + 1, 0, profile[1], 0).x,
 			model.odds(profile[0], 2, 0, 0, profile[1], Enemy.SHIELD_BLOCK[depth]).x)
 		var reference: Vector3 = [Vector3(0.1944, 0.5463, 0.7487), Vector3(0.1766, 0.5556, 0.7085),
 			Vector3(0.1522, 0.5556, 0.6972)][depth - 1]
-		_check(rates.distance_to(reference) < 0.001, "native odds match the Python benchmark")
+		_check(rates.distance_to(reference) < 0.001, "historical native odds match the Python benchmark")
 	var game := Match.new(29, null, DiceExpeditionSettings.create({"opposed_rolls": 0}))
 	var player := game._players[0]
 	player.tile = 15
@@ -419,7 +420,7 @@ func _test_duels() -> void:
 		and game._players[0].carried == [0, 3, 8] and game._players[1].banked == [4],
 		"duel uses rolled gear, deals at least one damage, and transfers only carried treasure")
 	var strike: Dictionary = result.events[0].exchanges[0]
-	_check(strike.left.sword == 2 and strike.left.bow == 1 and strike.left.grenade == 4
+	_check(strike.left.sword == 1 and strike.left.bow == 1 and strike.left.grenade == 4
 		and strike.left.total == strike.left.die + strike.left.sword + strike.left.bow + strike.left.grenade
 		and strike.net == strike.left.total - strike.right.total - strike.blocked,
 		"duel events account for both dice, gear and the losing Shield")
@@ -500,7 +501,8 @@ func _test_boss_front_and_healing() -> void:
 	var first := _act(game, {"kind": "attack_boss"})
 	var second := _act(game, {"kind": "attack_boss"})
 	_check(first.accepted and second.accepted and first.events[0].lost and second.events[0].lost
-		and first.events[0].health == 32 and second.events[0].health == 32,
+		and first.events[0].health == game.settings_values().boss_hp
+		and second.events[0].health == game.settings_values().boss_hp,
 		"the boss starts each challenge with full health and a defeat hands off the turn")
 	var after := game.snapshot()
 	_check(after.round == 2 and after.boss_tile == game._board.entrance(2) and after.boss_threshold == 4,
@@ -556,3 +558,45 @@ func _test_boss_angles_and_theft() -> void:
 	_check(_act(replay_game, {"kind": "attack_boss"}).accepted, "diagonal boss challenge enters the command journal")
 	var restored := Match.restore(replay_game.serialize())
 	_check(restored != null and restored.serialize() == replay_game.serialize(), "expanded boss range replays with identical state and RNG")
+
+
+func _test_sword_energy_balance() -> void:
+	var model := Enemy.new()
+	for level: int in range(1, 4):
+		var game := Match.new(29)
+		var player := game._players[0]
+		player.tile = 15
+		player.sword = level
+		game._decks[1][0] = {"kind": "Monster", "name": "Sword check", "value": 1,
+			"attack_faces": [0, 0, 0, 0, 0, 0]}
+		var result := _act(game, {"kind": "mine"})
+		var strike: Dictionary = result.events[1].exchanges[0].left
+		_check(result.accepted and strike.sword == level and strike.total == strike.die + level,
+			"default Sword adds its level to committed opposed rolls")
+		for profile: Array in Enemy.LEGACY_PROFILES[level - 1]:
+			var old := model.opposed_odds(profile[0], 2, level + 1, 0, profile[1], 0).x
+			var low := model.opposed_odds(profile[0], 2, level, 0, profile[1], 0).x
+			var saved := model.opposed_odds(profile[0], 4, level, 0, profile[1], 0).x
+			_check(old - low > 0.05 and saved - low > 0.08,
+				"Sword nerf and two saved Energy materially change each same-zone fight")
+	var striker: Array = Enemy.LEGACY_PROFILES[2][1]
+	_check(absf(model.opposed_odds(striker[0], 2, 3, 0, striker[1], 0).x - 0.7301) < 0.001,
+		"historical Zone 3 Sword-only benchmark is about 73 percent at two Energy")
+	for extra: int in [0, 1]:
+		var game := Match.new(842, null, DiceExpeditionSettings.create({
+			"sword_bonus": extra, "starter_gear_price": 0,
+		}))
+		_check(_act(game, {"kind": "buy", "item": "Sword"}).accepted, "journal equips a Sword")
+		_act(game, {"kind": "move", "tile": 12})
+		_act(game, {"kind": "mine"})
+		var restored := Match.restore(game.serialize())
+		_check(restored != null and restored.settings_values().sword_bonus == extra
+			and restored.serialize() == game.serialize(), "new and historical Sword settings replay exactly")
+		if restored != null:
+			_check(_act(restored, {"kind": "end_turn"}).events == _act(game, {"kind": "end_turn"}).events,
+				"both Sword settings continue deterministically")
+	var historical := Match.new(1, null, DiceExpeditionSettings.create({"sword_bonus": 1})).serialize()
+	historical.settings.erase("sword_bonus")
+	var restored := Match.restore(historical)
+	_check(restored != null and restored.settings_values().sword_bonus == 1,
+		"a missing historical Sword setting retains the old bonus")

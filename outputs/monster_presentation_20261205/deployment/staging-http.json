@@ -1,0 +1,23 @@
+{
+  "base": "http://127.0.0.1:8783",
+  "pack": "index.83f9f7e88d52cdf1.pck",
+  "checks": {
+    "index.83f9f7e88d52cdf1.pck": {
+      "bytes": 645260,
+      "gzip_bytes": 560539,
+      "sha256": "83f9f7e88d52cdf107f7bc66de1305cc699522d525dd3dfad86eb1e2203dcbdd"
+    },
+    "index.engine.de495cbc9eb2ae94.js": {
+      "bytes": 279815,
+      "gzip_bytes": 68471,
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    "index.engine.de495cbc9eb2ae94.wasm": {
+      "bytes": 39514754,
+      "gzip_bytes": 10054758,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    }
+  },
+  "html_revalidated": true,
+  "private_api_status": 404
+}

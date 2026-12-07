@@ -1,0 +1,18 @@
+[
+  {
+    "term": "module…endmodule",
+    "text": "module represents a design unit that implements certain behavioral characteristics and will get converted into a digital circuit during synthesis. Module outputs always correspond to their inputs."
+  },
+  {
+    "term": "always_comb",
+    "text": "always_comb is a special keyword block used to describe combinational logic—meaning circuits built out of pure logic gates (like AND, OR, multiplexers, and adders) that have no memory, no clocks, and no state."
+  },
+  {
+    "term": "unique",
+    "text": "unique is a SystemVerilog keyword guaranteeing that case choices never overlap and all possible values are handled, allowing the compiler to build faster hardware and catch bugs instantly. Basically, there is only one option that will be true in the case, so there is no need to waste memory and logic blocks on priorities. It improves the critical path."
+  },
+  {
+    "term": "case…endcase",
+    "text": "a case statement is a control flow structure that acts like a multi-way branch. It allows you to test a single variable against a list of possible values and execute a specific block of code or hardware logic depending on which match is found, like an if-else chain of blocks, but cleaner."
+  }
+]

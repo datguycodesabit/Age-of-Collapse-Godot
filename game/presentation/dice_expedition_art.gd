@@ -13,6 +13,7 @@ const MOSS := Color("7de5bd")
 const CLOTH := Color("34394b")
 const LEATHER := Color("8f593b")
 const SKIN := [Color("cb8c62"), Color("e6b289"), Color("9b5c49"), Color("c88e68"), Color("f0bf96")]
+const Monsters := preload("res://game/presentation/dice_expedition_monsters.gd")
 const TerrainArt := preload("res://game/presentation/dice_expedition_terrain.gd")
 
 static var _materials: Dictionary[Vector2i, StandardMaterial3D] = {}
@@ -91,6 +92,165 @@ static func encounter_dungeon() -> Node3D:
 
 
 static func monster(title: String) -> Node3D:
+	var identity := Monsters.identity(title)
+	if identity.x < 0:
+		return _unknown_monster(title)
+	var key := "monster/%d/%d" % [identity.x, identity.y]
+	if _model_cache.has(key):
+		return _instantiate_model(key)
+	var model := Node3D.new()
+	model.name = Monsters.NAMES[identity.x][identity.y].replace(" ", "")
+	match identity.x * 3 + identity.y:
+		0: _goblin(model)
+		1: _bat(model)
+		2: _ogre(model)
+		3: _orc(model)
+		4: _drake(model, false)
+		5: _golem(model, false)
+		6: _minotaur(model)
+		7: _drake(model, true)
+		8: _golem(model, true)
+	return _batch_model(model, key)
+
+
+# All creatures face -Z and stand at Y=0, so existing lunges and portraits work.
+static func _eyes(model: Node3D, y: float, z: float, spread: float, color: Color) -> void:
+	for side: float in [-1.0, 1.0]:
+		_box(model, Vector3(side * spread, y, z), Vector3(0.043, 0.034, 0.022), color, true)
+
+
+static func _biped(model: Node3D, hide: Color, width: float, height: float) -> void:
+	_box(model, Vector3(0, height * 0.51, 0.02), Vector3(width, height * 0.42, 0.29), hide)
+	_box(model, Vector3(0, height * 0.83, -0.025), Vector3(width * 0.72, height * 0.25, 0.28), hide.lightened(0.10))
+	for side: float in [-1.0, 1.0]:
+		_box(model, Vector3(side * width * 0.27, height * 0.16, 0.01), Vector3(width * 0.34, height * 0.32, 0.21), hide.darkened(0.18))
+		_box(model, Vector3(side * width * 0.27, 0.05, -0.055), Vector3(width * 0.40, 0.10, 0.30), hide.darkened(0.28))
+		_box(model, Vector3(side * (width * 0.5 + 0.07), height * 0.49, 0), Vector3(0.15, height * 0.40, 0.20), hide)
+	_eyes(model, height * 0.85, -0.175, width * 0.19, LAMP)
+
+
+static func _goblin(model: Node3D) -> void:
+	var hide := Color("77a762")
+	_biped(model, hide, 0.30, 0.73)
+	for side: float in [-1.0, 1.0]:
+		_box(model, Vector3(side * 0.18, 0.64, -0.01), Vector3(0.17, 0.075, 0.10), hide).rotation.z = side * 0.40
+	_box(model, Vector3(0, 0.57, -0.20), Vector3(0.075, 0.09, 0.13), hide.lightened(0.18))
+	_box(model, Vector3(0, 0.33, -0.15), Vector3(0.32, 0.07, 0.025), LEATHER)
+	_box(model, Vector3(-0.21, 0.49, 0), Vector3(0.19, 0.095, 0.25), IRON)
+	_box(model, Vector3(0.23, 0.33, -0.15), Vector3(0.045, 0.18, 0.045), WOOD)
+	_box(model, Vector3(0.23, 0.47, -0.15), Vector3(0.055, 0.19, 0.026), Color("c8d5d6"))
+	_box(model, Vector3(0.23, 0.38, -0.15), Vector3(0.13, 0.025, 0.055), BRASS)
+
+
+static func _wings(model: Node3D, y: float, skin: Color, bone: Color, span: float) -> void:
+	# Stepped membranes and swept fingers give a readable voxel wing outline.
+	for side: float in [-1.0, 1.0]:
+		for feather: int in range(4):
+			var reach := 0.23 + feather * 0.12
+			var rise := y + 0.19 - feather * 0.065
+			_box(model, Vector3(side * reach * span, rise, 0.09 + feather * 0.07),
+				Vector3(0.15 * span, 0.19 - feather * 0.03, 0.39 - feather * 0.045), skin)
+		_box(model, Vector3(side * 0.43 * span, y + 0.21, 0.03), Vector3(0.60 * span, 0.055, 0.055), bone).rotation.z = side * 0.22
+		_box(model, Vector3(side * 0.69 * span, y + 0.26, 0.025), Vector3(0.07, 0.13, 0.055), bone)
+
+
+static func _bat(model: Node3D) -> void:
+	var hide := Color("6b527f")
+	_box(model, Vector3(0, 0.38, 0.02), Vector3(0.23, 0.39, 0.23), hide)
+	_box(model, Vector3(0, 0.61, -0.04), Vector3(0.28, 0.22, 0.24), hide.lightened(0.13))
+	_wings(model, 0.42, Color("8c456c"), Color("c394a5"), 0.95)
+	for side: float in [-1.0, 1.0]:
+		_box(model, Vector3(side * 0.095, 0.79, -0.015), Vector3(0.075, 0.22, 0.09), hide).rotation.z = -side * 0.2
+		_box(model, Vector3(side * 0.07, 0.54, -0.19), Vector3(0.033, 0.13, 0.04), LAMP)
+		_box(model, Vector3(side * 0.075, 0.13, 0), Vector3(0.06, 0.20, 0.06), hide.darkened(0.22))
+		_box(model, Vector3(side * 0.075, 0.035, -0.04), Vector3(0.10, 0.07, 0.15), IRON)
+	_eyes(model, 0.64, -0.17, 0.075, EMBER)
+
+
+static func _ogre(model: Node3D) -> void:
+	var hide := Color("71865b")
+	_biped(model, hide, 0.62, 0.92)
+	_box(model, Vector3(0, 0.39, -0.08), Vector3(0.57, 0.28, 0.32), hide.lightened(0.14))
+	_box(model, Vector3(0, 0.66, -0.19), Vector3(0.28, 0.09, 0.09), hide.darkened(0.30))
+	for side: float in [-1.0, 1.0]:
+		_box(model, Vector3(side * 0.12, 0.72, -0.23), Vector3(0.06, 0.15, 0.06), LAMP).rotation.z = side * 0.22
+		_box(model, Vector3(side * 0.29, 0.70, 0.07), Vector3(0.24, 0.10, 0.26), MOSS.darkened(0.32))
+	for x: float in [-0.12, 0.08]:
+		_box(model, Vector3(x, 0.92, 0.04), Vector3(0.11, 0.09, 0.12), MOSS.darkened(0.25))
+	_box(model, Vector3(0, 0.27, -0.145), Vector3(0.59, 0.10, 0.04), LEATHER)
+
+
+static func _orc(model: Node3D) -> void:
+	_biped(model, Color("a56e50"), 0.43, 0.91)
+	_box(model, Vector3(0, 0.48, -0.15), Vector3(0.36, 0.28, 0.07), IRON)
+	_box(model, Vector3(0, 0.48, -0.194), Vector3(0.055, 0.25, 0.025), EMBER, true)
+	for side: float in [-1.0, 1.0]:
+		_box(model, Vector3(side * 0.28, 0.68, 0.015), Vector3(0.24, 0.12, 0.27), IRON)
+		_box(model, Vector3(side * 0.085, 0.71, -0.20), Vector3(0.04, 0.11, 0.05), LAMP)
+	_box(model, Vector3(0.38, 0.37, -0.17), Vector3(0.045, 0.66, 0.045), WOOD)
+	_box(model, Vector3(0.43, 0.64, -0.17), Vector3(0.23, 0.20, 0.055), IRON)
+	_box(model, Vector3(0.53, 0.64, -0.17), Vector3(0.055, 0.24, 0.07), EMBER)
+
+
+static func _drake(model: Node3D, dragon: bool) -> void:
+	var hide := Color("b14737") if dragon else Color("548579")
+	var membrane := Color("ef9855") if dragon else Color("8b58a1")
+	_box(model, Vector3(0, 0.40, 0.06), Vector3(0.32, 0.40, 0.43), hide)
+	_box(model, Vector3(0, 0.64, -0.10), Vector3(0.22, 0.33, 0.22), hide)
+	_box(model, Vector3(0, 0.79, -0.24), Vector3(0.28, 0.20, 0.28), hide.lightened(0.12))
+	_box(model, Vector3(0, 0.73, -0.39), Vector3(0.23, 0.11, 0.25), hide)
+	_box(model, Vector3(0, 0.42, -0.17), Vector3(0.20, 0.29, 0.04), membrane)
+	_wings(model, 0.48, membrane.darkened(0.15), hide.lightened(0.18), 1.0)
+	_eyes(model, 0.82, -0.39, 0.09, EMBER if dragon else MOSS)
+	for side: float in [-1.0, 1.0]:
+		_box(model, Vector3(side * 0.12, 0.94, -0.16), Vector3(0.065, 0.18, 0.065), LAMP).rotation.x = -0.4
+		_box(model, Vector3(side * 0.19, 0.15, 0.07), Vector3(0.13, 0.28, 0.17), hide)
+		for claw: int in range(3):
+			_box(model, Vector3(side * 0.19 + (claw - 1) * 0.045, 0.04, -0.06), Vector3(0.035, 0.07, 0.18), LAMP)
+		if dragon:
+			_box(model, Vector3(side * 0.22, 0.43, -0.17), Vector3(0.10, 0.21, 0.12), hide)
+	for segment: int in range(4):
+		_box(model, Vector3(0.045 * segment, 0.27 - segment * 0.035, 0.33 + segment * 0.14),
+			Vector3(0.16 - segment * 0.025, 0.13 - segment * 0.02, 0.19), hide)
+		if dragon:
+			_box(model, Vector3(0.045 * segment, 0.36 - segment * 0.035, 0.33 + segment * 0.14), Vector3(0.04, 0.10, 0.07), EMBER)
+	if not dragon:
+		_box(model, Vector3(0.15, 0.18, 0.82), Vector3(0.17, 0.16, 0.13), MOSS)
+
+
+static func _golem(model: Node3D, obsidian: bool) -> void:
+	var rock := Color("39364c") if obsidian else Color("657c92")
+	var glow := EMBER if obsidian else Color("92e7ef")
+	_biped(model, rock, 0.60 if obsidian else 0.50, 0.96)
+	for side: float in [-1.0, 1.0]:
+		_box(model, Vector3(side * 0.32, 0.69, 0.02), Vector3(0.29, 0.22, 0.35), rock.lightened(0.13))
+		_box(model, Vector3(side * 0.37, 0.28, -0.06), Vector3(0.24, 0.25, 0.28), rock.darkened(0.17))
+		for shard: int in range(2):
+			_box(model, Vector3(side * (0.24 + shard * 0.11), 0.85 + shard * 0.035, 0.06),
+				Vector3(0.09, 0.27 - shard * 0.04, 0.11), glow if not obsidian else rock).rotation.z = -side * 0.25
+	_box(model, Vector3(0, 0.52, -0.16), Vector3(0.10, 0.22, 0.04), glow, true)
+	_box(model, Vector3(0, 0.56, -0.18), Vector3(0.27, 0.05, 0.03), glow, true)
+	_eyes(model, 0.83, -0.18, 0.10, glow)
+	if obsidian:
+		_box(model, Vector3(0, 0.96, 0.015), Vector3(0.25, 0.12, 0.23), rock.lightened(0.10))
+		_box(model, Vector3(0, 0.72, -0.18), Vector3(0.16, 0.035, 0.025), glow, true)
+
+
+static func _minotaur(model: Node3D) -> void:
+	var hide := Color("78605c")
+	_biped(model, hide, 0.48, 0.94)
+	_box(model, Vector3(0, 0.77, -0.22), Vector3(0.28, 0.15, 0.23), hide.darkened(0.22))
+	_box(model, Vector3(0, 0.51, -0.15), Vector3(0.41, 0.24, 0.07), IRON)
+	_box(model, Vector3(0, 0.29, -0.15), Vector3(0.46, 0.08, 0.05), BRASS)
+	for side: float in [-1.0, 1.0]:
+		_box(model, Vector3(side * 0.25, 0.87, -0.02), Vector3(0.23, 0.09, 0.10), LAMP).rotation.z = side * 0.32
+		_box(model, Vector3(side * 0.34, 0.97, -0.02), Vector3(0.07, 0.19, 0.08), LAMP).rotation.z = -side * 0.22
+		_box(model, Vector3(side * 0.13, 0.065, -0.06), Vector3(0.19, 0.13, 0.30), IRON)
+		_box(model, Vector3(side * 0.14, 0.07, -0.215), Vector3(0.018, 0.12, 0.01), hide)
+	_box(model, Vector3(-0.32, 0.66, 0.02), Vector3(0.23, 0.14, 0.31), IRON)
+
+
+static func _unknown_monster(title: String) -> Node3D:
 	var model := Node3D.new()
 	var hide_color := Color("665c8c")
 	if "Striker" in title:

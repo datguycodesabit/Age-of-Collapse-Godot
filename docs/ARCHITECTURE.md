@@ -71,6 +71,17 @@ and tuned rules. Presentation plays accepted movement, dice and collapse
 events, then renders the authoritative snapshot. Turning animation off
 snaps to that snapshot.
 
+New local-match regular monster profiles copy the user's December 6
+setup photos exactly, as transcribed in GDD and the reference test fixture.
+The earlier additive attack/HP tuning is superseded. The boss stays at
+center 8 and 28 HP. Enemy.LEGACY_PROFILES, historical boss center 4 and
+HP 32 remain restore fallbacks before explicit saved settings merge,
+so saved journals and deck orders do not inherit new defaults.
+No save version or RNG contract changes. Print builders read the same
+PROFILES, BOUNTY and boss settings. Normal rewards are carried gold,
+while boss rewards are banked gold. The reference test also reproduces
+every visible rounded two-Energy win percentage from the photos.
+
 Opposed exchanges carry both committed rolls, the signed net damage,
 Shield absorption, and each side's remaining HP or Energy. The arena
 animates both dice simultaneously and applies only the indicated impact.
@@ -139,9 +150,18 @@ accepted events and persists preferences in a separate user config file.
 The event feed keeps public results across handoffs and clears private draws.
 The results screen uses the simulation's standings and winners.
 
+`dice_expedition_monsters.gd` maps existing numbered zone/profile names to
+nine cosmetic creature identities. Simulation cards, combat events, saved decks,
+and network payloads retain their existing names and archetypes; presentation
+converts copied events and labels only. Raw names still drive the exact configured
+attack-table lookup, including hidden bot encounters. Unknown custom names retain
+the generic model and original label. No save migration or protocol change is needed.
+
 `dice_expedition_art.gd` is the editable source for the original procedural
-meshes and materials. The view attaches site art and signs to tile roots so
-they move with collapsing tiles. Pawn, boss, and rubble visibility follows
+meshes and materials, including the nine monster miniatures. Creature instances
+share cached immutable geometry/materials and keep separate animated roots.
+The view attaches site art and signs to tile roots so they move with collapsing
+tiles. Pawn, boss, and rubble visibility follows
 match snapshots and accepted events. Tile picking uses the terrain collision
 meshes.
 

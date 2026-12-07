@@ -170,7 +170,9 @@ func _test_board_combat() -> void:
 	var before := int(game.snapshot().revision)
 	screen._view.player_pressed.emit(1)
 	check(int(game.snapshot().revision) == before + 1, "clicking a player miniature submits a duel")
-	game = DiceExpeditionMatch.new(38, null, DiceExpeditionSettings.create({"boss_arrival": 1, "boss_hp": 1}))
+	# This fixture checks click wiring, so make victory independent of balance tuning.
+	game = DiceExpeditionMatch.new(38, null, DiceExpeditionSettings.create({
+		"boss_arrival": 1, "boss_hp": 1, "boss_attack": 0}))
 	game._players[0].tile = 49
 	game._players[0].sword = 3
 	open(game)

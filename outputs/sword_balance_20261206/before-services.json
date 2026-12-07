@@ -1,0 +1,37 @@
+[
+  {
+    "service": "cloudflared",
+    "container": "e0a1fa840180be99716a28c5e54a216a06622e8d03c39e55558cd99d69788ca9",
+    "image": "sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6",
+    "started": "2026-12-02T18:58:07.448232583Z",
+    "state": "running"
+  },
+  {
+    "service": "multiplayer",
+    "container": "891ec67f748d1b131df4809d6a398501728c44cee771ce3f2badff5ea362863a",
+    "image": "sha256:7942cd1ac32af2ece52eae5b219aa9bf2cb07879b44c9d020188bc182eaf7572",
+    "started": "2026-12-03T06:25:56.524222802Z",
+    "state": "running"
+  },
+  {
+    "service": "age-of-collapse",
+    "container": "c872b33c7a94699832309ef955d4b06162ff48d6f1d8027e1c69cd201177242b",
+    "image": "sha256:9c4e528e4b9849749dc41ed64d4a5f10590fa36ac81f0d81438d125125981903",
+    "started": "2026-12-05T22:44:17.765067962Z",
+    "state": "running"
+  },
+  {
+    "service": "game-web",
+    "container": "af076b90552a009b809291e05ca5a00e9ec62e2b64a49dc90b92016f652a5016",
+    "image": "sha256:f8ac7428102b05699e0442590c8c842dcb3c3a8ca732c231a9c7adba8f755916",
+    "started": "2026-12-05T22:38:47.624993341Z",
+    "state": "running"
+  },
+  {
+    "service": "lab-public",
+    "container": "68ca759449e5d99e1556e4af02d53c28117e16773743c17985e00d4df89e1622",
+    "image": "sha256:bacbb1b8ce6e2c7010e168d73b33c9a8c134cd20809020776b963ed2befb5754",
+    "started": "2026-12-02T18:58:16.808598588Z",
+    "state": "running"
+  }
+]

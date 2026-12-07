@@ -1,0 +1,41 @@
+{
+  "mode": "stage",
+  "labs": [
+    {
+      "name": "public",
+      "base": "http://127.0.0.1:8784",
+      "presets": [
+        "balance-preset",
+        "combat-preset",
+        "rolled-combat-preset",
+        "opposed-combat-preset"
+      ],
+      "simulation": "complete"
+    },
+    {
+      "name": "private",
+      "base": "http://127.0.0.1:8785",
+      "presets": [
+        "balance-preset",
+        "combat-preset",
+        "rolled-combat-preset",
+        "opposed-combat-preset"
+      ],
+      "simulation": "complete"
+    }
+  ],
+  "games": [
+    {
+      "base": "http://127.0.0.1:8783",
+      "package": "index.0deae6afcc016744.pck",
+      "sha256": "0deae6afcc016744d84eb4a46cf42d1b51883035e1fca55ec5449b4ebf83b79a",
+      "bytes": 645308
+    },
+    {
+      "base": "http://127.0.0.1:8785/play",
+      "package": "index.0deae6afcc016744.pck",
+      "sha256": "0deae6afcc016744d84eb4a46cf42d1b51883035e1fca55ec5449b4ebf83b79a",
+      "bytes": 645308
+    }
+  ]
+}

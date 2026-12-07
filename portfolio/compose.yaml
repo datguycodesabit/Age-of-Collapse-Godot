@@ -3,5 +3,12 @@ services:
     image: nginx:alpine
     ports:
       - "127.0.0.1:8780:80"
+    restart: unless-stopped
+    networks: [default, public-edge]
     volumes:
       - ./dist:/usr/share/nginx/html:ro
+
+networks:
+  public-edge:
+    external: true
+    name: godot_ageofcollapse_public-edge

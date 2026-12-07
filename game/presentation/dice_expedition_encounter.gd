@@ -5,6 +5,7 @@ signal skip_requested
 signal sound_requested(cue: StringName)
 
 const Art := preload("res://game/presentation/dice_expedition_art.gd")
+const Monsters := preload("res://game/presentation/dice_expedition_monsters.gd")
 const Style := preload("res://game/presentation/dice_expedition_style.gd")
 const StageDie := preload("res://game/presentation/dice_expedition_stage_die.gd")
 const FighterCard := preload("res://game/presentation/dice_expedition_fighter_card.gd")
@@ -289,7 +290,10 @@ func _build_stage(parent: VBoxContainer) -> void:
 func open_fight(event: Dictionary, energy: Array[int], names: PackedStringArray,
 		active: int, result: String, energy_cap: int, automatic: bool) -> void:
 	_ensure_built()
-	_event = event.duplicate(true)
+	event = event.duplicate(true)
+	if event.kind == "combat" and not event.boss:
+		event.monster = Monsters.display_name(event.monster)
+	_event = event
 	_event["result_text"] = result
 	_energy = energy.duplicate()
 	_names = names

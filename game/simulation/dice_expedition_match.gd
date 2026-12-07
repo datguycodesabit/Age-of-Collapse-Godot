@@ -709,6 +709,10 @@ static func restore(data: Dictionary) -> DiceExpeditionMatch:
 	if not overrides is Dictionary:
 		return null
 	var saved_rules := LEGACY_TREASURE_RULES.duplicate()
+	saved_rules["sword_bonus"] = 1 # Historical fallback; explicit saved settings take precedence.
+	saved_rules["enemy_profiles"] = Enemy.LEGACY_PROFILES.duplicate(true)
+	saved_rules["boss_attack"] = 4
+	saved_rules["boss_hp"] = 32
 	saved_rules.merge(overrides, true)
 	if data.version < SAVE_VERSION:
 		saved_rules["opposed_rolls"] = 0

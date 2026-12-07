@@ -7,6 +7,7 @@ const Style := preload("res://game/presentation/dice_expedition_style.gd")
 const Rules := preload("res://game/simulation/dice_expedition_rules.gd")
 const Board := preload("res://game/simulation/dice_expedition_board.gd")
 const Enemy := preload("res://game/simulation/dice_enemy_combat.gd")
+const Monsters := preload("res://game/presentation/dice_expedition_monsters.gd")
 const Fields := DiceExpeditionSettings.FIELDS
 const SYMBOLS := [".", "M", "F", "S", "#"]
 const TILE_NAMES := ["Open", "Mine", "Farm", "Shop", "Rock"]
@@ -257,7 +258,7 @@ func _build_enemies() -> void:
 		_label(grid, heading)
 	for zone: int in range(1, 4):
 		for archetype: int in range(Enemy.ARCHETYPES.size()):
-			_label(grid, "Z%d %s" % [zone, Enemy.ARCHETYPES[archetype]])
+			_label(grid, "%s · Zone %d" % [Monsters.NAMES[zone - 1][archetype], zone])
 			var hp := SpinBox.new()
 			hp.min_value = 1
 			hp.max_value = 100

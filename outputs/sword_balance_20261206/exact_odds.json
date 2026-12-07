@@ -1,0 +1,203 @@
+{
+  "method": "Exact enumeration with tie elimination using outputs/local_web_simulator/enemy_profiles.py opposed_odds; same default profiles as native DiceEnemyCombat. Sword only, no Shield, Bow or Grenade. Energy is remaining after entry/mining cost. Single-fight probabilities, not whole-match win rates.",
+  "rows": [
+    {
+      "zone": 1,
+      "archetype": "Striker",
+      "hp": 7,
+      "faces": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        4
+      ],
+      "old_bonus": 2,
+      "new_bonus": 1,
+      "old_two_energy": 0.9963858254514674,
+      "new_by_energy": {
+        "1": 0.7623219881206751,
+        "2": 0.8922422941541299,
+        "4": 0.9909516349307523,
+        "6": 0.9993208150830348
+      }
+    },
+    {
+      "zone": 1,
+      "archetype": "Balanced",
+      "hp": 9,
+      "faces": [
+        0,
+        1,
+        1,
+        1,
+        3,
+        5
+      ],
+      "old_bonus": 2,
+      "new_bonus": 1,
+      "old_two_energy": 0.9186576753836954,
+      "new_by_energy": {
+        "1": 0.6817473509425038,
+        "2": 0.8025997133756615,
+        "4": 0.9553387546308211,
+        "6": 0.9883755151923782
+      }
+    },
+    {
+      "zone": 1,
+      "archetype": "Tank",
+      "hp": 13,
+      "faces": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        4
+      ],
+      "old_bonus": 2,
+      "new_bonus": 1,
+      "old_two_energy": 0.9948887781069329,
+      "new_by_energy": {
+        "1": 0.8075920569581785,
+        "2": 0.8909066401706953,
+        "4": 0.9917119101504227,
+        "6": 0.9994672629111743
+      }
+    },
+    {
+      "zone": 2,
+      "archetype": "Striker",
+      "hp": 8,
+      "faces": [
+        0,
+        1,
+        3,
+        3,
+        4,
+        6
+      ],
+      "old_bonus": 3,
+      "new_bonus": 2,
+      "old_two_energy": 0.9256801472094582,
+      "new_by_energy": {
+        "1": 0.7035762667655945,
+        "2": 0.8174244314432144,
+        "4": 0.9600083798868582,
+        "6": 0.9896828777673363
+      }
+    },
+    {
+      "zone": 2,
+      "archetype": "Balanced",
+      "hp": 9,
+      "faces": [
+        0,
+        0,
+        1,
+        4,
+        4,
+        6
+      ],
+      "old_bonus": 3,
+      "new_bonus": 2,
+      "old_two_energy": 0.9228256405212284,
+      "new_by_energy": {
+        "1": 0.646317322823136,
+        "2": 0.7997731197243627,
+        "4": 0.9504044708241106,
+        "6": 0.9877261633075046
+      }
+    },
+    {
+      "zone": 2,
+      "archetype": "Tank",
+      "hp": 12,
+      "faces": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        6
+      ],
+      "old_bonus": 3,
+      "new_bonus": 2,
+      "old_two_energy": 0.9211233031104379,
+      "new_by_energy": {
+        "1": 0.7640117423302861,
+        "2": 0.8290553288919398,
+        "4": 0.970928082822546,
+        "6": 0.9920437267822988
+      }
+    },
+    {
+      "zone": 3,
+      "archetype": "Striker",
+      "hp": 9,
+      "faces": [
+        0,
+        0,
+        4,
+        5,
+        5,
+        8
+      ],
+      "old_bonus": 4,
+      "new_bonus": 3,
+      "old_two_energy": 0.8542228240059767,
+      "new_by_energy": {
+        "1": 0.5948289148509502,
+        "2": 0.7299812281271443,
+        "4": 0.863039076351356,
+        "6": 0.9571833857239628
+      }
+    },
+    {
+      "zone": 3,
+      "archetype": "Balanced",
+      "hp": 10,
+      "faces": [
+        0,
+        0,
+        1,
+        5,
+        6,
+        8
+      ],
+      "old_bonus": 4,
+      "new_bonus": 3,
+      "old_two_energy": 0.8409657698456537,
+      "new_by_energy": {
+        "1": 0.5468359311869768,
+        "2": 0.6698773062899692,
+        "4": 0.8435852170933776,
+        "6": 0.9444522125608987
+      }
+    },
+    {
+      "zone": 3,
+      "archetype": "Tank",
+      "hp": 12,
+      "faces": [
+        0,
+        0,
+        0,
+        1,
+        6,
+        7
+      ],
+      "old_bonus": 4,
+      "new_bonus": 3,
+      "old_two_energy": 0.9105822126507487,
+      "new_by_energy": {
+        "1": 0.6569610603347551,
+        "2": 0.75753600361983,
+        "4": 0.9430545338556018,
+        "6": 0.985231386286399
+      }
+    }
+  ]
+}

@@ -216,7 +216,9 @@ func _test_bot_personalities() -> void:
 
 func _test_bot_combat_preferences(board: DiceExpeditionBoard, policy: DiceExpeditionBot,
 		seeds: Dictionary[String, int]) -> void:
-	var settings := DiceExpeditionSettings.create({"humans": 1})
+	# Personality comparisons need the original, favorable combat-risk fixture.
+	var settings := DiceExpeditionSettings.create({"humans": 1, "boss_attack": 4, "boss_hp": 32,
+		"enemy_profiles": DiceEnemyCombat.LEGACY_PROFILES.duplicate(true)})
 	var values := settings.values()
 	for style: String in ["Duelist", "Boss Hunter", "Prospector"]:
 		var game := DiceExpeditionMatch.new(seeds[style], board, settings)
@@ -249,6 +251,17 @@ func _test_bot_combat_preferences(board: DiceExpeditionBoard, policy: DiceExpedi
 		var action := policy.choose(game, game.snapshot(), values)
 		_check(action.kind == ("move" if style == "Boss Hunter" else "mine") and game.legal_actions(1).has(action),
 			"%s chooses whether to leave the mine and set up a boss fight" % style)
+	var hard_settings := DiceExpeditionSettings.create({"humans": 1})
+	var hard_game := DiceExpeditionMatch.new(seeds["Boss Hunter"], board, hard_settings)
+	_act(hard_game, {"kind": "end_turn"})
+	hard_game._round = 12
+	hard_game._players[1].tile = hard_game.snapshot().boss_tile
+	hard_game._players[1].energy = 10
+	hard_game._players[1].sword = 3
+	hard_game._players[1].shield = 3
+	var hard_action := policy.choose(hard_game, hard_game.snapshot(), hard_settings.values())
+	_check(hard_action.kind != "attack_boss" and hard_game.legal_actions(1).has(hard_action),
+		"Boss Hunter respects the win threshold against the harder default boss")
 
 
 func _test_study() -> void:

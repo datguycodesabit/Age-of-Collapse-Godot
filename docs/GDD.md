@@ -28,6 +28,13 @@ New matches use opposed combat with the rolled combat playtest profiles.
 Dice Expedition uses original, voxel-style 3D miniatures and modular
 dungeon masonry inspired by [Monogon Isometric Dungeon Crawler](https://maxparata.itch.io/monogon-isometricdungeon).
 Prospectors have colored coats, different headwear, and seat numbers.
+Regular monsters have nine cosmetic identities, in existing Balanced/Striker/Tank
+profile order: Zone 1 has Cave Goblin, Fang Bat, and Mossback Ogre; Zone 2 has
+Ember Orc, Venom Wyvern, and Crystal Golem; Zone 3 has Ashen Minotaur,
+Inferno Dragon, and Obsidian Colossus. Original voxel miniatures give them
+recognizable ears, fangs, tusks, wings, horns, armor, or stone plates.
+Draw feedback, combat portraits, event logs, and enemy setup use these names.
+This changes no HP, die values, rewards, encounter odds, or boss behavior.
 Ore carts, mushroom beds, trading stalls, forges, the bank chest, and lit
 gates mark sites. A mossy Surface path gives way to warm sandstone,
 blue-green slate, and violet basalt. Staggered, beveled pavers sit over
@@ -67,9 +74,42 @@ and blacksmith upgrades cost two gold up to the shop’s zone level. Shops
 spend exact value from carried cards first, then banked cards, keeping
 change on the card. The Exit banks carried gold on arrival and play continues.
 
+New Godot matches and current Python lab presets use Sword bonuses of +1/+2/+3 at levels 1/2/3 (revised
+December 6, 2026). Saved matches retain their recorded bonuses. This tuning
+reduces Sword protection in opposed rolls so reserving Energy matters more;
+human balance validation remains outstanding. Archived study settings and the sequential-combat calibration below record
+their original values.
+
+December 6, 2026: the user supplied two setup photos (IMG_1332 and
+IMG_1333) and requested their regular monster stats. These exact values
+supersede the earlier +2/+3/+4-face and one-HP-reduction experiment for
+new local Godot matches and printed cards:
+
+| Zone | Monster | HP | Attack on rolls 1 / 2 / 3 / 4 / 5 / 6 |
+| --- | --- | --- | --- |
+| 1 | Cave Goblin | 5 | 0 / 1 / 1 / 1 / 3 / 7 |
+| 1 | Fang Bat | 3 | 0 / 1 / 2 / 3 / 5 / 6 |
+| 1 | Mossback Ogre | 8 | 0 / 0 / 0 / 1 / 3 / 8 |
+| 2 | Ember Orc | 7 | 1 / 2 / 3 / 4 / 6 / 6 |
+| 2 | Venom Wyvern | 4 | 1 / 3 / 4 / 5 / 5 / 7 |
+| 2 | Crystal Golem | 9 | 0 / 0 / 0 / 4 / 6 / 8 |
+| 3 | Ashen Minotaur | 8 | 1 / 3 / 4 / 4 / 6 / 8 |
+| 3 | Inferno Dragon | 6 | 2 / 3 / 4 / 5 / 6 / 9 |
+| 3 | Obsidian Colossus | 10 | 0 / 0 / 0 / 5 / 8 / 9 |
+
+The photos do not specify boss stats, rewards or deck quantities.
+Keep the boss at 28 HP with attack values 5/5/6/8/11/13 and a 35-gold
+banked hoard. Regular victories award 1/2/3 carried gold by zone; monster
+counts stay 10/13/17. The Fight Energy 2 shown in the photos is an odds
+preview, not a change to starting Energy or mining costs.
+Saved explicit profiles and boss strength retain their values; missing
+historical settings restore the original tables, boss center 4 and HP 32.
+The Python lab and deployed services retain their previous tuning.
+Human and full-match balance validation of the reference values remains open.
+
 Monster, boss, and duel exchanges use opposed rolls. Both sides roll
 one d6 per exchange. A monster uses the combat value on its rolled face.
-Prospectors add Sword (2/3/4), Bow (1), and any armed Grenade (4 for the
+Prospectors add Sword (1/2/3), Bow (1), and any armed Grenade (4 for the
 first exchange). The higher total deals the difference to the loser.
 The combat animation highlights each die's upward face and shows its value
 before applying bonuses or converting a monster's roll to its attack value.
@@ -92,7 +132,7 @@ gold or run out of cards. The third collapse seals the entrance and kills
 players underground.
 
 Challenge the boss from its gate tile or any of the eight surrounding squares
-(including diagonals and the entrance side of the zone boundary) for 1 Energy. The boss has 32 HP, uses combat values 1/1/2/4/7/9, and starts
+(including diagonals and the entrance side of the zone boundary) for 1 Energy. The boss has 28 HP, uses local default combat values 5/5/6/8/11/13, and starts
 each fight at full health. Defeating it banks the 35-gold hoard and ends the
 match immediately. The killer qualifies for scoring alongside living
 players already on Surface. Without a boss kill, living players on Surface
