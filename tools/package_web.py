@@ -22,7 +22,7 @@ def prepare(web: Path) -> dict:
     def digest(data: bytes) -> str:
         return hashlib.sha256(data).hexdigest()[:16]
 
-    engine_files = sorted([web / 'index.js', web / 'index.wasm', *(file for file in web.glob('index.*.js') if not file.name.startswith('index.engine.'))])
+    engine_files = sorted([web / 'index.js', web / 'index.wasm', *(file for pattern in ('index.*.js', 'index.side.wasm') for file in web.glob(pattern) if not file.name.startswith('index.engine.'))])
     engine_hash = digest(b''.join(file.name.encode() + b'\0' + file.read_bytes() for file in engine_files))
     executable = f'index.engine.{engine_hash}'
     names = {
@@ -40,6 +40,7 @@ def prepare(web: Path) -> dict:
     config['fileSizes'] = {names.get(name, name): size for name, size in config['fileSizes'].items()}
     html = html[:match.start(1)] + json.dumps(config, separators=(',', ':')) + html[match.end(1):]
     html = html.replace('src="index.js"', f'src="{names["index.js"]}"')
+    html = html.replace('href="index.js"', f'href="{names["index.js"]}"')
     html = html.replace('src="index.png"', f'src="{names["index.png"]}"')
     if f'src="{names["index.js"]}"' not in html:
         raise ValueError('Missing Godot engine script reference')

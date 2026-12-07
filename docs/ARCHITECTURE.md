@@ -484,3 +484,25 @@ repeating obstruction tests or rewriting settled materials. Hover raycasts
 refresh on pointer/camera/projection/viewport changes, board snapshots, rebuild
 and input unblocking; clicks continue to cast their own immediate rays.
 Simulation and online polling remain independent of these presentation caches.
+
+
+## Web startup boundary
+
+The HTML shell owns download/graphics/menu/ready/failed presentation, a slow-start
+notice after 30 seconds without progress and an optional Retry after 120 seconds.
+It starts engine/package loads concurrently with a worker WebGL probe; older
+browsers use a released disposable canvas context. A probe timeout fails visibly
+instead of repeating potentially blocking context creation on the main thread.
+Startup is guarded against duplicate starts, and slow notices allow late success.
+The scene signals `window.aocGameReady()` only after its menu frame is rendered;
+engine start-promise completion alone does not hide the loading screen.
+Engine exits, startup rejections and canvas context loss show recovery UI.
+`window.aocStartup` exposes local phase timings for diagnosis, never match state.
+The game keeps its unused board viewport hidden and ignores input/processing
+while assembling the web menu across frames. These changes do not advance RNG,
+submit commands, or change save/network contracts.
+
+An opt-in custom Godot 4.7.2 web template and reproducible build instructions live
+in `tools/web_engine/`. Its shader waits use cooperative suspension and frame-loop
+protection. The official template remains the default unless browser acceptance
+is explicitly recorded; native validation does not certify a web template.

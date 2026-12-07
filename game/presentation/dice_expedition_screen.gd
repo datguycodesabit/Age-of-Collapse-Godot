@@ -83,6 +83,8 @@ var _local: Button
 var _front_notice: Label
 var _started := false
 var _preparing := false
+var _initializing := true
+var _web_failure_callback: RefCounted
 var _feed: Array[String] = []
 var _setup := DiceExpeditionSetup.new()
 var _policy: DiceExpeditionBot
@@ -101,13 +103,21 @@ var _confirm := Dialog.new()
 
 
 func _ready() -> void:
+	_view.hide()
+	if OS.has_feature("web"):
+		_web_failure_callback = JavaScriptBridge.create_callback(_suspend_for_web_failure)
+		JavaScriptBridge.get_interface("window").aocSuspendGame = _web_failure_callback
 	theme = Style.build()
 	_setup.theme = theme
 	_confirm.theme = theme
 	add_child(_audio)
 	_build_panel()
+	if OS.has_feature("web"):
+		await get_tree().process_frame
 	_build_encounter()
 	_build_front()
+	if OS.has_feature("web"):
+		await get_tree().process_frame
 	_build_online()
 	_view.tile_pressed.connect(_choose_tile)
 	_view.player_pressed.connect(_choose_player)
@@ -117,12 +127,19 @@ func _ready() -> void:
 	_view.card_sound.connect(_audio.play)
 	_setup.start_requested.connect(_request_new)
 	_show_front()
+	_initializing = false
 	if OS.has_feature("web"):
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		var browser := JavaScriptBridge.get_interface("window")
 		if browser.aocGameReady != null:
 			browser.aocGameReady()
+
+
+func _suspend_for_web_failure(_arguments: Array) -> void:
+	# HTML owns recovery; stop presentation/AI without changing the match.
+	RenderingServer.render_loop_enabled = false
+	get_tree().paused = true
 
 
 func _build_front() -> void:
@@ -527,7 +544,7 @@ func _sync_board_input() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _preparing:
+	if _initializing or _preparing:
 		get_viewport().set_input_as_handled()
 		return
 	var board_pointer := false
@@ -1081,6 +1098,8 @@ func _bot_turn() -> bool:
 
 
 func _process(delta: float) -> void:
+	if _initializing:
+		return
 	_poll_online(delta)
 	if _preparing or _front.visible or _playback != null or not _bot_turn() or _dialog_open():
 		return

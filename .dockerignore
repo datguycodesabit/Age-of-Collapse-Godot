@@ -20,3 +20,9 @@
 outputs/local_web_simulator/desktop/
 outputs/local_web_simulator/playtests/blind_*
 outputs/local_web_simulator/test_*.py
+
+!tools/web_engine/
+!tools/web_engine/**
+!builds/
+!builds/web-engine/
+!builds/web-engine/**

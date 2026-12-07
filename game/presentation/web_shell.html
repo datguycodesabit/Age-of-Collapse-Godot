@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="$GODOT_URL" as="script">
 <title>$GODOT_PROJECT_NAME</title>
 $GODOT_HEAD_INCLUDE
 <style>
@@ -52,48 +53,181 @@ progress:not([value]) { animation: breathe 1.5s ease-in-out infinite alternate; 
  </main>
 </div>
 <script>
-window.aocLoadingFailed = function (error) {
- const failure = document.getElementById('failure');
- document.getElementById('download').hidden = true;
- failure.textContent = 'The cave could not be loaded.\n' + (error.message || String(error));
- failure.hidden = false;
- document.getElementById('retry').hidden = false;
-};
-window.aocGameReady = function () {
+(function () {
+ 'use strict';
  const overlay = document.getElementById('loading');
- if (overlay) overlay.remove();
- document.getElementById('canvas').focus();
-};
-document.getElementById('retry').addEventListener('click', function () { window.location.reload(); });
+ const phase = document.getElementById('phase');
+ const failure = document.getElementById('failure');
+ const retry = document.getElementById('retry');
+ const progress = document.getElementById('progress');
+ const percent = document.getElementById('percent');
+ let terminal = false;
+ let ready = false;
+ let started = false;
+ let lastProgress = performance.now();
+ let lastBytes = 0;
+ let watchdog;
+ const startup = window.aocStartup = {state: 'downloading', timings: {downloading: performance.now()}};
+ function state(name, text) {
+  if (terminal || ready) return;
+  if (startup.state !== name) {
+   lastProgress = performance.now();
+   startup.timings[name] = lastProgress;
+   failure.hidden = true;
+   retry.hidden = true;
+  }
+  startup.state = name;
+  phase.textContent = text;
+ }
+ window.aocLoadingFailed = function (error) {
+  if (terminal) return;
+  terminal = true;
+  ready = false;
+  clearInterval(watchdog);
+  startup.state = 'failed';
+  const message = error && error.message ? error.message : String(error || 'Unknown startup error.');
+  startup.error = message;
+  if (!overlay.isConnected) document.body.appendChild(overlay);
+  document.getElementById('download').hidden = true;
+  let guidance = message;
+  if (/WebAssembly|CompileError|local count|wasm/i.test(message)) guidance = 'Your browser could not initialize the game. Update it or try another browser, then retry.';
+  else if (/Failed to fetch|NetworkError|Load failed/i.test(message)) guidance = 'Check your connection and retry.';
+  failure.textContent = 'The cave could not be loaded.\n' + guidance;
+  failure.hidden = false;
+  retry.hidden = false;
+  retry.focus();
+  // Keep the match intact while HTML owns recovery.
+  if (typeof window.aocSuspendGame === 'function') window.aocSuspendGame();
+ };
+ window.aocGameReady = function () {
+  if (terminal || ready) return;
+  ready = true;
+  clearInterval(watchdog);
+  startup.state = 'ready';
+  startup.timings.ready = performance.now();
+  overlay.remove();
+  document.getElementById('canvas').focus();
+ };
+ retry.addEventListener('click', function () { window.location.reload(); });
+ document.getElementById('canvas').addEventListener('webglcontextlost', function (event) {
+  event.preventDefault();
+  // Godot also installs a blocking alert for this event after startup.
+  // Our listener is registered first and supplies the accessible Retry UI.
+  event.stopImmediatePropagation();
+  window.aocLoadingFailed('The graphics connection was lost. Retry to reopen the game.');
+ });
+ window.addEventListener('unhandledrejection', function (event) {
+  if (!ready && !terminal) window.aocLoadingFailed(event.reason);
+ });
+ window.addEventListener('error', function (event) {
+  if (!ready && !terminal && event.error) window.aocLoadingFailed(event.error);
+ });
+ watchdog = setInterval(function () {
+  if (ready || terminal || document.hidden) return;
+  const elapsed = performance.now() - lastProgress;
+  if (elapsed >= 30000) {
+   failure.textContent = elapsed >= 120000
+    ? 'Startup is taking longer than expected. You can keep waiting or retry.'
+    : 'First-time graphics setup can take a while. The game is still loading…';
+   failure.hidden = false;
+   retry.hidden = elapsed < 120000;
+  }
+ }, 1000);
+ // Do not count time spent in a background tab as a stalled startup.
+ document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) lastProgress = performance.now();
+ });
+ function reportProgress(current, total) {
+  if (terminal || ready) return;
+  if (current > lastBytes) {
+   lastProgress = performance.now();
+   lastBytes = current;
+   failure.hidden = true;
+   retry.hidden = true;
+  }
+  if (current > 0 && total > 0) {
+   progress.max = total;
+   progress.value = current;
+   percent.textContent = Math.min(100, Math.floor(current / total * 100)) + '%';
+   if (current >= total) {
+    state('graphics', 'Initializing graphics…');
+    percent.textContent = '';
+    progress.removeAttribute('value');
+   }
+  }
+ }
+ function paint() {
+  return new Promise(function (resolve) {
+   requestAnimationFrame(function () { setTimeout(resolve, 0); });
+  });
+ }
+ async function checkGraphics() {
+  // The stock feature check creates a disposable main-thread WebGL context.
+  // On a cold GPU that alone can freeze the page before downloads even start.
+  if (typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined') {
+   const supported = await new Promise(function (resolve) {
+    let worker;
+    let url;
+    let timer;
+    let finished = false;
+    function finish(value) {
+     if (finished) return;
+     finished = true;
+     clearTimeout(timer);
+     if (worker) worker.terminate();
+     if (url) URL.revokeObjectURL(url);
+     resolve(value);
+    }
+    try {
+     const source = 'try { const gl = new OffscreenCanvas(1, 1).getContext("webgl2"); '
+      + 'const ok = !!gl; if (gl) { const ext = gl.getExtension("WEBGL_lose_context"); '
+      + 'if (ext) ext.loseContext(); } postMessage(ok); } catch (_) { postMessage(false); }';
+     url = URL.createObjectURL(new Blob([source], {type: 'text/javascript'}));
+     worker = new Worker(url);
+     worker.onmessage = function (event) { finish(event.data === true); };
+     worker.onerror = function () { finish(false); };
+     timer = setTimeout(function () { finish(null); }, 30000);
+    } catch (_) { finish(false); }
+   });
+   if (supported === null) throw new Error('Graphics initialization timed out. Retry, or check browser graphics acceleration.');
+   if (supported) return;
+  }
+  // Worker WebGL availability can differ from canvas WebGL. Keep old browsers
+  // playable, but release this fallback context rather than leaking GPU state.
+  await paint();
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl2');
+  if (!gl) throw new Error('WebGL 2 is unavailable. Enable graphics acceleration or use a supported browser.');
+  const extension = gl.getExtension('WEBGL_lose_context');
+  if (extension) extension.loseContext();
+ }
+ window.aocStartGame = async function (config) {
+  if (started || terminal) return;
+  started = true;
+  try {
+   if (typeof Engine === 'undefined') throw new Error('The game engine did not download. Check your connection and retry.');
+   if (!window.isSecureContext) throw new Error('Open the game over HTTPS or localhost.');
+   if (typeof fetch !== 'function' || typeof WebAssembly === 'undefined') throw new Error('This browser needs Fetch and WebAssembly support.');
+   await paint();
+   const engine = new Engine(Object.assign({}, config, {
+    onProgress: reportProgress,
+    onExit: function (code) { window.aocLoadingFailed('The game closed unexpectedly (code ' + code + '). Retry to reopen it.'); }
+   }));
+   const pack = config.mainPack || config.executable + '.pck';
+   // Start both downloads immediately; start() reuses the initialized engine.
+   await Promise.all([engine.init(config.executable), engine.preloadFile(pack, pack), checkGraphics()]);
+   state('menu', 'Preparing the cave…');
+   await paint();
+   if (!terminal) await engine.start({args: ['--main-pack', pack].concat(config.args || [])});
+   // start() can resolve before rendering; aocGameReady owns completion.
+  } catch (error) { window.aocLoadingFailed(error); }
+ };
+}());
 </script>
-<script src="$GODOT_URL" onerror="window.aocLoadingFailed('Check your connection and try again.')"></script>
+<script src="$GODOT_URL" onerror="window.aocLoadingFailed('The game engine did not download. Check your connection and retry.')"></script>
 <script>
 const GODOT_CONFIG = $GODOT_CONFIG;
-if (typeof Engine !== 'undefined') {
- const engine = new Engine(GODOT_CONFIG);
- const missing = Engine.getMissingFeatures({threads: false});
- if (missing.length) {
-  window.aocLoadingFailed('Your browser needs support for ' + missing.join(', ') + '.');
- } else {
-  engine.startGame({onProgress: function (current, total) {
-   const progress = document.getElementById('progress');
-   if (!progress) return;
-   if (current > 0 && total > 0) {
-    progress.max = total;
-    progress.value = current;
-    document.getElementById('percent').textContent = Math.floor(current / total * 100) + '%';
-    if (current >= total) {
-     document.getElementById('phase').textContent = 'Preparing the cave…';
-     document.getElementById('percent').textContent = '';
-     progress.removeAttribute('value');
-    }
-   }
-  }}).then(function () {
-   const phase = document.getElementById('phase');
-   if (phase) phase.textContent = 'Preparing the cave…';
-  }).catch(window.aocLoadingFailed);
- }
-}
+window.aocStartGame(GODOT_CONFIG);
 </script>
 </body>
 </html>

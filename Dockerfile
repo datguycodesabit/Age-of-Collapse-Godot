@@ -1,4 +1,5 @@
-FROM python:3.13-slim AS game
+ARG WEB_TEMPLATE_SOURCE=official
+FROM python:3.13-slim AS game-base
 ARG TARGETARCH
 ENV XDG_DATA_HOME=/godot-data
 WORKDIR /project
@@ -29,6 +30,29 @@ with ZipFile('/tmp/templates.zip') as package:
 Path('/tmp/editor.zip').unlink()
 Path('/tmp/templates.zip').unlink()
 PY
+# The default remains the official template until the custom candidate passes
+# browser acceptance. Select explicitly with --build-arg WEB_TEMPLATE_SOURCE=custom.
+FROM game-base AS web-template-official
+
+FROM game-base AS web-template-custom
+COPY builds/web-engine/ /tmp/aoc-web-template/
+COPY tools/web_engine/startup.patch /tmp/aoc-startup.patch
+RUN python - <<'PYVERIFY'
+import hashlib
+import json
+from pathlib import Path
+import shutil
+root = Path('/tmp/aoc-web-template')
+manifest = json.loads((root / 'manifest.json').read_text())
+assert manifest['godot'] == Path('/project/.godot-version').read_text().strip()
+assert manifest['revision'] == 'ed1daf0bf001b61586d9930840f2f1394092c079'
+assert manifest['patch_sha256'] == hashlib.sha256(Path('/tmp/aoc-startup.patch').read_bytes()).hexdigest()
+artifact = root / 'web_nothreads_release.zip'
+assert manifest['artifact_sha256'] == hashlib.sha256(artifact.read_bytes()).hexdigest()
+shutil.copyfile(artifact, '/godot-data/godot/export_templates/4.7.2.stable/web_nothreads_release.zip')
+PYVERIFY
+
+FROM web-template-${WEB_TEMPLATE_SOURCE} AS game
 COPY project.godot export_presets.cfg ./
 COPY assets/ assets/
 COPY game/ game/

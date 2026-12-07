@@ -193,3 +193,21 @@ rules or publish services. Keep saved explicit/custom profiles and the
 historical restore fallbacks. Verify source transcription against the
 visible rounded win chances, committed combat events, saved continuation
 and the printed tables.
+
+
+## D020 — first-visit browser startup and recovery
+
+Use a worker WebGL probe where available and overlap it with downloads, keeping
+an older-browser fallback. Preserve a rendered-menu readiness handshake and offer
+recovery for failed assets, engine exit, graphics loss and stalled startup.
+Avoid automatic reload loops and permit late success after a slow-start notice.
+Request `no-transform` for HTML so Cloudflare does not inject a beacon excluded
+by the existing CSP; do not weaken that policy for analytics.
+
+The user authorized custom engine work for synchronous WebGL shader stalls.
+Keep the project on 4.7.2 and isolate the patch/build recipe in tools/web_engine.
+Emscripten, SCons and Binaryen are build-only dependencies; they provide browser
+cooperative suspension absent from the official template. Validate actual browser
+compilation, engine size, first board/combat, rendering and loop responsiveness
+before promotion. Retain the official-template Docker path for rollback and
+record any rejected custom candidate instead of treating a build as acceptance.

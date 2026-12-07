@@ -80,3 +80,10 @@ run_check "online combat roll controls and queued playback" "PASS: online combat
 
 run_check "stationary rendering work and resource reuse" "PASS: render work" --script res://tests/test_render_work.gd
 python3 "$PROJECT_ROOT/tests/test_web_package.py"
+
+if command -v node >/dev/null 2>&1; then
+    node "$PROJECT_ROOT/tests/test_web_startup.cjs"
+else
+    echo "UNAVAILABLE: web startup controller tests require Node.js." >&2
+    exit 1
+fi

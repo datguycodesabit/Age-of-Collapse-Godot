@@ -23,6 +23,8 @@ func _run() -> void:
 	var screen := Scene.instantiate() as DiceExpeditionScreen
 	root.add_child(screen)
 	await process_frame
+	check(not screen._view.is_visible_in_tree(), "opening menu keeps the unused 3D viewport hidden")
+	check(screen._match == null, "opening menu does not generate a disposable match")
 	screen._open_match(DiceExpeditionMatch.new(5))
 	await process_frame
 	var view := screen._view
@@ -86,6 +88,13 @@ func _run() -> void:
 	original.show_collapse(2)
 	for row: Node3D in boundaries.get_children():
 		check(row.visible == (int(row.get_meta("row")) < 2), "boundary batches retain row collapse visibility")
+
+	var before_failure := screen._match.serialize()
+	screen._suspend_for_web_failure([])
+	check(paused and not RenderingServer.render_loop_enabled, "web failure suspends the scene and renderer for HTML recovery")
+	check(screen._match.serialize() == before_failure, "web recovery leaves match state and RNG untouched")
+	paused = false
+	RenderingServer.render_loop_enabled = true
 
 	screen.queue_free()
 	await process_frame

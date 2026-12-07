@@ -1,0 +1,214 @@
+--- a/drivers/gles3/shader_gles3.cpp
++++ b/drivers/gles3/shader_gles3.cpp
+@@ -34,6 +34,12 @@
+ 
+ #include "core/io/dir_access.h"
+ #include "core/string/string_builder.h"
++
++#ifdef AOC_ASYNC_WEBGL
++#include <emscripten/emscripten.h>
++#include <emscripten/html5.h>
++extern bool aoc_web_main_loop_registered;
++#endif
+ #include "drivers/gles3/rasterizer_util_gles3.h"
+ #include "drivers/gles3/storage/config.h"
+ 
+@@ -322,6 +328,7 @@
+ 		glShaderSource(spec.vert_id, 1, &cstr, &cstr_len);
+ 		glCompileShader(spec.vert_id);
+ 
++#ifndef AOC_ASYNC_WEBGL
+ 		glGetShaderiv(spec.vert_id, GL_COMPILE_STATUS, &status);
+ 		if (status == GL_FALSE) {
+ 			GLsizei iloglen;
+@@ -355,6 +362,7 @@
+ 
+ 			ERR_FAIL();
+ 		}
++#endif
+ 	}
+ 
+ 	//fragment stage
+@@ -370,6 +378,7 @@
+ 		glShaderSource(spec.frag_id, 1, &cstr, &cstr_len);
+ 		glCompileShader(spec.frag_id);
+ 
++#ifndef AOC_ASYNC_WEBGL
+ 		glGetShaderiv(spec.frag_id, GL_COMPILE_STATUS, &status);
+ 		if (status == GL_FALSE) {
+ 			GLsizei iloglen;
+@@ -403,6 +412,7 @@
+ 
+ 			ERR_FAIL();
+ 		}
++#endif
+ 	}
+ 
+ 	glAttachShader(spec.id, spec.frag_id);
+@@ -425,6 +435,63 @@
+ 	}
+ 
+ 	glLinkProgram(spec.id);
++
++#ifdef AOC_ASYNC_WEBGL
++	// Pause the repeating callback before a cooperative wait, including the
++	// first board/combat draw. Resume invalidates the old frame scheduler, so
++	// another frame cannot reenter this renderer while its stack is suspended.
++	{
++		bool resume_loop = aoc_web_main_loop_registered;
++		if (resume_loop) {
++			emscripten_pause_main_loop();
++		}
++		static bool parallel = emscripten_webgl_enable_extension(emscripten_webgl_get_current_context(), "KHR_parallel_shader_compile");
++		emscripten_sleep(0);
++		if (parallel) {
++			GLint complete = GL_FALSE;
++			while (complete == GL_FALSE && !emscripten_is_webgl_context_lost(emscripten_webgl_get_current_context())) {
++				glGetProgramiv(spec.id, 0x91B1 /* COMPLETION_STATUS_KHR */, &complete);
++				if (complete == GL_FALSE) {
++					emscripten_sleep(8);
++				}
++			}
++		}
++		if (resume_loop) {
++			emscripten_resume_main_loop();
++		}
++	}
++	if (emscripten_is_webgl_context_lost(emscripten_webgl_get_current_context())) {
++		// The browser already released these objects. Do not poll forever or
++		// query compile status on the lost context; the shell requests quit.
++		spec.id = 0;
++		spec.vert_id = 0;
++		spec.frag_id = 0;
++		return;
++	}
++	// Query compile status only after linking has completed. Checking each
++	// stage immediately after glCompileShader defeats parallel compilation.
++	for (int stage = 0; stage < 2; stage++) {
++		GLuint shader = stage == 0 ? spec.vert_id : spec.frag_id;
++		glGetShaderiv(shader, GL_COMPILE_STATUS, &status);
++		if (status == GL_FALSE) {
++			GLint log_length = 0;
++			glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &log_length);
++			int capacity = log_length > 0 ? log_length : 4096;
++			Vector<char> log;
++			log.resize(capacity + 1);
++			log.fill(0);
++			glGetShaderInfoLog(shader, capacity, nullptr, log.ptrw());
++			StringBuilder builder;
++			_build_variant_code(builder, p_variant, p_version, stage == 0 ? STAGE_TYPE_VERTEX : STAGE_TYPE_FRAGMENT, p_specialization);
++			_display_error_with_code(name + ": Shader compilation failed:\n" + String::utf8(log.ptr()), builder.as_string());
++			glDeleteShader(spec.vert_id);
++			glDeleteShader(spec.frag_id);
++			glDeleteProgram(spec.id);
++			spec.id = 0;
++			ERR_FAIL();
++		}
++	}
++#endif
+ 
+ 	glGetProgramiv(spec.id, GL_LINK_STATUS, &status);
+ 	if (status == GL_FALSE) {
+--- a/platform/web/detect.py
++++ b/platform/web/detect.py
+@@ -120,6 +120,10 @@
+ 
+     env.Append(LIBEMITTER=[library_emitter])
+ 
++    # Age of Collapse: preserve the native call stack while shader startup
++    # yields to the browser. The custom template remains single-threaded.
++    env.Append(CPPDEFINES=["AOC_ASYNC_WEBGL"])
++    env.Append(LINKFLAGS=["-sASYNCIFY=1", "-sASYNCIFY_STACK_SIZE=1048576"])
+     env["EXPORTED_FUNCTIONS"] = ["_main"]
+     env["EXPORTED_RUNTIME_METHODS"] = []
+ 
+@@ -323,8 +327,8 @@
+     env.Append(LINKFLAGS=["-sMODULARIZE=1", "-sEXPORT_NAME='Godot'"])
+ 
+     # Force long jump mode to 'wasm'
+-    env.Append(CCFLAGS=["-sSUPPORT_LONGJMP='wasm'"])
+-    env.Append(LINKFLAGS=["-sSUPPORT_LONGJMP='wasm'"])
++    env.Append(CCFLAGS=["-sSUPPORT_LONGJMP='emscripten'"])
++    env.Append(LINKFLAGS=["-sSUPPORT_LONGJMP='emscripten'"])
+ 
+     # Allow increasing memory buffer size during runtime. This is efficient
+     # when using WebAssembly (in comparison to asm.js) and works well for
+--- a/platform/web/web_main.cpp
++++ b/platform/web/web_main.cpp
+@@ -53,6 +53,10 @@
+ static OS_Web *os = nullptr;
+ #ifndef PROXY_TO_PTHREAD_ENABLED
+ static uint64_t target_ticks = 0;
++#endif
++
++#ifdef AOC_ASYNC_WEBGL
++bool aoc_web_main_loop_registered = false;
+ #endif
+ 
+ static bool main_started = false;
+@@ -172,10 +176,16 @@
+ 		SceneTree::get_singleton()->get_root()->emit_signal(SNAME("files_dropped"), ps);
+ 	}
+ #endif
++#ifdef AOC_ASYNC_WEBGL
++	// Complete the first draw before registering a repeating loop: Asyncify
++	// shader waits must not permit another frame to reenter the renderer.
++	main_loop_callback();
+ 	emscripten_set_main_loop(main_loop_callback, -1, false);
+-	// Immediately run the first iteration.
+-	// We are inside an animation frame, we want to immediately draw on the newly setup canvas.
++	aoc_web_main_loop_registered = true;
++#else
++	emscripten_set_main_loop(main_loop_callback, -1, false);
+ 	main_loop_callback();
++#endif
+ 
+ 	return os->get_exit_code();
+ }
+--- a/platform/web/os_web.cpp
++++ b/platform/web/os_web.cpp
+@@ -198,9 +198,11 @@
+ }
+ 
+ void OS_Web::add_frame_delay(bool p_can_draw, bool p_wake_for_events) {
+-#ifndef PROXY_TO_PTHREAD_ENABLED
++#ifdef PROXY_TO_PTHREAD_ENABLED
+ 	OS::add_frame_delay(p_can_draw, p_wake_for_events);
+ #endif
++	// On the browser main thread web_main.cpp already limits frame rate.
++	// nanosleep here becomes a busy wait and starves browser event handling.
+ }
+ 
+ void OS_Web::vibrate_handheld(int p_duration_ms, float p_amplitude) {
+--- a/platform/web/SCsub
++++ b/platform/web/SCsub
+@@ -34,6 +34,14 @@
+     env.add_source_files(web_files, "editor/*.cpp")
+ 
+ sys_env = env.Clone()
++# Keep linker names until Asyncify and its symbol map have been generated.
++sys_env["LINKFLAGS"] = [flag for flag in sys_env["LINKFLAGS"] if flag != "-s"]
++# Keep object code size-optimized, but skip Binaryen's whole-engine -Os pass
++# at link time. -O1 retains dead-code/local cleanup required by browser limits.
++# ClassDB binding/global-enum registration only records metadata before the
++# renderer exists. It cannot suspend for GPU work. Instrumenting its enormous
++# generated functions exceeds browser local-variable limits.
++sys_env.Append(LINKFLAGS=["-O1", "--emit-symbol-map", "-sASYNCIFY_REMOVE=@platform/web/aoc_asyncify_remove.txt"])
+ sys_env.AddJSLibraries([
+     "js/libs/library_godot_audio.js",
+     "js/libs/library_godot_display.js",
+@@ -102,6 +110,7 @@
+     sys_env.Append(LIBS=["idbfs.js"])
+     build = sys_env.add_program(build_targets, web_files + ["web_runtime.cpp"])
+ 
++sys_env.Depends(build[0], env.File("#platform/web/aoc_asyncify_remove.txt"))
+ sys_env.Depends(build[0], sys_env["JS_LIBS"])
+ sys_env.Depends(build[0], sys_env["JS_PRE"])
+ sys_env.Depends(build[0], sys_env["JS_POST"])
+--- /dev/null
++++ b/platform/web/aoc_asyncify_remove.txt
+@@ -0,0 +1,4 @@
++*_bind_methods*
++register_global_constants*
++Variant::_register*
++*_register_variant*
