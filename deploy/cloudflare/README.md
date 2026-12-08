@@ -2,18 +2,26 @@
 
 Live endpoints: [Dice Expedition](https://play.dalioprojects.com/) and
 [public Balance Lab](https://lab.dalioprojects.com/).
+The full lab is also publicly available at
+[privatelab.dalioprojects.com](https://privatelab.dalioprojects.com/).
 
 | Hostname | Cloudflare Tunnel service URL | Contents |
 | --- | --- | --- |
 | `play.dalioprojects.com` | `http://game-web:80` | Static Godot Web build |
 | `lab.dalioprojects.com` | `http://lab-public:8782` | Public simulator and browser downloads |
+| `privatelab.dalioprojects.com` | `http://age-of-collapse:8765` | Full lab, saved studies and advanced searches |
 
 The public lab runs a separate process inside a read-only container.
 Visitors can run simulations, edit a map, view replays, and download results.
 The server holds results in memory for five minutes. It has no access to
 the local study volume or the endpoints that create or retrieve saved
-studies. The local Balance Lab and its studies remain at
+studies. The full Balance Lab and its studies are available publicly at
+[privatelab.dalioprojects.com](https://privatelab.dalioprojects.com/) and locally at
 [localhost:8765](http://localhost:8765/).
+The full lab has no login; visitors can use its saved-study and search endpoints.
+It retains the existing `studies` volume and joins both the default and
+`public-edge` networks. `AOC_LAB_ORIGIN` permits its HTTPS hostname while retaining
+the server's Host and same-origin checks.
 
 ## Start the local origins
 
@@ -45,7 +53,7 @@ only `game-web`; this preserves the multiplayer process and existing rooms.
 ## Connect your Cloudflare account
 
 1. In Cloudflare **Networking → Tunnels**, create a remotely managed
-   tunnel. Add the two **Published application** routes shown above. Use
+   tunnel. Add the **Published application** routes shown above. Use
    the Docker service names in the table and keep the original Host
    header on the lab route.
 2. Choose Docker on the connector setup page and copy the install command.
@@ -60,7 +68,8 @@ only `game-web`; this preserves the multiplayer process and existing rooms.
    configured Docker services. The pasted command is treated as text.
 
    The connector joins the public origins’ Docker network and reads the
-   token from a mounted file. The private lab uses a separate network. Keep the token private. [Cloudflare Tunnel setup](https://developers.cloudflare.com/tunnel/get-started/)
+   token from a mounted file. The full lab also joins the tunnel network for its
+   requested public route. Keep the token private. [Cloudflare Tunnel setup](https://developers.cloudflare.com/tunnel/get-started/)
 3. Confirm the tunnel shows **Healthy**. From outside Wi-Fi, open both
    HTTPS hostnames. Verify that `/api/config` gives a 404 on the game
    and `/api/large-studies` gives a 404 on the public lab. Run a small

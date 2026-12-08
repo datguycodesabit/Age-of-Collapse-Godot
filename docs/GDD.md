@@ -104,7 +104,9 @@ counts stay 10/13/17. The Fight Energy 2 shown in the photos is an odds
 preview, not a change to starting Energy or mining costs.
 Saved explicit profiles and boss strength retain their values; missing
 historical settings restore the original tables, boss center 4 and HP 32.
-The Python lab and deployed services retain their previous tuning.
+The Python lab retains its previous tuning. On December 8, 2026, the
+multiplayer server was updated to these current Godot defaults; new online
+rooms use the photographed profiles and current boss values.
 Human and full-match balance validation of the reference values remains open.
 
 Monster, boss, and duel exchanges use opposed rolls. Both sides roll

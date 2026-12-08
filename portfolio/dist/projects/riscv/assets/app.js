@@ -27,20 +27,68 @@ function highlight(text) {
   return result + escapeHtml(text.slice(cursor));
 }
 
-function renderFiles() {
-  get('file-sequence').innerHTML = orderedFiles.map(file => {
-    const lines = file.code.replace(/\n$/, '').split('\n');
-    const noteLines = new Set(file.notes.map(note => note.line));
-    const id = fileIds.get(file.path);
-    return `<article class="source-file" id="${id}" data-file="${escapeHtml(file.path)}" aria-labelledby="${id}-heading">
-      <header class="file-heading"><div><h3 id="${id}-heading">${escapeHtml(file.path.split('/').pop())}</h3><p class="file-path">${escapeHtml(file.path)}</p></div><span class="muted">${lines.length} lines</span></header>
-      <div class="source-scroll" tabindex="0" aria-label="${escapeHtml(file.path)} source code"><pre>${lines.map((line, index) => {
-        const n = index + 1;
-        return `<span class="code-line ${noteLines.has(n) ? 'has-note' : ''}" data-line="${n}" id="${id}-L${n}"><button type="button" class="line-number" aria-label="${escapeHtml(file.path)}, line ${n}${noteLines.has(n) ? ', with note' : ''}">${n}</button><span class="line-code">${highlight(line) || ' '}</span></span>`;
-      }).join('')}</pre></div>
-    </article>`;
-  }).join('');
-  get('file-total').textContent = `${files.size} source files`;
+let activePath;
+const readerScroll = get('reader-scroll');
+const groups = [
+  {title: 'CPU', description: 'Instructions, registers & execution', match: p => p.startsWith('rtl/cpu/')},
+  {title: 'Memory', description: 'Boot, storage & DDR3 interfaces', match: p => p.startsWith('rtl/memory/')},
+  {title: 'System fabric', description: 'Routing, arbitration & memory-mapped I/O', match: p => /^rtl\/(fabric|mmio|fifo|common)\//.test(p)},
+  {title: 'Graphics', description: 'Geometry, rasterization & depth', match: p => p.startsWith('rtl/gpu/')},
+  {title: 'Video output', description: 'Scanout, timing & display encoding', match: p => p.startsWith('rtl/video/') || /^rtl\/(scanout|scanout_fifo|video_timing|viewport)\.sv$/.test(p)},
+  {title: 'Floating point', description: 'FP16 arithmetic & accelerator control', match: p => p.startsWith('rtl/fp16/')},
+  {title: 'FPGA integration', description: 'Top-level modules, clocks & probes', match: p => p.startsWith('fpga/')},
+  {title: 'Software', description: 'Runtime, drivers & demonstration programs', match: p => p.startsWith('software/')},
+  {title: 'Testbenches', description: 'Simulation & verification source', match: p => p.startsWith('tb/')},
+  {title: 'Project files', description: 'Supporting source & documentation', match: () => true}
+];
+let architectureExplorer;
+function renderArchitecture() {
+  architectureExplorer = window.createArchitectureExplorer({groups, orderedFiles});
+  get('file-total').textContent = `${files.size} files`;
+}
+function resetNotes() {
+  window.getSelection()?.removeAllRanges();
+  get('selection-notes').classList.remove('is-open');
+  document.querySelectorAll('.code-line.is-selected').forEach(row => row.classList.remove('is-selected'));
+  activeSelection = undefined;
+  get('note-location').textContent = '';
+  get('notes-list').innerHTML = '<p class="empty-notes">Select a line of code to read its note.</p>';
+  get('copy-link').hidden = true;
+  get('action-status').textContent = '';
+}
+function openFile(path, updateLink = true) {
+  const file = files.get(path);
+  if (!file) return;
+  resetNotes();
+  architectureExplorer?.selectFile(path, updateLink || new URLSearchParams(location.hash.slice(1)).has('file'));
+  activePath = path;
+  const lines = file.code.replace(/\n$/, '').split('\n');
+  const noteLines = new Set(file.notes.map(note => note.line));
+  const id = fileIds.get(path);
+  get('file-sequence').innerHTML = `<article class="source-file" id="${id}" data-file="${escapeHtml(path)}" aria-labelledby="${id}-heading">
+    <header class="file-heading"><div><h3 id="${id}-heading">${escapeHtml(path.split('/').pop())}</h3><p class="file-path">${escapeHtml(path)}</p></div><span class="muted">${lines.length} lines</span></header>
+    <div class="source-scroll" tabindex="0" aria-label="${escapeHtml(path)} source code"><pre>${lines.map((line, index) => {
+      const n = index + 1;
+      return `<span class="code-line ${noteLines.has(n) ? 'has-note' : ''}" data-line="${n}" id="${id}-L${n}"><button type="button" class="line-number" aria-label="${escapeHtml(path)}, line ${n}${noteLines.has(n) ? ', with note' : ''}">${n}</button><span class="line-code">${highlight(line) || ' '}</span></span>`;
+    }).join('')}</pre></div>
+  </article>`;
+  const index = orderedFiles.indexOf(file);
+  get('previous-file').disabled = index === 0;
+  get('next-file').disabled = index === orderedFiles.length - 1;
+  readerScroll.scrollTop = 0;
+  readerScroll.scrollLeft = 0;
+  get('reader-status').textContent = path;
+  if (updateLink) history.replaceState(null, '', `#${new URLSearchParams({file:path})}`);
+}
+get('architecture-map').addEventListener('click', event => {
+  const button = event.target.closest('[data-open-file]');
+  if (button) openFile(button.dataset.openFile);
+});
+for (const [id, delta] of [['previous-file', -1], ['next-file', 1]]) {
+  get(id).addEventListener('click', () => {
+    const index = orderedFiles.findIndex(file => file.path === activePath);
+    if (orderedFiles[index + delta]) openFile(orderedFiles[index + delta].path);
+  });
 }
 
 function showNotes(path, start, end = start, updateLink = true) {
@@ -108,14 +156,8 @@ get('file-sequence').addEventListener('click', event => {
   if (row) showNotes(row.closest('.source-file').dataset.file, Number(row.dataset.line));
 });
 get('close-notes').addEventListener('click', () => {
-  window.getSelection()?.removeAllRanges();
-  get('selection-notes').classList.remove('is-open');
-  document.querySelectorAll('.code-line.is-selected').forEach(row => row.classList.remove('is-selected'));
-  activeSelection = undefined;
-  get('note-location').textContent = '';
-  get('notes-list').innerHTML = '<p class="empty-notes">Select a line of code to read its note.</p>';
-  get('copy-link').hidden = true;
-  history.replaceState(null, '', location.pathname + location.search);
+  resetNotes();
+  if (activePath) history.replaceState(null, '', `#${new URLSearchParams({file:activePath})}`);
 });
 get('copy-link').addEventListener('click', async () => {
   try {
@@ -128,19 +170,21 @@ get('copy-link').addEventListener('click', async () => {
 function readLocation() {
   const params = new URLSearchParams(location.hash.slice(1));
   const path = params.get('file');
-  if (!files.has(path)) return;
-  const line = Number(params.get('line')) || 1;
-  showNotes(path, line, Number(params.get('end')) || line, false);
-  get(`${fileIds.get(path)}-L${line}`)?.scrollIntoView({block: 'center'});
+  if (!files.has(path)) {
+    if (!activePath) openFile('fpga/integrated_synthesis_top.sv', false);
+    return;
+  }
+  openFile(path, false);
+  if (!params.has('line')) return;
+  const line = Number(params.get('line'));
+  const end = params.has('end') ? Number(params.get('end')) : line;
+  showNotes(path, line, end, false);
+  const row = get(`${fileIds.get(path)}-L${line}`);
+  if (row && activeSelection) {
+    readerScroll.scrollTop = row.getBoundingClientRect().top - readerScroll.getBoundingClientRect().top + readerScroll.scrollTop - readerScroll.clientHeight / 2;
+    get('source-reader').scrollIntoView({block: 'start'});
+  }
 }
-renderFiles();
+renderArchitecture();
 readLocation();
 window.addEventListener('hashchange', readLocation);
-fetch('assets/definitions.json').then(response => {
-  if (!response.ok) throw new Error('Definitions unavailable');
-  return response.json();
-}).then(definitions => {
-  get('definitions-list').innerHTML = definitions.map(item => `<div class="definition"><h3>${escapeHtml(item.term)}</h3><p>${escapeHtml(item.text)}</p></div>`).join('');
-}).catch(() => {
-  get('definitions-list').innerHTML = '<p class="empty-notes">Definitions could not be loaded. Reload to try again.</p>';
-});

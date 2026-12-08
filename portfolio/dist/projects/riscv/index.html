@@ -6,12 +6,14 @@
   <meta name="description" content="Explore the source code and Carmelo D’Alio’s notes for RISC-V32I Computer.">
   <title>RISC-V32I Computer — Carmelo D’Alio</title>
   <link rel="stylesheet" href="assets/style.css?v=2">
-  <link rel="stylesheet" href="../../assets/home.css?v=1ceef600c9">
+  <link rel="stylesheet" href="../../assets/home.css?v=f64a51edac">
+  <link rel="stylesheet" href="assets/explorer.css?v=6">
   <script defer src="assets/data.js"></script>
-  <script defer src="assets/app.js?v=2"></script>
+  <script defer src="assets/architecture.js?v=6"></script>
+  <script defer src="assets/app.js?v=6"></script>
 </head>
 <body>
-  <a class="skip-link" href="#explorer">Skip to code</a>
+  <a class="skip-link" href="#explorer">Skip to architecture</a>
   <div class="portfolio code-portfolio">
     <header class="sidebar">
       <a class="wordmark" href="../../" aria-label="Carmelo D’Alio home">Carmelo D’Alio</a>
@@ -23,9 +25,9 @@
         <a href="../../info/">Info</a>
       </nav>
       <nav class="project-index" aria-label="Project index">
-        <details open><summary>hardware</summary><a aria-current="page" class="current" href="../../projects/riscv/">RISC-V32I Computer</a></details>
-        <details><summary>games</summary><a href="../../projects/age-of-collapse/">Age of Collapse</a></details>
-        <details><summary>research</summary><a href="../../projects/discovery-day/">Discovery Day</a></details>
+        <details open><summary>index: hardware</summary><a aria-current="page" class="current" href="../../projects/riscv/">RISC-V32I Computer</a></details>
+        <details><summary>index: games</summary><a href="../../projects/age-of-collapse/">Age of Collapse</a></details>
+        <details><summary>index: research</summary><a href="../../projects/discovery-day/">Discovery Day</a><a href="../../projects/cemetery-reindexing/">Cemetery Reindexing</a></details>
       </nav>
       <p class="sidebar-copyright">© Carmelo D’Alio<br>All rights reserved</p>
     </header>
@@ -33,13 +35,18 @@
     <section class="project-heading" aria-labelledby="project-title">
       <a class="back-link" href="../../#projects">Projects / RISC-V</a>
       <h1 id="project-title">RISC-V32I<br>Computer</h1>
-      <div class="project-meta"><span class="project-category"><span>system design / systemverilog</span><span class="project-status">completed</span></span><span>Code & notes</span><a href="https://github.com/datguycodesabit/RISCV-Computer">Repository <span class="muted">(private)</span></a></div>
+      <div class="project-meta"><span class="project-category"><span>system design / systemverilog</span></span><span>Architecture & source</span><a href="https://github.com/datguycodesabit/RISCV-Computer">Repository <span class="muted">(private)</span></a></div>
     </section>
     <figure class="reference-photo"><img class="project-image" src="../../assets/images/riscv-prototype.jpg" alt="Macro photograph of a green circuit board with metallic components — illustrative reference photo" width="1800" height="1200" fetchpriority="high" decoding="async"><figcaption class="photo-credit">Reference photo by <a href="https://unsplash.com/photos/green-and-black-circuit-board-nePxBIvqUlU">Harrison Broadbent / Unsplash</a></figcaption></figure>
     <section id="explorer" class="explorer-section" aria-labelledby="explorer-heading" tabindex="-1">
-      <div class="section-heading"><h2 id="explorer-heading">Code & notes</h2><span id="file-total" class="muted"></span></div>
-      <p class="reading-hint">Click a line or highlight code to see my notes.</p>
-      <div class="reading-layout">
+      <div class="section-heading"><h2 id="explorer-heading">Explore the system</h2><span id="file-total" class="muted"></span></div>
+      <p class="reading-hint">Start with the computer, follow a subsystem branch, then choose a file. Its code and notes appear in the reader below.</p>
+      <div id="architecture-map" class="architecture-map"></div>
+      <section id="source-reader" class="source-reader" aria-labelledby="source-heading">
+        <header class="source-toolbar"><h2 id="source-heading">Source & notes</h2><div><button id="previous-file" type="button">Previous file</button><button id="next-file" type="button">Next file</button></div></header>
+        <p class="reader-instruction">Click a line number or select code to read the notes.</p>
+        <p id="reader-status" class="reader-status" role="status" aria-live="polite"></p>
+        <div id="reader-scroll" class="reader-scroll" tabindex="0" role="region" aria-label="Scrollable source file"><div class="reading-layout">
         <div id="file-sequence"></div>
         <aside id="selection-notes" class="selection-notes" aria-labelledby="notes-heading">
           <div class="notes-header"><h3 id="notes-heading">My notes</h3><button id="close-notes" type="button" aria-label="Close note">Close</button></div>
@@ -48,9 +55,10 @@
           <button id="copy-link" type="button" hidden>Copy link</button>
           <p id="action-status" role="status"></p>
         </aside>
-      </div>
+        </div>
+        </div>
+      </section>
     </section>
-    <section class="definitions" aria-labelledby="definitions-heading"><div class="section-heading"><h2 id="definitions-heading">Definitions</h2><span class="muted">From my notes</span></div><div id="definitions-list"></div></section>
   </main>
   </div>
   <noscript><p class="noscript">Enable JavaScript to browse the code and notes.</p></noscript>

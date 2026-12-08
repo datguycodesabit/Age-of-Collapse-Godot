@@ -4,8 +4,11 @@ services:
     build:
       context: .
       target: lab
+    environment:
+      AOC_LAB_ORIGIN: https://privatelab.dalioprojects.com
     ports:
       - "127.0.0.1:8765:8765"
+    networks: [default, public-edge]
     volumes:
       - studies:/data/studies
 

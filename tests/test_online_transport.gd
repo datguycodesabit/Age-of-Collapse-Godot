@@ -72,6 +72,18 @@ func match_run(count: int) -> void:
 	states[0] = await receive(clients[0])
 	var settings: Dictionary = states[0].settings
 	require(int(settings.sword_bonus) == 0, "new online rooms use reduced Sword bonuses")
+	var defaults := DiceExpeditionSettings.create()
+	for zone: int in range(1, 4):
+		for profile: int in range(3):
+			var expected := defaults.monster_profile(zone, profile)
+			var actual: Array = settings.enemy_profiles[zone - 1][profile]
+			require(int(actual[0]) == expected[0], "online default monster HP matches current rules")
+			for face: int in range(6):
+				require(int(actual[1][face]) == expected[1][face],
+					"online default monster attacks match current rules")
+	require(int(settings.boss_hp) == defaults.value("boss_hp")
+		and int(settings.boss_attack) == defaults.value("boss_attack"),
+		"online default boss matches current rules")
 	settings.seats = count
 	settings.humans = count
 	settings.boss_arrival = 0

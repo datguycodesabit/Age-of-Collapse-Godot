@@ -1,3 +1,35 @@
+## Multiplayer defaults deployed — 2026-12-08
+
+Rebuilt and replaced only the multiplayer server at the user's request.
+New online rooms now use all nine photographed monster HP/attack profiles,
+boss HP 28 and attack center 8, and the current reduced Sword bonuses.
+The public game, both labs and tunnel retained their container IDs.
+Restarting the server ended its prior in-memory rooms.
+
+Added public-transport assertions for every default monster HP and attack
+and the boss defaults. Isolated candidate and public WSS checks both passed
+complete two-player and five-player matches, seat resume and atomic rejection.
+`sh tools/validate.sh` passed fully. No gameplay implementation changed.
+The older game embedded in the full lab was not rebuilt by this server update.
+Image identities, rollback and logs: [server update](../outputs/server_update_20261208/README.md).
+
+## Full Balance Lab published — 2026-12-08
+
+At the user's request, published https://privatelab.dalioprojects.com/ through
+the existing Age of Collapse Cloudflare tunnel to `http://age-of-collapse:8765`.
+Cloudflare confirmed the route and automatic CNAME creation. Compose now sets
+the full lab's allowed HTTPS origin and joins it to `public-edge` while retaining
+its default network and existing `godot_ageofcollapse_studies` volume.
+Recreated only `private-lab-1` using its existing image; game, multiplayer,
+public lab and tunnel services were not recreated.
+
+The HTTPS dashboard loaded and completed its initial 100-game, five-player
+simulation, displayed results and enabled player CSV export. An internal
+same-origin `/api/config` request using the new hostname returned HTTP 200.
+The full lab has no login and its saved-study/search features are public.
+This supersedes earlier descriptions of the full lab as network-isolated.
+No gameplay code or numerical rules changed.
+
 ## Startup fixes deployed publicly — 2026-12-07
 
 Following the user's deployment instruction, replaced only `game-web` with the
