@@ -206,8 +206,28 @@ by the existing CSP; do not weaken that policy for analytics.
 
 The user authorized custom engine work for synchronous WebGL shader stalls.
 Keep the project on 4.7.2 and isolate the patch/build recipe in tools/web_engine.
-Emscripten, SCons and Binaryen are build-only dependencies; they provide browser
-cooperative suspension absent from the official template. Validate actual browser
+Emscripten, SCons and Binaryen are build-only dependencies. Use native JSPI
+promise integration for shader waits, with one awaited tick per frame and a
+feature-selected official-engine fallback. Whole-engine Asyncify instrumentation
+was rejected after compiler-limit and startup-overhead checks. Validate actual browser
 compilation, engine size, first board/combat, rendering and loop responsiveness
 before promotion. Retain the official-template Docker path for rollback and
 record any rejected custom candidate instead of treating a build as acceptance.
+
+
+D020 follow-up, December 7: cover first local start and first online join, not
+only the menu. Stage presentation construction across frames and hold incoming
+socket processing until the board is complete. Keep authoritative state and
+native synchronous entry unchanged. Queue all custom-engine browser scene
+callbacks, rather than mixing immediate/deferred input across JSPI waits; the
+mixed approach can invert press/release ordering. Honor the engine's existing
+registration yield points and retain a matching, non-distributed symbol map for
+profiling. Native tests cannot certify the custom WASM or a different GPU driver.
+
+
+D020 deployment, December 7: following explicit user authorization, promote the
+tested image to public `game-web` and set its Compose build argument to `custom`.
+Keep the standalone official-template default and retain a runnable rollback
+image. Replace only the web service so the unchanged multiplayer process retains
+its in-memory rooms. Verify real public browser startup, fallback and WebSocket
+connectivity; record remaining device coverage without claiming a universal fix.

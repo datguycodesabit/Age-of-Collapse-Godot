@@ -83,6 +83,7 @@ var _local: Button
 var _front_notice: Label
 var _started := false
 var _preparing := false
+var _building_match := false
 var _initializing := true
 var _web_failure_callback: RefCounted
 var _feed: Array[String] = []
@@ -539,7 +540,7 @@ func _dialog_open() -> bool:
 
 
 func _sync_board_input() -> void:
-	_view.set_gameplay_blocked(_online_action_pending or _dialog_open() or _encounter.visible or _playback != null)
+	_view.set_gameplay_blocked(_building_match or _online_action_pending or _dialog_open() or _encounter.visible or _playback != null)
 	_equipment.set_input_blocked(_online_action_pending or _dialog_open() or _encounter.visible or _playback != null or _teleport_target >= 0)
 
 
@@ -651,6 +652,8 @@ func _prepare_match(action: Callable) -> void:
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 	action.call()
+	if _building_match:
+		return # The staged web builder owns completion and input release.
 	_preparing = false
 	if _front_notice.text == "Preparing the cave…":
 		_front_notice.hide()
@@ -683,9 +686,54 @@ func _open_match(next_match: DiceExpeditionMatch, show_board: bool = true) -> vo
 	_turn_events.clear()
 	_feed.clear()
 	_log.clear()
+	if OS.has_feature("web"):
+		_begin_web_match(layout, show_board)
+		return
 	_view.rebuild(layout, _settings.seats, _settings.get("player_names", []))
 	if not _match is OnlineMatch:
 		_setup.populate(_match)
+	_finish_open_match(show_board)
+
+
+func _begin_web_match(layout: Dictionary, show_board: bool) -> void:
+	_building_match = true
+	_preparing = true
+	_show_front()
+	_front_notice.text = "Preparing the cave…"
+	_front_notice.show()
+	_status.text = _front_notice.text
+	_build_web_match.call_deferred(layout, show_board)
+
+
+func _build_web_match(layout: Dictionary, show_board: bool) -> void:
+	var browser: JavaScriptObject
+	if OS.has_feature("web"):
+		browser = JavaScriptBridge.get_interface("window")
+		if browser.aocMatchPreparing != null:
+			browser.aocMatchPreparing()
+	await get_tree().process_frame
+	_view.rebuild(layout, _settings.seats, _settings.get("player_names", []))
+	if browser != null and browser.aocMatchStage != null:
+		browser.aocMatchStage("board")
+	await get_tree().process_frame
+	if not _match is OnlineMatch:
+		_setup.populate(_match)
+	if browser != null and browser.aocMatchStage != null:
+		browser.aocMatchStage("setup")
+	await get_tree().process_frame
+	_finish_open_match(show_board)
+	await get_tree().process_frame
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+	_building_match = false
+	_preparing = false
+	_front_notice.hide()
+	_sync_board_input()
+	if browser != null and browser.aocMatchReady != null:
+		browser.aocMatchReady()
+
+
+func _finish_open_match(show_board: bool) -> void:
 	_refresh()
 	_view.call_deferred("focus_opening", _state.players[0].tile)
 	if show_board and not _state.complete:
@@ -1098,7 +1146,7 @@ func _bot_turn() -> bool:
 
 
 func _process(delta: float) -> void:
-	if _initializing:
+	if _initializing or _building_match:
 		return
 	_poll_online(delta)
 	if _preparing or _front.visible or _playback != null or not _bot_turn() or _dialog_open():
@@ -1580,7 +1628,7 @@ func _poll_online(delta: float) -> void:
 	if _online_heartbeat > 20.0:
 		_online_heartbeat = 0.0
 		_online_send({"kind": "ping"})
-	while _online_socket.get_available_packet_count() > 0:
+	while _online_socket.get_available_packet_count() > 0 and not _building_match:
 		var data: Variant = JSON.parse_string(_online_socket.get_packet().get_string_from_utf8())
 		if not data is Dictionary:
 			continue

@@ -94,3 +94,21 @@ compressed/identity HTTP checks, normal-profile repeat-load caching, three-size
 visual comparison, local Balance Lab asset compatibility and complete staged
 two-/five-player matches. Results and limits are recorded in STATUS; this does
 not mark a gameplay milestone complete or deploy the web image publicly.
+
+
+## First-visit startup reliability — implemented and deployed publicly
+
+Loader recovery, staged first local start/load and first online entry, rendered
+match readiness, an opt-in JSPI template and isolated browser join checks are
+implemented. Chrome fresh-profile 4× CPU entry checks passed the one-second task
+budget; native validation and two-/five-player transport checks passed. Firefox
+menu/first-board, absent-extension and compatibility-path results are recorded
+in STATUS and outputs/startup_checkpoint_20261207/resumed.
+
+The user authorized public deployment on December 7. Compose `game-web` selects
+the tested custom template; standalone Docker builds retain the official default.
+Deployment evidence and rollback are in outputs/startup_checkpoint_20261207/deployment.
+The actual Wait dialog and affected physical devices have not been reproduced;
+Safari and Windows/Linux browser checks remain open. The official fallback still
+contains synchronous work above the custom task target. These checks do not mark
+a gameplay milestone complete or constitute a public deployment.

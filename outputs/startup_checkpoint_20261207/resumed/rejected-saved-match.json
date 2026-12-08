@@ -1,0 +1,831 @@
+[
+  {
+    "index": 0,
+    "visit": "cold",
+    "cpuRate": 4,
+    "url": "http://127.0.0.1:8803/",
+    "ready": true,
+    "menuMs": 4184.4000000059605,
+    "elapsedMs": 4369,
+    "startup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 18.900000005960464,
+        "graphics": 286.40000000596046,
+        "menu": 312.80000001192093,
+        "ready": 4184.4000000059605
+      },
+      "engine": "jspi"
+    },
+    "trace": {
+      "tasks": [
+        {
+          "start": 316.5,
+          "duration": 113
+        },
+        {
+          "start": 657.9000000059605,
+          "duration": 143
+        },
+        {
+          "start": 1017.1000000238419,
+          "duration": 80
+        },
+        {
+          "start": 1398.9000000059605,
+          "duration": 398
+        },
+        {
+          "start": 1826,
+          "duration": 116
+        },
+        {
+          "start": 2213.300000011921,
+          "duration": 1080
+        }
+      ],
+      "gaps": [
+        {
+          "start": 1368.7000000178814,
+          "duration": 446.7999999821186
+        },
+        {
+          "start": 2180.5,
+          "duration": 1126.300000011921
+        }
+      ],
+      "phases": [
+        {
+          "time": 18.400000005960464,
+          "text": "Loading the cave…"
+        },
+        {
+          "time": 286.40000000596046,
+          "text": "Initializing graphics…"
+        },
+        {
+          "time": 313.30000001192093,
+          "text": "Preparing the cave…"
+        },
+        {
+          "time": 4184.4000000059605,
+          "text": "ready"
+        }
+      ]
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:8803/index.boot.fdee58e380590831.png",
+        "start": 10.900000005960464,
+        "end": 13,
+        "transfer": 900,
+        "encoded": 600
+      },
+      {
+        "name": "http://127.0.0.1:8803/index.engine.fe9377109f59565b.js",
+        "start": 19.700000017881393,
+        "end": 26.600000023841858,
+        "transfer": 107254,
+        "encoded": 106954
+      },
+      {
+        "name": "http://127.0.0.1:8803/index.engine.fe9377109f59565b.wasm",
+        "start": 51.10000002384186,
+        "end": 235.60000002384186,
+        "transfer": 10290147,
+        "encoded": 10289847
+      },
+      {
+        "name": "http://127.0.0.1:8803/index.381e698ed9890b6d.pck",
+        "start": 51.30000001192093,
+        "end": 60.30000001192093,
+        "transfer": 561794,
+        "encoded": 561494
+      },
+      {
+        "name": "http://127.0.0.1:8803/index.icon.png",
+        "start": 67.60000002384186,
+        "end": 69.10000002384186,
+        "transfer": 6000,
+        "encoded": 5700
+      }
+    ],
+    "now": 4205.700000017881,
+    "consoleErrors": [],
+    "exceptions": [],
+    "failedRequests": []
+  },
+  {
+    "index": 0,
+    "visit": "warm",
+    "cpuRate": 4,
+    "url": "http://127.0.0.1:8803/",
+    "ready": true,
+    "menuMs": 3240.9000000059605,
+    "elapsedMs": 3460,
+    "startup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 36.400000005960464,
+        "graphics": 192.19999998807907,
+        "menu": 316.7999999821186,
+        "ready": 3240.9000000059605
+      },
+      "engine": "jspi"
+    },
+    "trace": {
+      "tasks": [
+        {
+          "start": 184.7999999821186,
+          "duration": 67
+        },
+        {
+          "start": 323.90000000596046,
+          "duration": 110
+        },
+        {
+          "start": 661.6999999880791,
+          "duration": 141
+        },
+        {
+          "start": 1020.5,
+          "duration": 70
+        },
+        {
+          "start": 1369.5,
+          "duration": 342
+        },
+        {
+          "start": 1743.9000000059605,
+          "duration": 117
+        },
+        {
+          "start": 2116.5,
+          "duration": 1061
+        }
+      ],
+      "gaps": [
+        {
+          "start": 1339.0999999940395,
+          "duration": 392.80000001192093
+        },
+        {
+          "start": 2087.0999999940395,
+          "duration": 1102.5999999940395
+        }
+      ],
+      "phases": [
+        {
+          "time": 36.29999998211861,
+          "text": "Loading the cave…"
+        },
+        {
+          "time": 250.40000000596046,
+          "text": "Initializing graphics…"
+        },
+        {
+          "time": 316.90000000596046,
+          "text": "Preparing the cave…"
+        },
+        {
+          "time": 3241.4000000059605,
+          "text": "ready"
+        }
+      ]
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:8803/index.boot.fdee58e380590831.png",
+        "start": 31,
+        "end": 31,
+        "transfer": 0,
+        "encoded": 600
+      },
+      {
+        "name": "http://127.0.0.1:8803/index.engine.fe9377109f59565b.js",
+        "start": 37.099999994039536,
+        "end": 37.099999994039536,
+        "transfer": 0,
+        "encoded": 106954
+      },
+      {
+        "name": "http://127.0.0.1:8803/index.engine.fe9377109f59565b.wasm",
+        "start": 46.19999998807907,
+        "end": 182,
+        "transfer": 0,
+        "encoded": 10289847
+      },
+      {
+        "name": "http://127.0.0.1:8803/index.381e698ed9890b6d.pck",
+        "start": 46.29999998211861,
+        "end": 50.69999998807907,
+        "transfer": 0,
+        "encoded": 561494
+      },
+      {
+        "name": "http://127.0.0.1:8803/index.icon.png",
+        "start": 72.5,
+        "end": 73.7999999821186,
+        "transfer": 300,
+        "encoded": 5700
+      }
+    ],
+    "now": 3281.9000000059605,
+    "consoleErrors": [],
+    "exceptions": [],
+    "failedRequests": [],
+    "afterPlay": {
+      "startup": {
+        "state": "ready",
+        "timings": {
+          "downloading": 36.400000005960464,
+          "graphics": 192.19999998807907,
+          "menu": 316.7999999821186,
+          "ready": 3240.9000000059605
+        },
+        "engine": "jspi"
+      },
+      "trace": {
+        "tasks": [
+          {
+            "start": 184.7999999821186,
+            "duration": 67
+          },
+          {
+            "start": 323.90000000596046,
+            "duration": 110
+          },
+          {
+            "start": 661.6999999880791,
+            "duration": 141
+          },
+          {
+            "start": 1020.5,
+            "duration": 70
+          },
+          {
+            "start": 1369.5,
+            "duration": 342
+          },
+          {
+            "start": 1743.9000000059605,
+            "duration": 117
+          },
+          {
+            "start": 2116.5,
+            "duration": 1061
+          },
+          {
+            "start": 3474.199999988079,
+            "duration": 546
+          },
+          {
+            "start": 4023.5,
+            "duration": 82
+          }
+        ],
+        "gaps": [
+          {
+            "start": 1339.0999999940395,
+            "duration": 392.80000001192093
+          },
+          {
+            "start": 2087.0999999940395,
+            "duration": 1102.5999999940395
+          },
+          {
+            "start": 3445.699999988079,
+            "duration": 660.4000000059605
+          }
+        ],
+        "phases": [
+          {
+            "time": 36.29999998211861,
+            "text": "Loading the cave…"
+          },
+          {
+            "time": 250.40000000596046,
+            "text": "Initializing graphics…"
+          },
+          {
+            "time": 316.90000000596046,
+            "text": "Preparing the cave…"
+          },
+          {
+            "time": 3241.4000000059605,
+            "text": "ready"
+          }
+        ]
+      }
+    },
+    "playExceptions": [
+      {
+        "method": "Runtime.exceptionThrown",
+        "params": {
+          "timestamp": 1796681347752.151,
+          "exceptionDetails": {
+            "exceptionId": 1,
+            "text": "Uncaught",
+            "lineNumber": 0,
+            "columnNumber": 11975826,
+            "scriptId": "10",
+            "url": "wasm://wasm/0acd60a6",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "$func34815",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 11975826
+                },
+                {
+                  "functionName": "$func34823",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 11978252
+                },
+                {
+                  "functionName": "$func35296",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 12166932
+                },
+                {
+                  "functionName": "$func35216",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 12139877
+                },
+                {
+                  "functionName": "$func35890",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 12405373
+                },
+                {
+                  "functionName": "$func106389",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 29337488
+                },
+                {
+                  "functionName": "$func107294",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 29542535
+                },
+                {
+                  "functionName": "$func84922",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 23695493
+                },
+                {
+                  "functionName": "$func438",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 434280
+                },
+                {
+                  "functionName": "$func3868",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 1423972
+                },
+                {
+                  "functionName": "$func3376",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 1317228
+                },
+                {
+                  "functionName": "$func67834",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 19165385
+                },
+                {
+                  "functionName": "$func67901",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 19194100
+                },
+                {
+                  "functionName": "$func65313",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 18575151
+                },
+                {
+                  "functionName": "$func1072",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 634321
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108525
+                },
+                {
+                  "functionName": "$func12942",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4554830
+                },
+                {
+                  "functionName": "$func129048",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 36038403
+                },
+                {
+                  "functionName": "$func12891",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4512072
+                },
+                {
+                  "functionName": "$func13104",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4601899
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108642
+                },
+                {
+                  "functionName": "$func12942",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4554830
+                },
+                {
+                  "functionName": "$func129048",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 36038403
+                },
+                {
+                  "functionName": "$func12891",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4512033
+                },
+                {
+                  "functionName": "$func13104",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4601899
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108642
+                },
+                {
+                  "functionName": "$func12942",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4554830
+                },
+                {
+                  "functionName": "$func129048",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 36038403
+                },
+                {
+                  "functionName": "$func12891",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4512072
+                },
+                {
+                  "functionName": "$func13104",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4601899
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108642
+                },
+                {
+                  "functionName": "$func12942",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4554830
+                },
+                {
+                  "functionName": "$func129048",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 36038403
+                },
+                {
+                  "functionName": "$func12891",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4512072
+                },
+                {
+                  "functionName": "$func13104",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4601899
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108642
+                },
+                {
+                  "functionName": "$func12942",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4554830
+                },
+                {
+                  "functionName": "$func129048",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 36038403
+                },
+                {
+                  "functionName": "$func12891",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4512072
+                },
+                {
+                  "functionName": "$func13104",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4601899
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108642
+                },
+                {
+                  "functionName": "$func128583",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35855756
+                },
+                {
+                  "functionName": "$func128653",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35865800
+                },
+                {
+                  "functionName": "$func128583",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35855689
+                },
+                {
+                  "functionName": "$func139483",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38099337
+                },
+                {
+                  "functionName": "$func44650",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 14022699
+                },
+                {
+                  "functionName": "$func44648",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 14022075
+                },
+                {
+                  "functionName": "$func44647",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 14021433
+                },
+                {
+                  "functionName": "$func47652",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 14586358
+                },
+                {
+                  "functionName": "$func42871",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13596430
+                },
+                {
+                  "functionName": "$func42877",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13599554
+                },
+                {
+                  "functionName": "$func42983",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13625185
+                },
+                {
+                  "functionName": "$func43771",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13832949
+                },
+                {
+                  "functionName": "$func44112",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13962920
+                },
+                {
+                  "functionName": "$func44111",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13962805
+                },
+                {
+                  "functionName": "$func128583",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35855689
+                },
+                {
+                  "functionName": "$func586",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 462725
+                },
+                {
+                  "functionName": "$func584",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 462476
+                },
+                {
+                  "functionName": "$func127357",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35565193
+                },
+                {
+                  "functionName": "$func127323",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35550229
+                },
+                {
+                  "functionName": "$func492",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 447249
+                },
+                {
+                  "functionName": "$func491",
+                  "scriptId": "10",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 446669
+                },
+                {
+                  "functionName": "button_cb",
+                  "scriptId": "6",
+                  "url": "http://127.0.0.1:8803/index.engine.fe9377109f59565b.js",
+                  "lineNumber": 10166,
+                  "columnNumber": 9
+                }
+              ]
+            },
+            "exception": {
+              "type": "object",
+              "subtype": "error",
+              "className": "RuntimeError",
+              "description": "RuntimeError: unreachable\n    at wasm://wasm/0acd60a6:wasm-function[34815]:0xb6bc92\n    at wasm://wasm/0acd60a6:wasm-function[34823]:0xb6c60c\n    at wasm://wasm/0acd60a6:wasm-function[35296]:0xb9a714\n    at wasm://wasm/0acd60a6:wasm-function[35216]:0xb93d65\n    at wasm://wasm/0acd60a6:wasm-function[35890]:0xbd4a7d\n    at wasm://wasm/0acd60a6:wasm-function[106389]:0x1bfa790\n    at wasm://wasm/0acd60a6:wasm-function[107294]:0x1c2c887\n    at wasm://wasm/0acd60a6:wasm-function[84922]:0x1699085\n    at wasm://wasm/0acd60a6:wasm-function[438]:0x6a068\n    at wasm://wasm/0acd60a6:wasm-function[3868]:0x15ba64",
+              "objectId": "-2841620631675811670.3.1",
+              "preview": {
+                "type": "object",
+                "subtype": "error",
+                "description": "RuntimeError: unreachable\n    at wasm://wasm/0acd60a6:wasm-function[34815]:0xb6bc92\n    at wasm://wasm/0acd60a6:wasm-function[34823]:0xb6c60c\n    at wasm://wasm/0acd60a6:wasm-function[35296]:0xb9a714\n    at wasm://wasm/0acd60a6:wasm-function[35216]:0xb93d65\n    at wasm://wasm/0acd60a6:wasm-function[35890]:0xbd4a7d\n    at wasm://wasm/0acd60a6:wasm-function[106389]:0x1bfa790\n    at wasm://wasm/0acd60a6:wasm-function[107294]:0x1c2c887\n    at wasm://wasm/0acd60a6:wasm-function[84922]:0x1699085\n    at wasm://wasm/0acd60a6:wasm-function[438]:0x6a068\n    at wasm://wasm/0acd60a6:wasm-function[3868]:0x15ba64",
+                "overflow": false,
+                "properties": [
+                  {
+                    "name": "stack",
+                    "type": "string",
+                    "value": "RuntimeError: unreachable\n    at wasm://wasm/0acd6…wasm://wasm/0acd60a6:wasm-function[3868]:0x15ba64"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "value": "unreachable"
+                  }
+                ]
+              }
+            },
+            "executionContextId": 3
+          }
+        }
+      }
+    ],
+    "playConsole": [
+      {
+        "type": "log",
+        "text": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org"
+      },
+      {
+        "type": "log",
+        "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+      },
+      {
+        "type": "log",
+        "text": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support."
+      },
+      {
+        "type": "error",
+        "text": "ERROR: FATAL: Index p_index = 2 is out of bounds (count = 2)."
+      },
+      {
+        "type": "error",
+        "text": "   at: operator[] (./core/templates/local_vector.h:206)"
+      }
+    ]
+  }
+]

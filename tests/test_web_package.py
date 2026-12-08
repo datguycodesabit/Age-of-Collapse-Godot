@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 spec = importlib.util.spec_from_file_location('package_web', Path(__file__).resolve().parents[1] / 'tools/package_web.py')
 package_web = importlib.util.module_from_spec(spec)
@@ -49,6 +50,33 @@ class WebPackageTest(unittest.TestCase):
             fifth = self.export(folder, package=b'changed board', wasm=b'new engine', audio=b'updated audio', side=b'changed side engine')
             self.assertNotEqual(fourth['executable'], fifth['executable'])
             self.assertEqual(fourth['mainPack'], fifth['mainPack'])
+
+    def test_stock_fallback_is_versioned_and_shares_only_the_game_pack(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            template = folder / 'stock.zip'
+            with ZipFile(template, 'w') as package:
+                for name, data in {'godot.js': b'stock loader', 'godot.wasm': b'stock engine',
+                                   'godot.audio.worklet.js': b'stock audio',
+                                   'godot.audio.position.worklet.js': b'stock position'}.items():
+                    package.writestr(name, data)
+            config = {'executable': 'index', 'fileSizes': {'index.pck': 4, 'index.wasm': 6}}
+            (folder / 'index.html').write_text('const GODOT_CONFIG = ' + json.dumps(config) + ';\nwindow.aocLoadEngine(GODOT_CONFIG);')
+            for name, data in {'index.js': b'custom loader', 'index.wasm': b'custom',
+                               'index.pck': b'game', 'index.png': b'boot'}.items():
+                (folder / name).write_bytes(data)
+            sizes = package_web.prepare(folder, template)
+            html = (folder / 'index.html').read_text()
+            config = json.loads(re.search(r'const GODOT_CONFIG = (.*);', html)[1])
+            fallback = config['aocFallback']
+            self.assertTrue(config['aocRequiresJspi'])
+            self.assertFalse(fallback['aocRequiresJspi'])
+            self.assertEqual(fallback['mainPack'], config['mainPack'])
+            self.assertNotEqual(fallback['executable'], config['executable'])
+            for name, count in fallback['fileSizes'].items():
+                self.assertEqual((folder / name).stat().st_size, count)
+            for name in sizes:
+                self.assertEqual(gzip.decompress((folder / (name + '.gz')).read_bytes()), (folder / name).read_bytes())
 
     def test_rejects_already_processed_export(self):
         with tempfile.TemporaryDirectory() as tmp:

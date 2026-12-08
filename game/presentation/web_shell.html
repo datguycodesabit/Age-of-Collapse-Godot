@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="$GODOT_URL" as="script">
 <title>$GODOT_PROJECT_NAME</title>
 $GODOT_HEAD_INCLUDE
 <style>
@@ -64,6 +63,7 @@ progress:not([value]) { animation: breathe 1.5s ease-in-out infinite alternate; 
  let terminal = false;
  let ready = false;
  let started = false;
+ let engineRequested = false;
  let lastProgress = performance.now();
  let lastBytes = 0;
  let watchdog;
@@ -85,6 +85,7 @@ progress:not([value]) { animation: breathe 1.5s ease-in-out infinite alternate; 
   ready = false;
   clearInterval(watchdog);
   startup.state = 'failed';
+  if (startup.match) startup.match.state = 'failed';
   const message = error && error.message ? error.message : String(error || 'Unknown startup error.');
   startup.error = message;
   if (!overlay.isConnected) document.body.appendChild(overlay);
@@ -108,6 +109,30 @@ progress:not([value]) { animation: breathe 1.5s ease-in-out infinite alternate; 
   overlay.remove();
   document.getElementById('canvas').focus();
  };
+ // Local diagnostics for the first transition into local or online play.
+ window.aocMatchPreparing = function () {
+  if (terminal) return;
+  lastProgress = performance.now();
+  startup.match = {state: 'preparing', timings: {preparing: lastProgress}};
+  clearInterval(watchdog);
+  watchdog = setInterval(checkProgress, 1000);
+ };
+ window.aocMatchStage = function (name) {
+  if (!terminal && startup.match) {
+   lastProgress = performance.now();
+   startup.match.timings[name] = lastProgress;
+   failure.hidden = true;
+   retry.hidden = true;
+  }
+ };
+ window.aocMatchReady = function () {
+  if (!terminal && startup.match) {
+   startup.match.state = 'ready';
+   startup.match.timings.ready = performance.now();
+   clearInterval(watchdog);
+   overlay.remove();
+  }
+ };
  retry.addEventListener('click', function () { window.location.reload(); });
  document.getElementById('canvas').addEventListener('webglcontextlost', function (event) {
   event.preventDefault();
@@ -116,23 +141,33 @@ progress:not([value]) { animation: breathe 1.5s ease-in-out infinite alternate; 
   event.stopImmediatePropagation();
   window.aocLoadingFailed('The graphics connection was lost. Retry to reopen the game.');
  });
+ function fatalRuntime(error) {
+  return typeof WebAssembly !== 'undefined' && typeof WebAssembly.RuntimeError === 'function'
+   && error instanceof WebAssembly.RuntimeError;
+ }
  window.addEventListener('unhandledrejection', function (event) {
-  if (!ready && !terminal) window.aocLoadingFailed(event.reason);
+  if (!terminal && (!ready || fatalRuntime(event.reason))) window.aocLoadingFailed(event.reason);
  });
  window.addEventListener('error', function (event) {
-  if (!ready && !terminal && event.error) window.aocLoadingFailed(event.error);
+  if (!terminal && event.error && (!ready || fatalRuntime(event.error))) window.aocLoadingFailed(event.error);
  });
- watchdog = setInterval(function () {
-  if (ready || terminal || document.hidden) return;
+ function checkProgress() {
+  if (terminal || document.hidden || (ready && startup.match?.state !== 'preparing')) return;
   const elapsed = performance.now() - lastProgress;
   if (elapsed >= 30000) {
+   if (ready && !overlay.isConnected) {
+    document.body.appendChild(overlay);
+    document.getElementById('download').hidden = false;
+    phase.textContent = 'Preparing the cave…';
+   }
    failure.textContent = elapsed >= 120000
     ? 'Startup is taking longer than expected. You can keep waiting or retry.'
     : 'First-time graphics setup can take a while. The game is still loading…';
    failure.hidden = false;
    retry.hidden = elapsed < 120000;
   }
- }, 1000);
+ }
+ watchdog = setInterval(checkProgress, 1000);
  // Do not count time spent in a background tab as a stalled startup.
  document.addEventListener('visibilitychange', function () {
   if (!document.hidden) lastProgress = performance.now();
@@ -201,15 +236,32 @@ progress:not([value]) { animation: breathe 1.5s ease-in-out infinite alternate; 
   const extension = gl.getExtension('WEBGL_lose_context');
   if (extension) extension.loseContext();
  }
+ window.aocLoadEngine = function (config) {
+  if (engineRequested || terminal) return;
+  engineRequested = true;
+  const promises = typeof WebAssembly !== 'undefined'
+   && typeof WebAssembly.Suspending === 'function' && typeof WebAssembly.promising === 'function';
+  const selected = config.aocRequiresJspi && !promises ? config.aocFallback : config;
+  if (!selected) {
+   window.aocLoadingFailed('This browser needs an update to run this version of the game.');
+   return;
+  }
+  startup.engine = selected.aocRequiresJspi ? 'jspi' : 'compatibility';
+  const script = document.createElement('script');
+  script.src = selected.executable + '.js';
+  script.onload = function () { window.aocStartGame(selected); };
+  script.onerror = function () { window.aocLoadingFailed('The game engine did not download. Check your connection and retry.'); };
+  document.body.appendChild(script);
+ };
  window.aocStartGame = async function (config) {
   if (started || terminal) return;
   started = true;
   try {
-   if (typeof Engine === 'undefined') throw new Error('The game engine did not download. Check your connection and retry.');
+   if (typeof window.Engine === 'undefined') throw new Error('The game engine did not download. Check your connection and retry.');
    if (!window.isSecureContext) throw new Error('Open the game over HTTPS or localhost.');
    if (typeof fetch !== 'function' || typeof WebAssembly === 'undefined') throw new Error('This browser needs Fetch and WebAssembly support.');
    await paint();
-   const engine = new Engine(Object.assign({}, config, {
+   const engine = new window.Engine(Object.assign({}, config, {
     onProgress: reportProgress,
     onExit: function (code) { window.aocLoadingFailed('The game closed unexpectedly (code ' + code + '). Retry to reopen it.'); }
    }));
@@ -224,10 +276,9 @@ progress:not([value]) { animation: breathe 1.5s ease-in-out infinite alternate; 
  };
 }());
 </script>
-<script src="$GODOT_URL" onerror="window.aocLoadingFailed('The game engine did not download. Check your connection and retry.')"></script>
 <script>
 const GODOT_CONFIG = $GODOT_CONFIG;
-window.aocStartGame(GODOT_CONFIG);
+window.aocLoadEngine(GODOT_CONFIG);
 </script>
 </body>
 </html>

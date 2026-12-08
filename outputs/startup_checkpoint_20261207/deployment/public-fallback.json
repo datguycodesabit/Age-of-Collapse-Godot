@@ -1,0 +1,199 @@
+[
+  {
+    "index": 0,
+    "visit": "cold",
+    "cpuRate": 1,
+    "url": "https://play.dalioprojects.com/",
+    "ready": true,
+    "menuMs": 3745.0999999940395,
+    "elapsedMs": 3932,
+    "startup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 285.40000000596046,
+        "graphics": 2600.4000000059605,
+        "menu": 2625.0999999940395,
+        "ready": 3745.0999999940395
+      },
+      "engine": "compatibility"
+    },
+    "trace": {
+      "tasks": [
+        {
+          "start": 2629.2000000178814,
+          "duration": 1083
+        }
+      ],
+      "gaps": [
+        {
+          "start": 2618.5,
+          "duration": 1102.4000000059605
+        }
+      ],
+      "phases": [
+        {
+          "time": 269.80000001192093,
+          "text": "Loading the cave…"
+        },
+        {
+          "time": 2600.4000000059605,
+          "text": "Initializing graphics…"
+        },
+        {
+          "time": 2625.2000000178814,
+          "text": "Preparing the cave…"
+        },
+        {
+          "time": 3745.2000000178814,
+          "text": "ready"
+        }
+      ]
+    },
+    "resources": [
+      {
+        "name": "https://play.dalioprojects.com/index.boot.fdee58e380590831.png",
+        "start": 265.2000000178814,
+        "end": 306.7000000178814,
+        "transfer": 900,
+        "encoded": 600
+      },
+      {
+        "name": "https://play.dalioprojects.com/index.engine.de495cbc9eb2ae94.js",
+        "start": 285.90000000596046,
+        "end": 414.09999999403954,
+        "transfer": 68771,
+        "encoded": 68471
+      },
+      {
+        "name": "https://play.dalioprojects.com/index.icon.png",
+        "start": 417.59999999403954,
+        "end": 546.9000000059605,
+        "transfer": 6000,
+        "encoded": 5700
+      },
+      {
+        "name": "https://play.dalioprojects.com/index.engine.de495cbc9eb2ae94.wasm",
+        "start": 429.80000001192093,
+        "end": 2581.2000000178814,
+        "transfer": 10055058,
+        "encoded": 10054758
+      },
+      {
+        "name": "https://play.dalioprojects.com/index.753bf4333cbdb61b.pck",
+        "start": 430,
+        "end": 815.2000000178814,
+        "transfer": 562759,
+        "encoded": 562459
+      }
+    ],
+    "now": 3820.800000011921,
+    "consoleErrors": [],
+    "exceptions": [],
+    "failedRequests": [],
+    "afterPlay": {
+      "startup": {
+        "state": "ready",
+        "timings": {
+          "downloading": 285.40000000596046,
+          "graphics": 2600.4000000059605,
+          "menu": 2625.0999999940395,
+          "ready": 3745.0999999940395
+        },
+        "engine": "compatibility",
+        "match": {
+          "state": "ready",
+          "timings": {
+            "preparing": 4029,
+            "board": 4245,
+            "setup": 4322.9000000059605,
+            "ready": 5434.5
+          }
+        }
+      },
+      "trace": {
+        "tasks": [
+          {
+            "start": 2629.2000000178814,
+            "duration": 1083
+          },
+          {
+            "start": 4028.5999999940395,
+            "duration": 274
+          },
+          {
+            "start": 4323.9000000059605,
+            "duration": 1097
+          }
+        ],
+        "gaps": [
+          {
+            "start": 2618.5,
+            "duration": 1102.4000000059605
+          },
+          {
+            "start": 4024.4000000059605,
+            "duration": 299.19999998807907
+          },
+          {
+            "start": 4323.5999999940395,
+            "duration": 1111
+          }
+        ],
+        "phases": [
+          {
+            "time": 269.80000001192093,
+            "text": "Loading the cave…"
+          },
+          {
+            "time": 2600.4000000059605,
+            "text": "Initializing graphics…"
+          },
+          {
+            "time": 2625.2000000178814,
+            "text": "Preparing the cave…"
+          },
+          {
+            "time": 3745.2000000178814,
+            "text": "ready"
+          }
+        ]
+      }
+    },
+    "playExceptions": [],
+    "playConsole": [
+      {
+        "type": "log",
+        "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+      },
+      {
+        "type": "log",
+        "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+      },
+      {
+        "type": "log",
+        "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+      }
+    ],
+    "multiplayerPing": "pong",
+    "finalStartup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 285.40000000596046,
+        "graphics": 2600.4000000059605,
+        "menu": 2625.0999999940395,
+        "ready": 3745.0999999940395
+      },
+      "engine": "compatibility",
+      "match": {
+        "state": "ready",
+        "timings": {
+          "preparing": 4029,
+          "board": 4245,
+          "setup": 4322.9000000059605,
+          "ready": 5434.5
+        }
+      }
+    },
+    "dialogs": []
+  }
+]

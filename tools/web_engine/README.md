@@ -1,5 +1,11 @@
 # Startup web template
 
+**Public web deployment: December 7, 2026.** The user authorized deployment of
+the tested candidate. See [deployment evidence](../../outputs/startup_checkpoint_20261207/deployment/README.md)
+and [browser verification](../../outputs/startup_checkpoint_20261207/resumed/README.md).
+`compose.yaml` selects the custom template for `game-web`; other exports remain
+opt-in.
+
 The default Docker export uses the official Godot 4.7.2 template. The custom
 candidate is opt-in: `docker build --build-arg WEB_TEMPLATE_SOURCE=custom
 --target public-game -t aoc-startup:staged-custom .`. This builds an image;
@@ -7,26 +13,30 @@ it does not restart the public game or multiplayer service.
 
 ## What the patch changes
 
-- Submit both shader stages and link before checking shader status. With
+- Submit both shader stages and link before checking status. With
   `KHR_parallel_shader_compile`, poll completion while yielding to the browser.
   Without the extension, yield before the remaining synchronous status check.
-- Pause/resume the Emscripten frame scheduler around a shader wait so a second
-  frame cannot enter the suspended renderer, including first board/combat use.
-  Shader compile/link errors keep their diagnostics and free GPU resources.
-- Enable Asyncify with its compatible JavaScript longjmp implementation.
-  Retain linker names through transformation and exclude `_bind_methods` and
-  global-constant/Variant registration: these only register metadata before graphics
-  exists and cannot suspend. Instrumenting their huge generated bodies exceeds
-  V8's local-variable limit. Renderer and runtime functions remain instrumented.
-  Native Wasm longjmp crashes this Binaryen version's Asyncify pass. The builder
-  checks V8 compilation explicitly; a compiler exit alone is insufficient.
+- Use native WebAssembly promise integration (JSPI) to suspend the native stack.
+  A promise-aware animation-frame driver awaits each native tick, preventing
+  overlapping frames during first menu, board and combat shader work.
+- Honor class-registration yield checkpoints and split initial script parsing,
+  analysis and compilation. These startup yields become no-ops after boot.
+- Deliver browser scene callbacks through the native message queue in FIFO
+  order. This prevents renderer reentrancy during shader waits and preserves
+  mouse press/release order. The game does not depend on pointer-lock/fullscreen
+  activation inside these deferred scene callbacks; audio resume stays immediate.
 - Remove the redundant main-thread frame delay: the web callback already
   enforces the game's FPS cap. This avoids a nanosleep busy wait in browsers.
+- Keep compile/link diagnostics and resource cleanup. Stop polling on lost
+  graphics contexts; the HTML shell pauses the scene and provides Retry.
 
-This is a single-threaded Compatibility template. It needs no isolation headers,
-changes no gameplay state, and retains the current renderer, lights and MSAA.
-Asyncify increases engine size; compare transfer bytes and startup responsiveness
-before promoting a candidate. Do not substitute an untested template into releases.
+This remains a single-threaded Compatibility template with the same lights,
+MSAA and gameplay. No isolation headers are required. Packaging bundles the
+original official template as a separately hashed fallback. The shell selects
+it before loading an engine when `WebAssembly.Suspending`/`promising` are absent.
+Only the selected engine is downloaded; both use the same game pack and saves.
+The original Asyncify prototype was rejected for compiler limits and excessive
+startup overhead. No whole-engine instrumentation is included in this template.
 
 ## Rebuild
 
@@ -51,8 +61,9 @@ python3 tools/web_engine/build.py --work-dir /tmp/aoc-web-engine-build --output-
 
 Use a fresh work directory after changing `startup.patch`. Do not edit extracted
 source directly. The builder creates the template, Godot/third-party license
-notices and a manifest recording the source revision, tools, patch, postpasses
-and artifact checksum. Build outputs stay in ignored `builds/`. Docker validates
+notices and a manifest recording the source revision, tools, patch, JSPI exports, postpasses
+and artifact checksum. A matching `godot.symbols` file is retained for diagnostics;
+names are stripped from the distributed WASM. Build outputs stay in ignored `builds/`. Docker validates
 the manifest against the pinned engine, current patch and template bytes.
 Default/rollback builds omit `--build-arg WEB_TEMPLATE_SOURCE=custom`.
 
@@ -83,3 +94,26 @@ physical-device coverage honestly when unavailable. Target no application task
 above one second during supported asynchronous startup; driver calls can still
 block individually. Record remaining limitations and withhold promotion if
 acceptance fails. See `docs/STATUS.md` for the actual evidence and release state.
+
+
+First local entry and real online join checks (use distinct output directories):
+
+```sh
+node tools/trace_web_startup.cjs --url http://127.0.0.1:8809/ --runs 3 --cold-only --cpu 4 --play --combat-roll --save-fixture tests/fixtures/web_startup_combat.json --strict --max-task-ms 1000 --output /tmp/aoc-first-local
+node tools/trace_web_online_startup.cjs --url http://127.0.0.1:8809/ --server ws://127.0.0.1:8808 --cpu 4 --max-task-ms 1000 --output /tmp/aoc-first-join
+```
+
+The online helper requires an isolated dedicated server and a game nginx whose
+`/multiplayer` route reaches it (Docker network alias `multiplayer`). It refuses
+non-loopback origins, owns the test host, creates a two-seat room, starts when
+the browser joins through the invitation UI, and waits for a drawn online board.
+It closes its own host socket and browser; stop the dedicated test services after
+checking. It does not create rooms on the live service.
+
+The save fixture is a replay-validated one-human match at seed 1, after moving to
+the Zone 1 farm. Its custom deck forces a Monster and its initial Energy is 10;
+these are fixture settings, not changes to default rules. `--strict` rejects
+runtime errors; `--max-task-ms` includes first match entry as well as the menu.
+`--no-jspi`, `--no-parallel` and `--no-worker` exercise fallback paths. Captures
+use the compositor surface; view capture can fail independently of WebGL play.
+Inspect board/combat/roll images as well as the machine-readable reports.

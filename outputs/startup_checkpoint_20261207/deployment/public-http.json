@@ -1,0 +1,20 @@
+{
+  "status": 403,
+  "headers": {
+    "Date": "Tue, 08 Dec 2026 03:41:32 GMT",
+    "Content-Type": "text/plain; charset=UTF-8",
+    "Content-Length": "17",
+    "Connection": "close",
+    "Cache-Control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+    "Expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+    "Referrer-Policy": "same-origin",
+    "Server-Timing": "cfEdge;dur=16,cfOrigin;dur=0",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=CW4E%2F7jSrvCV37mbiwBSL91TyIodfMmRJEN51poVCLBT9M%2F5g25sinTN9CDPDZG6SBvlAZXOcsFPtP2f0HxgBcvghz7Ol%2BgTN49WhOfhZk4OuRtaSWlUi9SL9IZ%2By%2FeTmG6TnWez%2BC4q\"}]}",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Server": "cloudflare",
+    "CF-RAY": "a668c1490d2138bd-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "body": "error code: 1010\n"
+}

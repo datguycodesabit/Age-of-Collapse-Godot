@@ -1,0 +1,633 @@
+[
+  {
+    "visit": "cold",
+    "ready": true,
+    "startup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 114,
+        "graphics": 271,
+        "menu": 776,
+        "ready": 2905
+      },
+      "engine": "jspi"
+    },
+    "now": 2976,
+    "logs": [
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "788d5eb9-6d14-4e26-95e8-27d5f7d08507",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org"
+            }
+          ],
+          "level": "info",
+          "text": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org",
+          "timestamp": 1796687898904,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "788d5eb9-6d14-4e26-95e8-27d5f7d08507",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar"
+            }
+          ],
+          "level": "info",
+          "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+          "timestamp": 1796687899328,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "788d5eb9-6d14-4e26-95e8-27d5f7d08507",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support."
+            }
+          ],
+          "level": "info",
+          "text": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support.",
+          "timestamp": 1796687899765,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "378f6ae7-4cf6-403a-9dff-541f860b2050",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org"
+            }
+          ],
+          "level": "info",
+          "text": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org",
+          "timestamp": 1796687901619,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "378f6ae7-4cf6-403a-9dff-541f860b2050",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar"
+            }
+          ],
+          "level": "info",
+          "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+          "timestamp": 1796687902026,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "378f6ae7-4cf6-403a-9dff-541f860b2050",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support."
+            }
+          ],
+          "level": "info",
+          "text": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support.",
+          "timestamp": 1796687902383,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "visit": "warm",
+    "ready": true,
+    "startup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 5,
+        "graphics": 141,
+        "menu": 492,
+        "ready": 2525
+      },
+      "engine": "jspi"
+    },
+    "now": 2596,
+    "logs": [
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "788d5eb9-6d14-4e26-95e8-27d5f7d08507",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org"
+            }
+          ],
+          "level": "info",
+          "text": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org",
+          "timestamp": 1796687898904,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "788d5eb9-6d14-4e26-95e8-27d5f7d08507",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar"
+            }
+          ],
+          "level": "info",
+          "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+          "timestamp": 1796687899328,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "788d5eb9-6d14-4e26-95e8-27d5f7d08507",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support."
+            }
+          ],
+          "level": "info",
+          "text": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support.",
+          "timestamp": 1796687899765,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "378f6ae7-4cf6-403a-9dff-541f860b2050",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org"
+            }
+          ],
+          "level": "info",
+          "text": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org",
+          "timestamp": 1796687901619,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "378f6ae7-4cf6-403a-9dff-541f860b2050",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar"
+            }
+          ],
+          "level": "info",
+          "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+          "timestamp": 1796687902026,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "378f6ae7-4cf6-403a-9dff-541f860b2050",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support."
+            }
+          ],
+          "level": "info",
+          "text": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support.",
+          "timestamp": 1796687902383,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "afterPlay": {
+      "state": "ready",
+      "timings": {
+        "downloading": 5,
+        "graphics": 141,
+        "menu": 492,
+        "ready": 2525
+      },
+      "engine": "jspi",
+      "match": {
+        "state": "ready",
+        "timings": {
+          "preparing": 2641,
+          "board": 2849,
+          "setup": 2931,
+          "ready": 9186
+        }
+      }
+    },
+    "playLogs": [
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "788d5eb9-6d14-4e26-95e8-27d5f7d08507",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org"
+            }
+          ],
+          "level": "info",
+          "text": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org",
+          "timestamp": 1796687898904,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "788d5eb9-6d14-4e26-95e8-27d5f7d08507",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar"
+            }
+          ],
+          "level": "info",
+          "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+          "timestamp": 1796687899328,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "788d5eb9-6d14-4e26-95e8-27d5f7d08507",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support."
+            }
+          ],
+          "level": "info",
+          "text": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support.",
+          "timestamp": 1796687899765,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "378f6ae7-4cf6-403a-9dff-541f860b2050",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org"
+            }
+          ],
+          "level": "info",
+          "text": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org",
+          "timestamp": 1796687901619,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "378f6ae7-4cf6-403a-9dff-541f860b2050",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar"
+            }
+          ],
+          "level": "info",
+          "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - Using Device: Mozilla - ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+          "timestamp": 1796687902026,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "event",
+        "method": "log.entryAdded",
+        "params": {
+          "type": "console",
+          "method": "log",
+          "source": {
+            "realm": "378f6ae7-4cf6-403a-9dff-541f860b2050",
+            "context": "417e7f82-31db-4afc-bbcd-33b40ca6f0c7",
+            "userContext": "default"
+          },
+          "args": [
+            {
+              "type": "string",
+              "value": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support."
+            }
+          ],
+          "level": "info",
+          "text": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support.",
+          "timestamp": 1796687902383,
+          "stackTrace": {
+            "callFrames": [
+              {
+                "columnNumber": 15,
+                "functionName": "onPrint",
+                "lineNumber": 13727,
+                "url": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

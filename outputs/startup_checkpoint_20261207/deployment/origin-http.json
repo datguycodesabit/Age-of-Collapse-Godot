@@ -1,0 +1,50 @@
+{
+  "status": 200,
+  "headers": {
+    "Server": "nginx/1.31.10",
+    "Date": "Tue, 08 Dec 2026 03:41:32 GMT",
+    "Content-Type": "text/html",
+    "Content-Length": "13685",
+    "Last-Modified": "Tue, 08 Dec 2026 00:00:59 GMT",
+    "Connection": "close",
+    "ETag": "\"6b1748bb-3575\"",
+    "Cache-Control": "no-cache, no-transform",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src 'self'; connect-src 'self' wss://play.dalioprojects.com ws://localhost:* ws://127.0.0.1:*; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; media-src 'self' blob:; frame-ancestors 'none'",
+    "Accept-Ranges": "bytes"
+  },
+  "config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index.engine.f141ffaebdd133b0",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.753bf4333cbdb61b.pck": 647148,
+      "index.engine.f141ffaebdd133b0.wasm": 45308013
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4,
+    "mainPack": "index.753bf4333cbdb61b.pck",
+    "aocRequiresJspi": true,
+    "aocFallback": {
+      "args": [],
+      "canvasResizePolicy": 2,
+      "emscriptenPoolSize": 8,
+      "ensureCrossOriginIsolationHeaders": true,
+      "executable": "index.engine.de495cbc9eb2ae94",
+      "experimentalVK": false,
+      "fileSizes": {
+        "index.753bf4333cbdb61b.pck": 647148,
+        "index.engine.de495cbc9eb2ae94.wasm": 39514754
+      },
+      "focusCanvas": true,
+      "gdextensionLibs": [],
+      "godotPoolSize": 4,
+      "mainPack": "index.753bf4333cbdb61b.pck",
+      "aocRequiresJspi": false
+    }
+  }
+}

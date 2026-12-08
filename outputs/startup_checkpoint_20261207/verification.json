@@ -1,0 +1,948 @@
+{
+  "baseline-final": [
+    {
+      "run": 0,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1530.7000000178814,
+      "longest_task_ms": 1145,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 0,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 757.8000000119209,
+      "longest_task_ms": 600,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 1,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1470.7000000178814,
+      "longest_task_ms": 1087,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 1,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 852.7000000178814,
+      "longest_task_ms": 704,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 2,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1465.800000011921,
+      "longest_task_ms": 1102,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 2,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 689.7999999821186,
+      "longest_task_ms": 550,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 3,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1716,
+      "longest_task_ms": 1348,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 3,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1012.5,
+      "longest_task_ms": 761,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 4,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1619.2000000178814,
+      "longest_task_ms": 1206,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 4,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 935.1999999880791,
+      "longest_task_ms": 772,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    }
+  ],
+  "final-official-idle": [
+    {
+      "run": 0,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1519.7999999821186,
+      "longest_task_ms": 1119,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 0,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1116,
+      "longest_task_ms": 943,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 1,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1357.5999999940395,
+      "longest_task_ms": 1100,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 1,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1114.5,
+      "longest_task_ms": 935,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 2,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1341.9000000059605,
+      "longest_task_ms": 1096,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 2,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1101.5,
+      "longest_task_ms": 934,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 3,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1361,
+      "longest_task_ms": 1097,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 3,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1117.7999999821186,
+      "longest_task_ms": 935,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 4,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1343.5,
+      "longest_task_ms": 1098,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 4,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1113.4000000059605,
+      "longest_task_ms": 933,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    }
+  ],
+  "jspi-matrix": [
+    {
+      "run": 0,
+      "visit": "cold",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 1750.6000000238419,
+      "longest_task_ms": 858,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 0,
+      "visit": "warm",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 1892.199999988079,
+      "longest_task_ms": 414,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 1,
+      "visit": "cold",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 1725,
+      "longest_task_ms": 873,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 1,
+      "visit": "warm",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 1845.1000000238419,
+      "longest_task_ms": 417,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 2,
+      "visit": "cold",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 1736.2000000178814,
+      "longest_task_ms": 875,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 2,
+      "visit": "warm",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 1902.7999999821186,
+      "longest_task_ms": 413,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 3,
+      "visit": "cold",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 1731.199999988079,
+      "longest_task_ms": 854,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 3,
+      "visit": "warm",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 1892.9000000059605,
+      "longest_task_ms": 415,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 4,
+      "visit": "cold",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 1737.300000011921,
+      "longest_task_ms": 859,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 4,
+      "visit": "warm",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 1020.7000000178814,
+      "longest_task_ms": 414,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    }
+  ],
+  "jspi-slow": [
+    {
+      "run": 0,
+      "visit": "cold",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 4912.0999999940395,
+      "longest_task_ms": 3256,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 0,
+      "visit": "warm",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 5574.9000000059605,
+      "longest_task_ms": 3070,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    }
+  ],
+  "jspi-yields-slow": [
+    {
+      "run": 0,
+      "visit": "cold",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 6207.200000017881,
+      "longest_task_ms": 2236,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 0,
+      "visit": "warm",
+      "ready": true,
+      "engine": "jspi",
+      "menu_ms": 3460.800000011921,
+      "longest_task_ms": 1438,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    }
+  ],
+  "jspi-fallback": [
+    {
+      "run": 0,
+      "visit": "cold",
+      "ready": true,
+      "engine": "compatibility",
+      "menu_ms": 1418.7999999821186,
+      "longest_task_ms": 1074,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 0,
+      "visit": "warm",
+      "ready": true,
+      "engine": "compatibility",
+      "menu_ms": 1100.2999999821186,
+      "longest_task_ms": 931,
+      "context_loss": {
+        "state": "failed",
+        "retryVisible": true,
+        "message": "The cave could not be loaded.\nThe graphics connection was lost. Retry to reopen the game."
+      },
+      "retry_ready": true,
+      "exception_count": 0
+    }
+  ],
+  "final-real-context-loss": [
+    {
+      "run": 0,
+      "visit": "cold",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 1724,
+      "longest_task_ms": 1308,
+      "context_loss": null,
+      "retry_ready": null,
+      "exception_count": 0
+    },
+    {
+      "run": 0,
+      "visit": "warm",
+      "ready": true,
+      "engine": null,
+      "menu_ms": 843,
+      "longest_task_ms": 618,
+      "context_loss": {
+        "state": "failed",
+        "retryVisible": true,
+        "message": "The cave could not be loaded.\nThe graphics connection was lost. Retry to reopen the game."
+      },
+      "retry_ready": null,
+      "exception_count": 0
+    }
+  ],
+  "saved_match_fixture": {
+    "status": "FAILED; custom engine not release ready",
+    "console": [
+      {
+        "type": "log",
+        "text": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org"
+      },
+      {
+        "type": "log",
+        "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+      },
+      {
+        "type": "log",
+        "text": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support."
+      },
+      {
+        "type": "error",
+        "text": "ERROR: FATAL: Index p_index = 1 is out of bounds (count = 1)."
+      },
+      {
+        "type": "error",
+        "text": "   at: operator[] (./core/templates/local_vector.h:206)"
+      }
+    ],
+    "exceptions": [
+      {
+        "method": "Runtime.exceptionThrown",
+        "params": {
+          "timestamp": 1796666716912.497,
+          "exceptionDetails": {
+            "exceptionId": 1,
+            "text": "Uncaught",
+            "lineNumber": 0,
+            "columnNumber": 11975826,
+            "scriptId": "8",
+            "url": "wasm://wasm/0acd60a6",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "$func34815",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 11975826
+                },
+                {
+                  "functionName": "$func34823",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 11978252
+                },
+                {
+                  "functionName": "$func35296",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 12166932
+                },
+                {
+                  "functionName": "$func35216",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 12139877
+                },
+                {
+                  "functionName": "$func35890",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 12405373
+                },
+                {
+                  "functionName": "$func106389",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 29337488
+                },
+                {
+                  "functionName": "$func107294",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 29542535
+                },
+                {
+                  "functionName": "$func84922",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 23695493
+                },
+                {
+                  "functionName": "$func438",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 434280
+                },
+                {
+                  "functionName": "$func3868",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 1423972
+                },
+                {
+                  "functionName": "$func3376",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 1317228
+                },
+                {
+                  "functionName": "$func67834",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 19165385
+                },
+                {
+                  "functionName": "$func67901",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 19194100
+                },
+                {
+                  "functionName": "$func65313",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 18575151
+                },
+                {
+                  "functionName": "$func1072",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 634321
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108525
+                },
+                {
+                  "functionName": "$func12942",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4554830
+                },
+                {
+                  "functionName": "$func129048",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 36038403
+                },
+                {
+                  "functionName": "$func12891",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4512072
+                },
+                {
+                  "functionName": "$func13104",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4601899
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108642
+                },
+                {
+                  "functionName": "$func129048",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 36038403
+                },
+                {
+                  "functionName": "$func12891",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4512033
+                },
+                {
+                  "functionName": "$func13104",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4601899
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108642
+                },
+                {
+                  "functionName": "$func12942",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4554830
+                },
+                {
+                  "functionName": "$func129048",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 36038403
+                },
+                {
+                  "functionName": "$func12891",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4512072
+                },
+                {
+                  "functionName": "$func13104",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4601899
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108642
+                },
+                {
+                  "functionName": "$func12942",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4554830
+                },
+                {
+                  "functionName": "$func129048",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 36038403
+                },
+                {
+                  "functionName": "$func12891",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4512072
+                },
+                {
+                  "functionName": "$func13104",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4601899
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108642
+                },
+                {
+                  "functionName": "$func12942",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4554830
+                },
+                {
+                  "functionName": "$func129048",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 36038403
+                },
+                {
+                  "functionName": "$func12891",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4512072
+                },
+                {
+                  "functionName": "$func13104",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 4601899
+                },
+                {
+                  "functionName": "$func139505",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38108642
+                },
+                {
+                  "functionName": "$func128583",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35855756
+                },
+                {
+                  "functionName": "$func128653",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35865800
+                },
+                {
+                  "functionName": "$func128583",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35855689
+                },
+                {
+                  "functionName": "$func139483",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 38099337
+                },
+                {
+                  "functionName": "$func44650",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 14022699
+                },
+                {
+                  "functionName": "$func44648",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 14022075
+                },
+                {
+                  "functionName": "$func44647",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 14021433
+                },
+                {
+                  "functionName": "$func47652",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 14586358
+                },
+                {
+                  "functionName": "$func42871",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13596430
+                },
+                {
+                  "functionName": "$func42877",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13599554
+                },
+                {
+                  "functionName": "$func42983",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13625185
+                },
+                {
+                  "functionName": "$func43771",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13832949
+                },
+                {
+                  "functionName": "$func44112",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13962920
+                },
+                {
+                  "functionName": "$func44111",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 13962805
+                },
+                {
+                  "functionName": "$func128583",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35855689
+                },
+                {
+                  "functionName": "$func586",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 462725
+                },
+                {
+                  "functionName": "$func584",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 462476
+                },
+                {
+                  "functionName": "$func127357",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35565193
+                },
+                {
+                  "functionName": "$func127323",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 35550229
+                },
+                {
+                  "functionName": "$func492",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 447249
+                },
+                {
+                  "functionName": "$func491",
+                  "scriptId": "8",
+                  "url": "wasm://wasm/0acd60a6",
+                  "lineNumber": 0,
+                  "columnNumber": 446669
+                },
+                {
+                  "functionName": "button_cb",
+                  "scriptId": "6",
+                  "url": "http://127.0.0.1:8801/index.engine.fe9377109f59565b.js",
+                  "lineNumber": 10166,
+                  "columnNumber": 9
+                }
+              ]
+            },
+            "exception": {
+              "type": "object",
+              "subtype": "error",
+              "className": "RuntimeError",
+              "description": "RuntimeError: unreachable\n    at wasm://wasm/0acd60a6:wasm-function[34815]:0xb6bc92\n    at wasm://wasm/0acd60a6:wasm-function[34823]:0xb6c60c\n    at wasm://wasm/0acd60a6:wasm-function[35296]:0xb9a714\n    at wasm://wasm/0acd60a6:wasm-function[35216]:0xb93d65\n    at wasm://wasm/0acd60a6:wasm-function[35890]:0xbd4a7d\n    at wasm://wasm/0acd60a6:wasm-function[106389]:0x1bfa790\n    at wasm://wasm/0acd60a6:wasm-function[107294]:0x1c2c887\n    at wasm://wasm/0acd60a6:wasm-function[84922]:0x1699085\n    at wasm://wasm/0acd60a6:wasm-function[438]:0x6a068\n    at wasm://wasm/0acd60a6:wasm-function[3868]:0x15ba64",
+              "objectId": "4444943763979495263.3.1",
+              "preview": {
+                "type": "object",
+                "subtype": "error",
+                "description": "RuntimeError: unreachable\n    at wasm://wasm/0acd60a6:wasm-function[34815]:0xb6bc92\n    at wasm://wasm/0acd60a6:wasm-function[34823]:0xb6c60c\n    at wasm://wasm/0acd60a6:wasm-function[35296]:0xb9a714\n    at wasm://wasm/0acd60a6:wasm-function[35216]:0xb93d65\n    at wasm://wasm/0acd60a6:wasm-function[35890]:0xbd4a7d\n    at wasm://wasm/0acd60a6:wasm-function[106389]:0x1bfa790\n    at wasm://wasm/0acd60a6:wasm-function[107294]:0x1c2c887\n    at wasm://wasm/0acd60a6:wasm-function[84922]:0x1699085\n    at wasm://wasm/0acd60a6:wasm-function[438]:0x6a068\n    at wasm://wasm/0acd60a6:wasm-function[3868]:0x15ba64",
+                "overflow": false,
+                "properties": [
+                  {
+                    "name": "stack",
+                    "type": "string",
+                    "value": "RuntimeError: unreachable\n    at wasm://wasm/0acd6\u2026wasm://wasm/0acd60a6:wasm-function[3868]:0x15ba64"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "value": "unreachable"
+                  }
+                ]
+              }
+            },
+            "executionContextId": 3
+          }
+        }
+      }
+    ],
+    "note": "One-seat replay-validated save; browser capture showed table-index/runtime failure. Root cause and official-template comparison remain pending."
+  }
+}

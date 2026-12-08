@@ -1,0 +1,81 @@
+services:
+  age-of-collapse:
+    container_name: private-lab-1
+    build:
+      context: .
+      target: lab
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - studies:/data/studies
+
+  game-web:
+    container_name: public-game-1
+    profiles: ["cloudflare"]
+    build:
+      context: .
+      target: public-game
+    ports:
+      - "127.0.0.1:8781:80"
+    networks: [public-edge]
+    logging:
+      driver: "none"
+
+  multiplayer:
+    profiles: ["cloudflare"]
+    build:
+      context: .
+      target: multiplayer
+    networks: [public-edge]
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 80
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+  lab-public:
+    container_name: public-lab-1
+    profiles: ["cloudflare"]
+    build:
+      context: .
+      target: public-lab
+    environment:
+      AOC_LAB_ORIGIN: https://lab.dalioprojects.com
+    ports:
+      - "127.0.0.1:8782:8782"
+    networks: [public-edge]
+    read_only: true
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 80
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    logging:
+      driver: "none"
+
+  cloudflared:
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:latest
+    networks: [public-edge]
+    command: ["tunnel", "--no-autoupdate", "run", "--token-file", "/run/secrets/cloudflare_tunnel"]
+    restart: unless-stopped
+    user: "${AOC_TUNNEL_FILE_UID:-0}:${AOC_TUNNEL_FILE_GID:-0}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    secrets:
+      - cloudflare_tunnel
+
+secrets:
+  cloudflare_tunnel:
+    file: "${AOC_TUNNEL_TOKEN_FILE:-./.secrets/cloudflare-tunnel-token}"
+
+networks:
+  public-edge:
+
+volumes:
+  studies:

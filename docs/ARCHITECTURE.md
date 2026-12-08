@@ -503,6 +503,32 @@ while assembling the web menu across frames. These changes do not advance RNG,
 submit commands, or change save/network contracts.
 
 An opt-in custom Godot 4.7.2 web template and reproducible build instructions live
-in `tools/web_engine/`. Its shader waits use cooperative suspension and frame-loop
-protection. The official template remains the default unless browser acceptance
+in `tools/web_engine/`. Its shader waits use native WebAssembly promises and one awaited native tick
+per animation frame. Browsers lacking JSPI select the bundled official engine
+before any engine load, sharing the same game pack and save paths. The official template remains the default unless browser acceptance
 is explicitly recorded; native validation does not certify a web template.
+
+
+### First local start and online join
+
+Web match entry owns a preparation lock from receiving a new match through its
+first drawn board frame. Board construction, setup population and presentation
+refresh run on separate process frames. Local start/load and the first online
+projection share this path. While the board is incomplete, input and bot actions
+are blocked; socket packets remain buffered rather than opening another board
+reentrantly. The next poll resumes normal revision handling after construction.
+Native/headless entry retains its synchronous contract. No command, resource,
+RNG, save format or room protocol changes are involved.
+
+The shell records a separate local `aocStartup.match` readiness timeline. The
+scene signals completion after the board frame, allowing browser checks to wait
+for actual match entry. A slow transition gets the same bounded notice/optional
+Retry and late-success behavior as initial loading. WASM traps after the menu
+also restore the HTML recovery screen.
+
+The opt-in engine honors existing `OS::yield()` registration checkpoints during
+boot and yields between script parsing, analysis and compilation. Browser scene
+callbacks use the native message queue in FIFO order, so input cannot reenter a
+suspended renderer or deliver a release before a deferred press. Audio context
+resume remains inside the browser input callback. This is a game-specific web
+template, not an upstream general-purpose platform change.

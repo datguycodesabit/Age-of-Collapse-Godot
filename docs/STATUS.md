@@ -1,3 +1,76 @@
+## Startup fixes deployed publicly — 2026-12-07
+
+Following the user's deployment instruction, replaced only `game-web` with the
+exact tested `aoc-startup:review-final` image (`sha256:20a6e3e3418ff289fa5404216375818a2ce881951d181002cfeeed791a7fcb16`).
+The public Compose service now selects the custom template explicitly; standalone
+Docker builds keep the official default and the bundled fallback remains active
+for browsers without JSPI.
+
+A fresh public-URL Chrome profile at 4× CPU throttling reached a playable five-seat
+board without startup exceptions; its longest task through entry was 924 ms.
+Another fresh public profile selected the official fallback, entered play and
+received `pong` from the public multiplayer endpoint. Compressed engine/pack
+bytes, sizes and caching passed origin checks. Both board captures were inspected.
+Cloudflare rejected the non-browser Python probe with 1010, but actual Chrome
+requests succeeded; no edge-security configuration was changed.
+
+Multiplayer and both lab containers retain their prior IDs/images/start times,
+preserving live rooms. A runnable rollback image is retained as
+`aoc-game-web:before-startup-20261207`. See the
+[deployment report](../outputs/startup_checkpoint_20261207/deployment/README.md)
+for image identities, HTTP/browser evidence and rollback commands. Earlier staged
+coverage and physical-device limitations remain documented below.
+
+## First start and online join — implemented and staged, 2026-12-07
+
+The user clarified that the problem occurs on first starting or joining a match
+across operating systems. Web local start/load and first online entry now share
+staged board/setup/presentation construction and a first-game-frame handshake.
+Preparation blocks input and bot work and buffers incoming socket packets until
+the board is complete. Native synchronous entry, state, RNG and command/save/
+network contracts are preserved. Slow notices, optional Retry and late success
+cover match entry; WASM traps after the menu also restore recovery UI.
+
+The opt-in JSPI engine queues browser scene callbacks in FIFO order to prevent
+renderer reentrancy and press/release inversion. It yields at the engine's existing
+registration checkpoints, script-load phases and shader waits. An earlier
+saved-match crash and a 1023 ms registration-budget failure were reproduced and
+addressed; their evidence is retained rather than counted as successful checks.
+
+Fresh-profile 4× CPU Chrome checks reached five-seat local play, saved-match
+combat/roll and real two-seat online joins with longest tasks of 894–921 ms.
+Exact final-source local/join checks measured 896/898 ms and local Retry passed.
+Firefox cold/warm menus and a first five-seat board passed. Official fallback,
+parallel-extension absence and default official-template local/join paths passed
+functionally; the official paths still measured about 1.1 seconds of synchronous
+work. Normal loading-time improvements and a universal Wait-popup fix are not
+claimed. Safari, affected devices and Windows/Linux browser runs remain untested.
+
+The final `sh tools/validate.sh` passed all checks, including staged-state/RNG
+preservation, three packaging regressions and controller recovery. Isolated two-
+and five-player transport tests passed resume, rejection and full completion.
+No live service was restarted or deployed. The official template remains the
+Docker default; the custom image is staged/opt-in. See the
+[resumed startup report](../outputs/startup_checkpoint_20261207/resumed/README.md)
+for reports, inspected captures, checksums, rejected probes and remaining coverage.
+
+## Earlier startup pause — superseded, 2026-12-07
+
+Stopped at the user's request. Loader/recovery, packaging and regression changes
+are preserved. The custom Godot 4.7.2 JSPI engine is opt-in and **not release
+ready**: normal Chrome startup tasks improved, but the slower-CPU sample still
+blocked for 2.24 seconds and a one-seat saved-match browser fixture failed.
+No public service was deployed or restarted. Temporary test services were stopped.
+The official-template Docker path remains the default.
+
+Earlier full native validation and two-/five-player transport matches passed.
+Latest packaging/controller focused checks passed three Python tests and the
+Node controller suite. Final `sh tools/validate.sh` completed all checks, including three packaging
+tests and the startup controller suite; its log is saved in the checkpoint.
+Native checks do not certify the custom web runtime.
+Detailed findings, remaining acceptance, artifact manifest and the inspected
+failure capture: [startup checkpoint](../outputs/startup_checkpoint_20261207/README.md).
+
 ## Boss card uses the regular monster format - 2026-12-06
 
 Replaced the special dark boss layout with the regular cards' shared

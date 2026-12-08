@@ -1,0 +1,189 @@
+[
+  {
+    "index": 0,
+    "visit": "cold",
+    "cpuRate": 1,
+    "url": "http://127.0.0.1:8810/#room=PZSUZ",
+    "ready": true,
+    "menuMs": 1301.9000000059605,
+    "elapsedMs": 1496,
+    "startup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 10,
+        "graphics": 184.5,
+        "menu": 203.30000001192093,
+        "ready": 1301.9000000059605
+      },
+      "engine": "compatibility"
+    },
+    "trace": {
+      "tasks": [
+        {
+          "start": 216.40000000596046,
+          "duration": 1063
+        }
+      ],
+      "gaps": [
+        {
+          "start": 211,
+          "duration": 1076.800000011921
+        }
+      ],
+      "phases": [
+        {
+          "time": 9.800000011920929,
+          "text": "Loading the cave…"
+        },
+        {
+          "time": 184.59999999403954,
+          "text": "Initializing graphics…"
+        },
+        {
+          "time": 203.30000001192093,
+          "text": "Preparing the cave…"
+        },
+        {
+          "time": 1302,
+          "text": "ready"
+        }
+      ]
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:8810/index.boot.fdee58e380590831.png",
+        "start": 7.699999988079071,
+        "end": 9.099999994039536,
+        "transfer": 900,
+        "encoded": 600
+      },
+      {
+        "name": "http://127.0.0.1:8810/index.engine.de495cbc9eb2ae94.js",
+        "start": 10.400000005960464,
+        "end": 16,
+        "transfer": 68771,
+        "encoded": 68471
+      },
+      {
+        "name": "http://127.0.0.1:8810/index.icon.png",
+        "start": 28.900000005960464,
+        "end": 30.69999998807907,
+        "transfer": 6000,
+        "encoded": 5700
+      },
+      {
+        "name": "http://127.0.0.1:8810/index.engine.de495cbc9eb2ae94.wasm",
+        "start": 33.30000001192093,
+        "end": 166.19999998807907,
+        "transfer": 10055058,
+        "encoded": 10054758
+      },
+      {
+        "name": "http://127.0.0.1:8810/index.238c6b3f91a9a428.pck",
+        "start": 33.5,
+        "end": 46.80000001192093,
+        "transfer": 562759,
+        "encoded": 562459
+      }
+    ],
+    "now": 1389.0999999940395,
+    "consoleErrors": [],
+    "exceptions": [],
+    "failedRequests": [],
+    "afterJoin": {
+      "startup": {
+        "state": "ready",
+        "timings": {
+          "downloading": 10,
+          "graphics": 184.5,
+          "menu": 203.30000001192093,
+          "ready": 1301.9000000059605
+        },
+        "engine": "compatibility",
+        "match": {
+          "state": "ready",
+          "timings": {
+            "preparing": 1957.9000000059605,
+            "board": 2279.800000011921,
+            "setup": 2376.300000011921,
+            "ready": 3531.300000011921
+          }
+        }
+      },
+      "trace": {
+        "tasks": [
+          {
+            "start": 216.40000000596046,
+            "duration": 1063
+          },
+          {
+            "start": 1967.0999999940395,
+            "duration": 404
+          },
+          {
+            "start": 2382.5,
+            "duration": 1141
+          },
+          {
+            "start": 3550.5999999940395,
+            "duration": 106
+          }
+        ],
+        "gaps": [
+          {
+            "start": 211,
+            "duration": 1076.800000011921
+          },
+          {
+            "start": 1960.5,
+            "duration": 411.59999999403954
+          },
+          {
+            "start": 2372.0999999940395,
+            "duration": 1159.4000000059605
+          }
+        ],
+        "phases": [
+          {
+            "time": 9.800000011920929,
+            "text": "Loading the cave…"
+          },
+          {
+            "time": 184.59999999403954,
+            "text": "Initializing graphics…"
+          },
+          {
+            "time": 203.30000001192093,
+            "text": "Preparing the cave…"
+          },
+          {
+            "time": 1302,
+            "text": "ready"
+          }
+        ]
+      }
+    },
+    "joinExceptions": [],
+    "joinErrors": [],
+    "finalStartup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 10,
+        "graphics": 184.5,
+        "menu": 203.30000001192093,
+        "ready": 1301.9000000059605
+      },
+      "engine": "compatibility",
+      "match": {
+        "state": "ready",
+        "timings": {
+          "preparing": 1957.9000000059605,
+          "board": 2279.800000011921,
+          "setup": 2376.300000011921,
+          "ready": 3531.300000011921
+        }
+      }
+    },
+    "dialogs": []
+  }
+]

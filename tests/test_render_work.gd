@@ -95,6 +95,19 @@ func _run() -> void:
 	check(screen._match.serialize() == before_failure, "web recovery leaves match state and RNG untouched")
 	paused = false
 	RenderingServer.render_loop_enabled = true
+	# Exercise the same asynchronous construction path used by local start and
+	# online join. Input/AI stay blocked until the fully built board is ready.
+	var before_build := screen._match.serialize()
+	screen._begin_web_match(screen._match.board_layout(), true)
+	check(screen._building_match and screen._preparing, "staged match construction owns the preparation lock")
+	check(not screen._view.is_visible_in_tree(), "partial board remains hidden during construction")
+	for frame: int in range(120):
+		if not screen._building_match:
+			break
+		await process_frame
+	check(not screen._building_match and not screen._preparing, "staged construction releases input after completion")
+	check(screen._view.is_visible_in_tree(), "completed staged board becomes visible")
+	check(screen._match.serialize() == before_build, "staged construction preserves match state and RNG")
 
 	screen.queue_free()
 	await process_frame

@@ -1,0 +1,226 @@
+[
+  {
+    "index": 0,
+    "visit": "cold",
+    "cpuRate": 1,
+    "url": "http://127.0.0.1:8811/",
+    "ready": true,
+    "menuMs": 2992.199999988079,
+    "elapsedMs": 3153,
+    "startup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 9.699999988079071,
+        "graphics": 185,
+        "menu": 209.89999997615814,
+        "ready": 2992.199999988079
+      },
+      "engine": "jspi"
+    },
+    "trace": {
+      "tasks": [
+        {
+          "start": 503.2999999821186,
+          "duration": 66
+        },
+        {
+          "start": 1042.5,
+          "duration": 121
+        },
+        {
+          "start": 1401.2999999821186,
+          "duration": 55
+        },
+        {
+          "start": 1718.7999999821186,
+          "duration": 52
+        },
+        {
+          "start": 2703.0999999940395,
+          "duration": 240
+        }
+      ],
+      "gaps": [
+        {
+          "start": 2658.2999999821186,
+          "duration": 285.5
+        }
+      ],
+      "phases": [
+        {
+          "time": 9.299999982118607,
+          "text": "Loading the cave…"
+        },
+        {
+          "time": 185,
+          "text": "Initializing graphics…"
+        },
+        {
+          "time": 209.89999997615814,
+          "text": "Preparing the cave…"
+        },
+        {
+          "time": 2992.2999999821186,
+          "text": "ready"
+        }
+      ]
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:8811/index.boot.fdee58e380590831.png",
+        "start": 5.5999999940395355,
+        "end": 6.899999976158142,
+        "transfer": 900,
+        "encoded": 600
+      },
+      {
+        "name": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js",
+        "start": 10.099999994039536,
+        "end": 17.099999994039536,
+        "transfer": 107254,
+        "encoded": 106954
+      },
+      {
+        "name": "http://127.0.0.1:8811/index.icon.png",
+        "start": 24.399999976158142,
+        "end": 26.299999982118607,
+        "transfer": 6000,
+        "encoded": 5700
+      },
+      {
+        "name": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.wasm",
+        "start": 25.69999998807907,
+        "end": 165.69999998807907,
+        "transfer": 10290736,
+        "encoded": 10290436
+      },
+      {
+        "name": "http://127.0.0.1:8811/index.7045b8c98286e196.pck",
+        "start": 25.899999976158142,
+        "end": 39.29999998211861,
+        "transfer": 562761,
+        "encoded": 562461
+      }
+    ],
+    "now": 3047.2999999821186,
+    "consoleErrors": [],
+    "exceptions": [],
+    "failedRequests": [],
+    "afterPlay": {
+      "startup": {
+        "state": "ready",
+        "timings": {
+          "downloading": 9.699999988079071,
+          "graphics": 185,
+          "menu": 209.89999997615814,
+          "ready": 2992.199999988079
+        },
+        "engine": "jspi",
+        "match": {
+          "state": "ready",
+          "timings": {
+            "preparing": 3242,
+            "board": 3471.899999976158,
+            "setup": 3540.399999976158,
+            "ready": 4757.299999982119
+          }
+        }
+      },
+      "trace": {
+        "tasks": [
+          {
+            "start": 503.2999999821186,
+            "duration": 66
+          },
+          {
+            "start": 1042.5,
+            "duration": 121
+          },
+          {
+            "start": 1401.2999999821186,
+            "duration": 55
+          },
+          {
+            "start": 1718.7999999821186,
+            "duration": 52
+          },
+          {
+            "start": 2703.0999999940395,
+            "duration": 240
+          },
+          {
+            "start": 3241.699999988079,
+            "duration": 275
+          },
+          {
+            "start": 3579.0999999940395,
+            "duration": 50
+          }
+        ],
+        "gaps": [
+          {
+            "start": 2658.2999999821186,
+            "duration": 285.5
+          },
+          {
+            "start": 3208.399999976158,
+            "duration": 332.80000001192093
+          }
+        ],
+        "phases": [
+          {
+            "time": 9.299999982118607,
+            "text": "Loading the cave…"
+          },
+          {
+            "time": 185,
+            "text": "Initializing graphics…"
+          },
+          {
+            "time": 209.89999997615814,
+            "text": "Preparing the cave…"
+          },
+          {
+            "time": 2992.2999999821186,
+            "text": "ready"
+          }
+        ]
+      }
+    },
+    "playExceptions": [],
+    "playConsole": [
+      {
+        "type": "log",
+        "text": "Godot Engine v4.7.2.stable.custom_build - https://godotengine.org"
+      },
+      {
+        "type": "log",
+        "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+      },
+      {
+        "type": "log",
+        "text": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support."
+      }
+    ],
+    "finalStartup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 9.699999988079071,
+        "graphics": 185,
+        "menu": 209.89999997615814,
+        "ready": 2992.199999988079
+      },
+      "engine": "jspi",
+      "match": {
+        "state": "ready",
+        "timings": {
+          "preparing": 3242,
+          "board": 3471.899999976158,
+          "setup": 3540.399999976158,
+          "ready": 4757.299999982119
+        }
+      }
+    },
+    "dialogs": []
+  }
+]

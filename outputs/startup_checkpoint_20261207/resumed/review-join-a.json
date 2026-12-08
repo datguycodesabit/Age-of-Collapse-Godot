@@ -1,0 +1,349 @@
+[
+  {
+    "index": 0,
+    "visit": "cold",
+    "cpuRate": 4,
+    "url": "http://127.0.0.1:8811/#room=UVF35",
+    "ready": true,
+    "menuMs": 6157.899999976158,
+    "elapsedMs": 6287,
+    "startup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 44.5,
+        "graphics": 536.0999999940395,
+        "menu": 567.5,
+        "ready": 6157.899999976158
+      },
+      "engine": "jspi"
+    },
+    "trace": {
+      "tasks": [
+        {
+          "start": 457.2999999821186,
+          "duration": 78
+        },
+        {
+          "start": 575.8999999761581,
+          "duration": 207
+        },
+        {
+          "start": 787.3999999761581,
+          "duration": 57
+        },
+        {
+          "start": 1044.7999999821186,
+          "duration": 262
+        },
+        {
+          "start": 1533.0999999940395,
+          "duration": 145
+        },
+        {
+          "start": 2062.199999988079,
+          "duration": 198
+        },
+        {
+          "start": 2270.7999999821186,
+          "duration": 63
+        },
+        {
+          "start": 2409.7999999821186,
+          "duration": 98
+        },
+        {
+          "start": 2540.2999999821186,
+          "duration": 72
+        },
+        {
+          "start": 2616.5999999940395,
+          "duration": 52
+        },
+        {
+          "start": 2757.0999999940395,
+          "duration": 52
+        },
+        {
+          "start": 2822.399999976158,
+          "duration": 62
+        },
+        {
+          "start": 2965.2999999821186,
+          "duration": 231
+        },
+        {
+          "start": 3506.2999999821186,
+          "duration": 203
+        },
+        {
+          "start": 3755.0999999940395,
+          "duration": 195
+        },
+        {
+          "start": 3954.5999999940395,
+          "duration": 63
+        },
+        {
+          "start": 5305.299999982119,
+          "duration": 772
+        }
+      ],
+      "gaps": [
+        {
+          "start": 574.8999999761581,
+          "duration": 211.80000001192093
+        },
+        {
+          "start": 1031.3999999761581,
+          "duration": 277
+        },
+        {
+          "start": 2032.0999999940395,
+          "duration": 232.59999999403954
+        },
+        {
+          "start": 2929.699999988079,
+          "duration": 268.30000001192093
+        },
+        {
+          "start": 3478.5999999940395,
+          "duration": 236.40000000596046
+        },
+        {
+          "start": 5289.399999976158,
+          "duration": 790.2000000178814
+        }
+      ],
+      "phases": [
+        {
+          "time": 40.29999998211861,
+          "text": "Loading the cave…"
+        },
+        {
+          "time": 536.0999999940395,
+          "text": "Initializing graphics…"
+        },
+        {
+          "time": 567.5,
+          "text": "Preparing the cave…"
+        },
+        {
+          "time": 6158.5999999940395,
+          "text": "ready"
+        }
+      ]
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:8811/index.boot.fdee58e380590831.png",
+        "start": 16,
+        "end": 18.399999976158142,
+        "transfer": 900,
+        "encoded": 600
+      },
+      {
+        "name": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.js",
+        "start": 54.5,
+        "end": 68.7999999821186,
+        "transfer": 107254,
+        "encoded": 106954
+      },
+      {
+        "name": "http://127.0.0.1:8811/index.icon.png",
+        "start": 136.2999999821186,
+        "end": 138.39999997615814,
+        "transfer": 6000,
+        "encoded": 5700
+      },
+      {
+        "name": "http://127.0.0.1:8811/index.engine.f141ffaebdd133b0.wasm",
+        "start": 149,
+        "end": 455.2999999821186,
+        "transfer": 10290736,
+        "encoded": 10290436
+      },
+      {
+        "name": "http://127.0.0.1:8811/index.7045b8c98286e196.pck",
+        "start": 149.09999999403954,
+        "end": 161,
+        "transfer": 562761,
+        "encoded": 562461
+      }
+    ],
+    "now": 6181.299999982119,
+    "consoleErrors": [],
+    "exceptions": [],
+    "failedRequests": [],
+    "afterJoin": {
+      "startup": {
+        "state": "ready",
+        "timings": {
+          "downloading": 44.5,
+          "graphics": 536.0999999940395,
+          "menu": 567.5,
+          "ready": 6157.899999976158
+        },
+        "engine": "jspi",
+        "match": {
+          "state": "ready",
+          "timings": {
+            "preparing": 6828.5,
+            "board": 7667.5999999940395,
+            "setup": 7744.299999982119,
+            "ready": 11409.699999988079
+          }
+        }
+      },
+      "trace": {
+        "tasks": [
+          {
+            "start": 457.2999999821186,
+            "duration": 78
+          },
+          {
+            "start": 575.8999999761581,
+            "duration": 207
+          },
+          {
+            "start": 787.3999999761581,
+            "duration": 57
+          },
+          {
+            "start": 1044.7999999821186,
+            "duration": 262
+          },
+          {
+            "start": 1533.0999999940395,
+            "duration": 145
+          },
+          {
+            "start": 2062.199999988079,
+            "duration": 198
+          },
+          {
+            "start": 2270.7999999821186,
+            "duration": 63
+          },
+          {
+            "start": 2409.7999999821186,
+            "duration": 98
+          },
+          {
+            "start": 2540.2999999821186,
+            "duration": 72
+          },
+          {
+            "start": 2616.5999999940395,
+            "duration": 52
+          },
+          {
+            "start": 2757.0999999940395,
+            "duration": 52
+          },
+          {
+            "start": 2822.399999976158,
+            "duration": 62
+          },
+          {
+            "start": 2965.2999999821186,
+            "duration": 231
+          },
+          {
+            "start": 3506.2999999821186,
+            "duration": 203
+          },
+          {
+            "start": 3755.0999999940395,
+            "duration": 195
+          },
+          {
+            "start": 3954.5999999940395,
+            "duration": 63
+          },
+          {
+            "start": 5305.299999982119,
+            "duration": 772
+          },
+          {
+            "start": 6834.0999999940395,
+            "duration": 895
+          },
+          {
+            "start": 7758.899999976158,
+            "duration": 148
+          }
+        ],
+        "gaps": [
+          {
+            "start": 574.8999999761581,
+            "duration": 211.80000001192093
+          },
+          {
+            "start": 1031.3999999761581,
+            "duration": 277
+          },
+          {
+            "start": 2032.0999999940395,
+            "duration": 232.59999999403954
+          },
+          {
+            "start": 2929.699999988079,
+            "duration": 268.30000001192093
+          },
+          {
+            "start": 3478.5999999940395,
+            "duration": 236.40000000596046
+          },
+          {
+            "start": 5289.399999976158,
+            "duration": 790.2000000178814
+          },
+          {
+            "start": 6834.0999999940395,
+            "duration": 912.6999999880791
+          }
+        ],
+        "phases": [
+          {
+            "time": 40.29999998211861,
+            "text": "Loading the cave…"
+          },
+          {
+            "time": 536.0999999940395,
+            "text": "Initializing graphics…"
+          },
+          {
+            "time": 567.5,
+            "text": "Preparing the cave…"
+          },
+          {
+            "time": 6158.5999999940395,
+            "text": "ready"
+          }
+        ]
+      }
+    },
+    "joinExceptions": [],
+    "joinErrors": [],
+    "finalStartup": {
+      "state": "ready",
+      "timings": {
+        "downloading": 44.5,
+        "graphics": 536.0999999940395,
+        "menu": 567.5,
+        "ready": 6157.899999976158
+      },
+      "engine": "jspi",
+      "match": {
+        "state": "ready",
+        "timings": {
+          "preparing": 6828.5,
+          "board": 7667.5999999940395,
+          "setup": 7744.299999982119,
+          "ready": 11409.699999988079
+        }
+      }
+    },
+    "dialogs": []
+  }
+]

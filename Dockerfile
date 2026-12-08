@@ -35,6 +35,7 @@ PY
 FROM game-base AS web-template-official
 
 FROM game-base AS web-template-custom
+ENV AOC_COMPAT_TEMPLATE=/tmp/aoc-official-web-template.zip
 COPY builds/web-engine/ /tmp/aoc-web-template/
 COPY tools/web_engine/startup.patch /tmp/aoc-startup.patch
 RUN python - <<'PYVERIFY'
@@ -46,10 +47,13 @@ root = Path('/tmp/aoc-web-template')
 manifest = json.loads((root / 'manifest.json').read_text())
 assert manifest['godot'] == Path('/project/.godot-version').read_text().strip()
 assert manifest['revision'] == 'ed1daf0bf001b61586d9930840f2f1394092c079'
+assert manifest.get('suspension') == 'JSPI'
 assert manifest['patch_sha256'] == hashlib.sha256(Path('/tmp/aoc-startup.patch').read_bytes()).hexdigest()
 artifact = root / 'web_nothreads_release.zip'
 assert manifest['artifact_sha256'] == hashlib.sha256(artifact.read_bytes()).hexdigest()
-shutil.copyfile(artifact, '/godot-data/godot/export_templates/4.7.2.stable/web_nothreads_release.zip')
+target = '/godot-data/godot/export_templates/4.7.2.stable/web_nothreads_release.zip'
+shutil.copyfile(target, '/tmp/aoc-official-web-template.zip')
+shutil.copyfile(artifact, target)
 PYVERIFY
 
 FROM web-template-${WEB_TEMPLATE_SOURCE} AS game
@@ -58,7 +62,7 @@ COPY assets/ assets/
 COPY game/ game/
 RUN mkdir /web && godot --headless --import && godot --headless --export-release Web /web/index.html     && test -s /web/index.wasm && test -s /web/index.pck
 COPY tools/package_web.py /tmp/package_web.py
-RUN python /tmp/package_web.py /web
+RUN if [ -n "${AOC_COMPAT_TEMPLATE:-}" ]; then python /tmp/package_web.py /web --compat-template "$AOC_COMPAT_TEMPLATE"; else python /tmp/package_web.py /web; fi
 
 FROM nginx:alpine AS public-game
 COPY deploy/cloudflare/game.conf /etc/nginx/conf.d/default.conf

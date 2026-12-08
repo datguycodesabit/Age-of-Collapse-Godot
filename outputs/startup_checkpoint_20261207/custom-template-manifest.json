@@ -1,0 +1,29 @@
+{
+  "godot": "4.7.2",
+  "revision": "ed1daf0bf001b61586d9930840f2f1394092c079",
+  "source_sha256": "e954996374cbd1cb5d72e0e3781cc537408e6ce73b010b12c6c2f308a820690a",
+  "emscripten": "4.0.11",
+  "emsdk_release": "7033fec38817ec01909b044ea0193ddd5057255c",
+  "emsdk_source_sha256": "058f97f3d408e6438c0128de63fc83b085a1a1c8f8e2ef992edee01281af9546",
+  "scons": "4.8.1",
+  "flags": [
+    "platform=web",
+    "target=template_release",
+    "threads=no",
+    "arch=wasm32",
+    "use_closure_compiler=no",
+    "lto=none",
+    "optimize=size"
+  ],
+  "postpasses": [
+    "--vacuum"
+  ],
+  "suspension": "JSPI",
+  "async_exports": [
+    "main",
+    "aoc_web_tick"
+  ],
+  "patch_sha256": "edb5098f8327b47a0c6dd4250ccda28309e7374822062595c3fbdfcb1598bc89",
+  "artifact": "web_nothreads_release.zip",
+  "artifact_sha256": "2d30657940bf8e20f167086585dbbbfc119427ecca8debfc81f9a24860494255"
+}

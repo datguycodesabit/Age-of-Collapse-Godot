@@ -18,6 +18,7 @@ async function sample(index) {
   '--no-first-run','--no-default-browser-check','--window-size=1280,720','about:blank'], {stdio:'ignore'});
  let ws;
  let cmd;
+ let events=[];
  const tracing=[];
  const pending = new Map();
  try {
@@ -32,7 +33,7 @@ async function sample(index) {
   const targets=await(await fetch('http://127.0.0.1:'+port+'/json')).json();
   ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
   await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
-  let seq=0, events=[];
+  let seq=0;
   ws.onmessage=e=>{const message=JSON.parse(e.data);if(message.method==='Tracing.dataCollected')tracing.push(...message.params.value);if(argv.includes('--verbose')&&message.method==='Runtime.consoleAPICalled')console.log('CONSOLE',message.params.args.map(a=>a.value||a.description).join(' '));if(message.method==='Page.javascriptDialogOpening')console.log('DIALOG',JSON.stringify(message.params));if(message.id){const p=pending.get(message.id);if(!p)return;clearTimeout(p.timer);pending.delete(message.id);message.error?p.reject(message.error):p.resolve(message.result);}else events.push(message);};
   cmd=(method,params={})=>new Promise((resolve,reject)=>{
    const id=++seq;const timer=setTimeout(()=>{pending.delete(id);reject(new Error('CDP timeout: '+method+' '+JSON.stringify(params).slice(0,180)));},30000);
@@ -48,14 +49,16 @@ async function sample(index) {
   const fixturePath=option('--save-fixture',null);
   if(fixturePath){
    const fixture=fs.readFileSync(fixturePath,'utf8');
-   source+=`let fixtureEngine;Object.defineProperty(window,'Engine',{configurable:true,get(){return fixtureEngine;},set(Original){if(Original.__fixtureWrapped){fixtureEngine=Original;return;}function Wrapped(config){const engine=new Original(config);const start=engine.start.bind(engine);engine.start=function(config){engine.copyToFS('/userfs/godot/app_userdata/Age of Collapse/dice_expedition.json',new TextEncoder().encode(${JSON.stringify(fixture)}).buffer);return start(config);};return engine;}Wrapped.__fixtureWrapped=true;Object.setPrototypeOf(Wrapped,Original);fixtureEngine=Wrapped;}});`;
+   source+=`let fixtureEngine;Object.defineProperty(window,'Engine',{configurable:true,get(){return fixtureEngine;},set(Original){if(Original.__fixtureWrapped){fixtureEngine=Original;return;}function Wrapped(config){const engine=new Original(config);const start=engine.start.bind(engine);engine.start=function(config){engine.copyToFS('/userfs/godot/app_userdata/Age of Collapse/dice_expedition.json',new TextEncoder().encode(${JSON.stringify(fixture)}).buffer);window.__fixtureInstalled=true;return start(config);};return engine;}Wrapped.__fixtureWrapped=true;Object.setPrototypeOf(Wrapped,Original);fixtureEngine=Wrapped;}});`;
   }
   if(argv.includes('--no-worker'))source+='window.Worker=undefined;';
+  if(argv.includes('--no-jspi'))source+="WebAssembly.Suspending=undefined;WebAssembly.promising=undefined;";
+  if(argv.includes('--no-parallel'))source+="const originalExtension=WebGL2RenderingContext.prototype.getExtension;const originalExtensions=WebGL2RenderingContext.prototype.getSupportedExtensions;WebGL2RenderingContext.prototype.getSupportedExtensions=function(){return (originalExtensions.call(this)||[]).filter(name=>name!=='KHR_parallel_shader_compile')};WebGL2RenderingContext.prototype.getExtension=function(name){return name==='KHR_parallel_shader_compile'?null:originalExtension.call(this,name)};";
   if(argv.includes('--no-webgl'))source+='HTMLCanvasElement.prototype.getContext=function(){return null;};window.OffscreenCanvas=undefined;';
   await cmd('Page.addScriptToEvaluateOnNewDocument',{source});
   const evaluate=async expression=>{const result=await cmd('Runtime.evaluate',{expression,returnByValue:true});if(result.exceptionDetails)throw new Error(JSON.stringify(result.exceptionDetails));return result.result.value;};
   const reports=[];
-  for(const visit of ['cold','warm']) {
+  for(const visit of (argv.includes('--cold-only')?['cold']:['cold','warm'])) {
    events=[];
    const profiling=argv.includes('--profile');
    if(profiling){await cmd('Profiler.enable');await cmd('Profiler.start');}
@@ -80,23 +83,48 @@ async function sample(index) {
     const png=await cmd('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(output,'menu.png'),Buffer.from(png.data,'base64'));
    }
   }
-  if(argv.includes('--play')&&index===0&&reports.at(-1).ready){
-   const key=async key=>{const vk=key==='Tab'?9:13;await cmd('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:vk});await cmd('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:vk});};
+  const key=async key=>{const vk=key==='Tab'?9:13;await cmd('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:vk});await cmd('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:vk});};
+  const waitForMatch=async()=>{
+   const deadline=Date.now()+45000;
+   while(Date.now()<deadline){
+    const startup=await evaluate('window.aocStartup');
+    if(startup?.state==='failed')throw new Error('Match preparation failed: '+startup.error);
+    if(startup?.match?.state==='ready'){await sleep(Number(option('--play-wait','300')));return;}
+    await sleep(100);
+   }
+   throw new Error('Match never reported a rendered game frame');
+  };
+  if(argv.includes('--join')&&reports.at(-1).ready){
+   await key('Tab');await key('Tab');await key('Enter');await sleep(300);
+   await key('Enter');await waitForMatch();
+   reports.at(-1).afterJoin=await evaluate('({startup:window.aocStartup,trace:window.__trace})');
+   const png=await cmd('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(output,`${index}-joined.png`),Buffer.from(png.data,'base64'));
+   reports.at(-1).joinExceptions=events.filter(e=>e.method==='Runtime.exceptionThrown');
+   reports.at(-1).joinErrors=events.filter(e=>e.method==='Runtime.consoleAPICalled'&&e.params.type==='error');
+  }
+  if(argv.includes('--play')&&reports.at(-1).ready){
+   if(argv.includes('--profile'))await cmd('Profiler.start');
+   if(fixturePath&&!await evaluate('window.__fixtureInstalled===true'))throw new Error('Save fixture was not installed; this flow cannot validate loading');
    if(fixturePath){for(let i=0;i<3;i++)await key('Tab');}
-   await key('Enter');await sleep(3000);
+   await key('Enter');await waitForMatch();
    reports.at(-1).afterPlay=await evaluate(`({startup:window.aocStartup,trace:window.__trace})`);
    fs.writeFileSync(path.join(output,`${index}-report.json`),JSON.stringify(reports,null,2));
-   if(!argv.includes('--skip-board-shot')){const png=await cmd('Page.captureScreenshot',{format:'png',fromSurface:false});fs.writeFileSync(path.join(output,'board.png'),Buffer.from(png.data,'base64'));}
+   if(!argv.includes('--skip-board-shot')){const png=await cmd('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(output,`${index}-board.png`),Buffer.from(png.data,'base64'));}
    if(fixturePath){
     await key('Enter');await sleep(250);
     const point=await evaluate(`({x:innerWidth/2,y:innerHeight-26})`);
     await cmd('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
     await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
     await sleep(3500);
-    const combat=await cmd('Page.captureScreenshot',{format:'png',fromSurface:false});fs.writeFileSync(path.join(output,'combat.png'),Buffer.from(combat.data,'base64'));
+    const combat=await cmd('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(output,`${index}-combat.png`),Buffer.from(combat.data,'base64'));
+    if(argv.includes('--combat-roll')){
+     await key('Enter');await sleep(4000);
+     const roll=await cmd('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(output,`${index}-roll.png`),Buffer.from(roll.data,'base64'));
+    }
    }
    const runtime=events.filter(e=>e.method==='Runtime.exceptionThrown');reports.at(-1).playExceptions=runtime;
    reports.at(-1).playConsole=events.filter(e=>e.method==='Runtime.consoleAPICalled').map(e=>({type:e.params.type,text:e.params.args.map(a=>a.value||a.description).join(' ')}));
+   if(argv.includes('--profile')){const result=await cmd('Profiler.stop');fs.writeFileSync(path.join(output,`${index}-play-cpu.json`),JSON.stringify(result.profile));}
   }
   if((argv.includes('--lose-context')||argv.includes('--notify-context-loss'))&&index===0&&reports.at(-1).ready){
    if(argv.includes('--no-suspend'))await evaluate(`window.aocSuspendGame=function(){console.log('suspend skipped')}; const fail=window.aocLoadingFailed;window.aocLoadingFailed=function(error){console.log('before failure');fail(error);console.log('after failure')}; true`);
@@ -119,7 +147,14 @@ async function sample(index) {
    }
 
   }
+  reports.at(-1).finalStartup=await evaluate('window.aocStartup');
+  reports.at(-1).dialogs=events.filter(e=>e.method==='Page.javascriptDialogOpening');
   return reports;
+ }catch(error){
+  fs.writeFileSync(path.join(output,`${index}-failure.json`),JSON.stringify({error:String(error),
+   exceptions:events.filter(e=>e.method==='Runtime.exceptionThrown'),
+   consoleErrors:events.filter(e=>e.method==='Runtime.consoleAPICalled'&&e.params.type==='error')},null,2));
+  throw error;
  }finally{
   if(argv.includes('--browser-trace')&&cmd){try{await cmd('Tracing.end');await sleep(1000);fs.writeFileSync(path.join(output,`${index}-trace.json`),JSON.stringify({traceEvents:tracing}));}catch(error){console.error('Trace flush:',error);}}
   for(const p of pending.values()){clearTimeout(p.timer);p.reject(new Error('Browser closed'));}pending.clear();
@@ -128,4 +163,20 @@ async function sample(index) {
   fs.rmSync(profile,{recursive:true,force:true});
  }
 }
-(async()=>{let results=[];for(let i=0;i<runs;i++){results.push(...await sample(i));fs.writeFileSync(path.join(output,'report.json'),JSON.stringify(results,null,2));}console.log('Evidence: '+output);})().catch(error=>{console.error(error);process.exitCode=1;});
+(async()=>{
+ const results=[];
+ for(let i=0;i<runs;i++){
+  results.push(...await sample(i));
+  fs.writeFileSync(path.join(output,'report.json'),JSON.stringify(results,null,2));
+ }
+ console.log('Evidence: '+output);
+ if(argv.includes('--strict')&&results.some(r=>!r.ready||r.finalStartup?.state==='failed'
+   ||r.exceptions.length||r.consoleErrors.length||r.playExceptions?.length
+   ||r.playConsole?.some(e=>e.type==='error')||r.joinExceptions?.length||r.joinErrors?.length||r.dialogs?.length)){
+  throw new Error('Browser acceptance failed; inspect report.json and captures');
+ }
+ const budget=Number(option('--max-task-ms','Infinity'));
+ if(results.some(r=>[r.trace,r.afterPlay?.trace,r.afterJoin?.trace].some(trace=>trace?.tasks.some(t=>t.duration>budget)))){
+  throw new Error('Startup task budget exceeded: '+budget+' ms');
+ }
+})().catch(error=>{console.error(error);process.exitCode=1;});

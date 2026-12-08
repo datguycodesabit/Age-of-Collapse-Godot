@@ -28,6 +28,8 @@ POSTPASSES = ['--vacuum']
 
 def publish(source, output, cleaned_wasm):
     output.mkdir(parents=True, exist_ok=True)
+    symbols = output / 'godot.symbols'
+    shutil.copy2(source / 'bin/godot.web.template_release.wasm32.nothreads.js.symbols', symbols)
     artifact = output / 'web_nothreads_release.zip'
     with ZipFile(source / 'bin/godot.web.template_release.wasm32.nothreads.zip') as original:
         with ZipFile(artifact, 'w', compression=ZIP_DEFLATED, compresslevel=6) as package:
@@ -38,7 +40,8 @@ def publish(source, output, cleaned_wasm):
                 'emscripten': EMSCRIPTEN, 'emsdk_release': '7033fec38817ec01909b044ea0193ddd5057255c',
                 'emsdk_source_sha256': '058f97f3d408e6438c0128de63fc83b085a1a1c8f8e2ef992edee01281af9546',
                 'scons': SCONS, 'flags': FLAGS, 'postpasses': POSTPASSES,
-                'suspension_exclusions': ['*_bind_methods*', 'register_global_constants*', 'Variant::_register*', '*_register_variant*'],
+                'suspension': 'JSPI', 'async_exports': ['main', 'aoc_web_tick'],
+                'symbols_sha256': sha256(symbols),
                 'patch_sha256': sha256(Path(__file__).with_name('startup.patch')),
                 'artifact': artifact.name, 'artifact_sha256': sha256(artifact)}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
