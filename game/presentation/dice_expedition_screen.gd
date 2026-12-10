@@ -81,6 +81,7 @@ var _solo: Button
 var _solo_difficulty := OptionButton.new()
 var _local: Button
 var _front_notice: Label
+var _front_descriptions: Array[Label] = []
 var _started := false
 var _preparing := false
 var _building_match := false
@@ -170,33 +171,39 @@ func _build_front() -> void:
 	_label(titles, "Age of Collapse", 16).theme_type_variation = &"ExpeditionTitle"
 	_front_title = _label(titles, "Dice Expedition", 42)
 	_instructions = _label(body,
-		"Mine the cave for gold. Return to the Exit to bank it.\n"
-		+ "Finish on Surface with the most banked gold to win.\n"
-		+ "From Round 12, challenge the boss or retreat before the cave closes.", 17)
+		"Collect gold, bank it at the Exit, and escape before the cave collapses.", 17)
 	_instructions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var results_card := PanelContainer.new()
 	results_card.theme_type_variation = &"ExpeditionCard"
 	body.add_child(results_card)
 	_results = _label(results_card, "", 17)
 	_resume = _button(body, "Resume match", _show_game)
+	var solo_group := VBoxContainer.new()
+	solo_group.add_theme_constant_override("separation", 6)
+	body.add_child(solo_group)
+	_solo = _front_mode(solo_group, "Play solo", "Against four computer opponents",
+		_start_quick_match.bind(1))
+	_solo.theme_type_variation = &"ExpeditionPrimary"
 	var difficulty := HBoxContainer.new()
-	body.add_child(difficulty)
-	_label(difficulty, "Solo difficulty", 15).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var names := ["Easy · 1 turn", "Standard · 2 turns", "Hard · 3 turns", "Expert · 4 turns"]
+	solo_group.add_child(difficulty)
+	_label(difficulty, "Difficulty", 15).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_solo_difficulty.accessibility_name = "Solo difficulty"
+	_solo_difficulty.custom_minimum_size = Vector2(150, 40)
+	var names := ["Easy", "Standard", "Hard", "Expert"]
 	for index: int in range(4):
 		_solo_difficulty.add_item(names[index], index + 1)
 	_solo_difficulty.select(DiceExpeditionSettings.FIELDS.bot_lookahead[1] - 1)
 	difficulty.add_child(_solo_difficulty)
-	_solo = _button(body, "Play solo · versus four bots", _start_quick_match.bind(1))
-	_solo.theme_type_variation = &"ExpeditionPrimary"
-	_local = _button(body, "Pass and play · five players", _start_quick_match.bind(5))
-	_button(body, "Play Online", _show_online)
+	_local = _front_mode(body, "Pass and play", "Five players on one device",
+		_start_quick_match.bind(5))
+	var online := _button(body, "Play online", _show_online)
+	body.add_child(HSeparator.new())
 	var options := HBoxContainer.new()
 	options.add_theme_constant_override("separation", 10)
 	body.add_child(options)
-	_continue_save = _button(options, "Load saved match", _request_load)
+	_continue_save = _button(options, "Load match", _request_load)
 	_continue_save.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var custom := _button(options, "Custom setup", _show_setup)
+	var custom := _button(options, "Match setup", _show_setup)
 	custom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var names_dialog := Dialog.new()
 	names_dialog.title = "Player names"
@@ -205,7 +212,7 @@ func _build_front() -> void:
 	var name_list := VBoxContainer.new()
 	name_list.custom_minimum_size.x = 360
 	names_dialog.add_content(name_list)
-	_label(name_list, "Names for your next solo or pass-and-play match.", 14)
+	_label(name_list, "For your next solo or pass-and-play match.", 14)
 	for seat: int in range(5):
 		var row := HBoxContainer.new()
 		name_list.add_child(row)
@@ -217,10 +224,25 @@ func _build_front() -> void:
 		field.custom_minimum_size = Vector2(240, 36)
 		row.add_child(field)
 		_quick_name_fields.append(field)
-	_button(body, "Player names", func() -> void: names_dialog.popup_centered())
+	var player_names := _button(options, "Player names", func() -> void: names_dialog.popup_centered())
+	player_names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_front_notice = _label(body, "", 15)
-	for button: Button in [_resume, _solo, _local, _continue_save, custom]:
+	_front_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for button: Button in [_resume, _solo, _local, online, _continue_save, custom, player_names]:
 		button.custom_minimum_size.y = 40
+
+
+func _front_mode(parent: VBoxContainer, caption: String, detail: String, pressed: Callable) -> Button:
+	var group := VBoxContainer.new()
+	group.add_theme_constant_override("separation", 4)
+	parent.add_child(group)
+	var button := _button(group, caption, pressed)
+	button.accessibility_description = detail
+	var description := _label(group, detail, 14)
+	description.add_theme_color_override("font_color", Style.MUTED)
+	description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_front_descriptions.append(description)
+	return button
 
 
 func _show_front() -> void:
@@ -234,12 +256,14 @@ func _show_front() -> void:
 	_front_notice.hide()
 	_front_title.text = "Expedition results" if complete else "Dice Expedition"
 	_instructions.visible = not complete
+	for description: Label in _front_descriptions:
+		description.visible = not complete
 	_results.get_parent().visible = complete
 	if complete:
 		_results.text = _result_text()
 	_resume.visible = _started
 	_resume.text = "View final board" if complete else "Resume match"
-	_solo.text = "Play solo again" if complete else "Play solo · versus four bots"
+	_solo.text = "Play solo again" if complete else "Play solo"
 	_continue_save.disabled = not FileAccess.file_exists(SAVE_PATH)
 	if _started and not complete:
 		_resume.grab_focus()

@@ -1,3 +1,22 @@
+## Clearer opening menu — 2026-12-10
+
+Shortened the introduction to one sentence and separated play choices from
+Load match, Match setup, and Player names. Solo and pass-and-play now have
+brief descriptions; Difficulty sits with solo play and displays plain names
+while retaining lookahead IDs 1–4 and Standard's default of 2. All menu buttons
+use the same minimum height. Results omit the mode descriptions to keep the
+boss summary and standings on screen. Gameplay, saved data, and networking
+contracts are unchanged. This change is local; it has not been published.
+
+`sh tools/validate.sh` passed fully on Godot 4.7.2 after rerunning outside the
+macOS sandbox (the initial sandboxed import could not access certificates or
+save editor settings). A temporary windowed probe passed viewport bounds at
+1280×720 and 1024×600, initial/resume focus, difficulty IDs, and boss-results
+actions and bounds. Four rendered captures passed image checks and were
+visually inspected. Save availability still uses the existing file-existence
+check; no user save was created or overwritten for this UI review.
+Evidence: [menu screenshots, probe and validation](../outputs/menu_clarity_20261210/README.md).
+
 ## Multiplayer defaults deployed — 2026-12-08
 
 Rebuilt and replaced only the multiplayer server at the user's request.
